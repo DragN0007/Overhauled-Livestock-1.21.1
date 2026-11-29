@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public class Mower extends AbstractWagon {
 
@@ -177,7 +178,7 @@ public class Mower extends AbstractWagon {
     public void handleInput(Input input) {
         this.tillerCooldown = Math.max(this.tillerCooldown - 1, 0);
         if(input.jumping && this.tillerCooldown == 0) {
-            LONetwork.INSTANCE.sendToServer(new LONetwork.ToggleTillerPowerRequest(this.getId()));
+            PacketDistributor.sendToServer(new LONetwork.ToggleTillerPowerRequest(this.getId()));
             this.tillerCooldown = 10;
         }
     }

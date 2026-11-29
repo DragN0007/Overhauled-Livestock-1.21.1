@@ -11,6 +11,7 @@ import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -32,8 +33,8 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 
@@ -142,7 +143,7 @@ public class Plow extends AbstractInventoryWagon {
                             inventory.set(i, itemStack.copy());
                             added = true;
                             break;
-                        } else if (ItemStack.isSameItemSameTags(slotStack, itemStack)
+                        } else if (ItemStack.isSameItemSameComponents(slotStack, itemStack)
                                 && slotStack.getCount() < slotStack.getMaxStackSize()) {
 
                             int transferable = Math.min(itemStack.getCount(), slotStack.getMaxStackSize() - slotStack.getCount());
@@ -170,8 +171,8 @@ public class Plow extends AbstractInventoryWagon {
         pos = pos.below();
         BlockState blockState = this.level().getBlockState(pos);
         if (!ModList.get().isLoaded("tfc")) {
-            if (ModList.get().isLoaded("farmersdelight") && blockState.is(ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("farmersdelight", "rich_soil")))) {
-                this.level().setBlockAndUpdate(pos, ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("farmersdelight", "rich_soil_farmland")).defaultBlockState());
+            if (ModList.get().isLoaded("farmersdelight") && blockState.is(BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("farmersdelight", "rich_soil")))) {
+                this.level().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("farmersdelight", "rich_soil_farmland")).defaultBlockState());
             } else if (blockState.is(LOTags.Blocks.GRASS_BLOCKS) || blockState.is(BlockTags.DIRT)) {
                 this.level().setBlockAndUpdate(pos, Blocks.FARMLAND.defaultBlockState());
             }
@@ -236,7 +237,7 @@ public class Plow extends AbstractInventoryWagon {
     public void handleInput(Input input) {
         this.tillerCooldown = Math.max(this.tillerCooldown - 1, 0);
         if(input.jumping && this.tillerCooldown == 0) {
-            LONetwork.INSTANCE.sendToServer(new LONetwork.ToggleTillerPowerRequest(this.getId()));
+            PacketDistributor.sendToServer(new LONetwork.ToggleTillerPowerRequest(this.getId()));
             this.tillerCooldown = 10;
         }
     }

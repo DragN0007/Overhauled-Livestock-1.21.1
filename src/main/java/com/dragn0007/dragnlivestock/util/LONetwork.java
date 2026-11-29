@@ -85,12 +85,12 @@ public class LONetwork {
         }
     }
 
-    public record ToggleTillerPowerRequest() implements CustomPacketPayload {
+    public record ToggleTillerPowerRequest(int id) implements CustomPacketPayload {
         public static final Type<ToggleTillerPowerRequest> TYPE =
                 new Type<>(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "toggle_tiller_request"));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, ToggleTillerPowerRequest> STREAM_CODEC =
-                StreamCodec.of((buf, msg) -> new ToggleTillerPowerRequest(), buf -> new ToggleTillerPowerRequest());
+                StreamCodec.composite(ByteBufCodecs.INT, ToggleTillerPowerRequest::id, ToggleTillerPowerRequest::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {return TYPE;}
@@ -105,15 +105,16 @@ public class LONetwork {
         }
     }
 
-    public record VehicleControlPacket(float forwardImpulse, float leftImpulse) implements CustomPacketPayload {
+    public record VehicleControlPacket(int id, float forwardImpulse, float leftImpulse) implements CustomPacketPayload {
         public static final Type<VehicleControlPacket> TYPE =
                 new Type<>(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "vehicle_control_request"));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, VehicleControlPacket> STREAM_CODEC =
                 StreamCodec.of((buf, msg) -> {
+                    buf.writeInt(msg.id);
                     buf.writeFloat(msg.forwardImpulse);
                     buf.writeFloat(msg.leftImpulse);
-                }, buf -> new VehicleControlPacket(buf.readFloat(), buf.readFloat()));
+                }, buf -> new VehicleControlPacket(buf.readInt(), buf.readFloat(), buf.readFloat()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() {return TYPE;}
