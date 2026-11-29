@@ -18,7 +18,7 @@ import java.util.List;
 public class MountRegistryItem extends Item {
 
    public MountRegistryItem() {
-      super(new Properties().stacksTo(1));
+      super(new Properties().stacksTo(1).rarity(Rarity.RARE));
    }
 
    @Override
@@ -46,24 +46,10 @@ public class MountRegistryItem extends Item {
    }
 
    @Override
-   public Rarity getRarity(ItemStack pStack) {
-      if (pStack.hasTag() && pStack.getTag().contains("has_mount")) {
-         boolean hasMount = pStack.getTag().getBoolean("has_mount");
-         if (hasMount) {
-            return Rarity.RARE;
-         } else {
-            return Rarity.COMMON;
-         }
-      } else {
-         return super.getRarity(pStack);
-      }
-   }
-
-   @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {
-      if (pStack.hasTag() && pStack.getTag().contains("mount_name") && pStack.getTag().contains("owner_name")) {
-         String name = pStack.getTag().getString("mount_name");
-         String owner_name = pStack.getTag().getString("owner_name");
+      if (stack.hasTag() && stack.getTag().contains("mount_name") && stack.getTag().contains("owner_name")) {
+         String name = stack.getTag().getString("mount_name");
+         String owner_name = stack.getTag().getString("owner_name");
          pTooltipComponents.add(Component.translatable(name).withStyle(ChatFormatting.GOLD));
          pTooltipComponents.add(Component.translatable(owner_name).withStyle(ChatFormatting.GRAY));
       } else {

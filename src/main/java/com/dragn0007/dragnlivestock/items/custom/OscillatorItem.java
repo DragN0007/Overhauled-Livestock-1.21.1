@@ -1,6 +1,7 @@
 package com.dragn0007.dragnlivestock.items.custom;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -11,13 +12,11 @@ import java.util.List;
 
 public class OscillatorItem extends Item {
 
-    public OscillatorItem() {
-        super(new Properties().stacksTo(1));
-    }
+    public OscillatorItem() {super(new Properties().stacksTo(1).rarity(Rarity.EPIC));}
 
     @Override
-    public Rarity getRarity(ItemStack p_41461_) {
-        return Rarity.EPIC;
+    public void modifyDefaultComponentsFrom(DataComponentPatch patch) {
+        super.modifyDefaultComponentsFrom(patch);
     }
 
     @Override

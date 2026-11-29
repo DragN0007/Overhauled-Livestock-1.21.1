@@ -20,7 +20,7 @@ public class FishOilItem extends Item {
     public MobEffectInstance[] effectInstances;
 
     public FishOilItem(MobEffectInstance... effectInstances) {
-        super(new Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(1).build()).stacksTo(16));
+        super(new Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(1).build()).stacksTo(16));
         this.effectInstances = effectInstances;
     }
 
@@ -58,15 +58,12 @@ public class FishOilItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(itemStack, level, tooltip, flag);
-
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltip) {
         for (MobEffectInstance effectInstance : effectInstances) {
-            String effectName = effectInstance.getEffect().getDisplayName().getString();
+            String effectName = effectInstance.getEffect().value().getDisplayName().getString();
             String amplifier = String.format(" Level %d", effectInstance.getAmplifier() + 1);
             String text = effectName + amplifier;
-
-            tooltip.add(Component.translatable(text).withStyle(ChatFormatting.GOLD));
+            pTooltipComponents.add(Component.translatable(text).withStyle(ChatFormatting.GOLD));
         }
     }
 }

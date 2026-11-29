@@ -19,33 +19,21 @@ public class UnicornHornItem extends Item {
     public MobEffectInstance[] effectInstances;
 
     public UnicornHornItem(MobEffectInstance... effectInstances) {
-        super(new Properties().stacksTo(1).durability(30));
+        super(new Properties().stacksTo(1).durability(30).rarity(Rarity.RARE));
         this.effectInstances = effectInstances;
     }
 
     @Override
-    public Rarity getRarity(ItemStack p_41461_) {
-        return Rarity.RARE;
-    }
-
-    public SoundEvent getDrinkingSound() {
-        return SoundEvents.ARMOR_EQUIP_GENERIC;
-    }
+    public SoundEvent getDrinkingSound() {return SoundEvents.ARMOR_EQUIP_GENERIC.value();}
 
     @Override
-    public SoundEvent getEatingSound() {
-        return SoundEvents.ARMOR_EQUIP_GENERIC;
-    }
+    public SoundEvent getEatingSound() {return SoundEvents.ARMOR_EQUIP_GENERIC.value();}
 
     @Override
-    public UseAnim getUseAnimation(ItemStack pStack) {
-        return UseAnim.BOW;
-    }
+    public UseAnim getUseAnimation(ItemStack pStack) {return UseAnim.BOW;}
 
     @Override
-    public int getUseDuration(ItemStack pStack) {
-        return 32;
-    }
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {return 32;}
 
 
     @Override
@@ -67,7 +55,7 @@ public class UnicornHornItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {
        for (MobEffectInstance effectInstance : effectInstances) {
-            String effectName = effectInstance.getEffect().getDisplayName().getString();
+            String effectName = effectInstance.getEffect().value().getDisplayName().getString();
             String amplifier = String.format(" Level %d", effectInstance.getAmplifier() + 1);
             String text = effectName + amplifier;
             pTooltipComponents.add(Component.translatable(text).withStyle(ChatFormatting.GOLD));
