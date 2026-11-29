@@ -4,6 +4,7 @@ import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.items.custom.*;
+import com.dragn0007.dragnlivestock.util.LOArmorMaterials;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
@@ -83,25 +84,25 @@ public class LOItems {
     public static final DeferredItem<Item> OBSIDIAN_HORSE_ARMOR = ITEMS.register("obsidian_horse_armor",
             () -> new AnimalArmorItem(ArmorMaterials.NETHERITE,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> RIOT_HORSE_ARMOR = ITEMS.register("riot_horse_armor",
-            () -> new LightHorseArmorItem(12, "riot", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(ArmorMaterials.LEATHER,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_LEATHER_HORSE_ARMOR = ITEMS.register("minimal_leather_horse_armor",
-            () -> new LightHorseArmorItem(1, "light_leather", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_LEATHER,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_COPPER_HORSE_ARMOR = ITEMS.register("minimal_copper_horse_armor",
-            () -> new LightHorseArmorItem(2, "light_copper", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_COPPER,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_IRON_HORSE_ARMOR = ITEMS.register("minimal_iron_horse_armor",
-            () -> new LightHorseArmorItem(3, "light_iron", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_IRON,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_GOLDEN_HORSE_ARMOR = ITEMS.register("minimal_golden_horse_armor",
-            () -> new LightHorseArmorItem(5, "light_golden", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_GOLD,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_QUARTZ_HORSE_ARMOR = ITEMS.register("minimal_quartz_horse_armor",
-            () -> new LightHorseArmorItem(8, "light_quartz", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_QUARTZ,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_EMERALD_HORSE_ARMOR = ITEMS.register("minimal_emerald_horse_armor",
-            () -> new LightHorseArmorItem(8, "light_emerald", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_EMERALD,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_DIAMOND_HORSE_ARMOR = ITEMS.register("minimal_diamond_horse_armor",
-            () -> new LightHorseArmorItem(9, "light_diamond", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_DIAMOND,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_NETHERITE_HORSE_ARMOR = ITEMS.register("minimal_netherite_horse_armor",
-            () -> new LightHorseArmorItem(12, "light_netherite", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_NETHERITE,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> MINIMAL_OBSIDIAN_HORSE_ARMOR = ITEMS.register("minimal_obsidian_horse_armor",
-            () -> new LightHorseArmorItem(14, "light_obsidian", (new Item.Properties()).stacksTo(1)));
+            () -> new LightHorseArmorItem(LOArmorMaterials.LIGHT_OBSIDIAN,  AnimalArmorItem.BodyType.EQUESTRIAN, false, (new Item.Properties()).stacksTo(1)));
 
     public static final DeferredItem<Item> BLACK_SADDLE = ITEMS.register("black_saddle",
             () -> new SaddleItem(new Item.Properties().stacksTo(1)));
