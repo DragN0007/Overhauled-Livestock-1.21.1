@@ -1,0 +1,26 @@
+package com.dragn0007.dragnlivestock.compat.jade.breed;
+
+import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.entities.sheep.OSheep;
+import com.dragn0007.dragnlivestock.util.LOUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import snownee.jade.api.EntityAccessor;
+import snownee.jade.api.IEntityComponentProvider;
+import snownee.jade.api.ITooltip;
+import snownee.jade.api.config.IPluginConfig;
+
+public class SheepBreedTooltip implements IEntityComponentProvider {
+    public SheepBreedTooltip() {}
+
+    @Override
+    public void appendTooltip(ITooltip tooltip, EntityAccessor entityAccessor, IPluginConfig iPluginConfig) {
+        if (entityAccessor.getEntity() instanceof OSheep animal && entityAccessor.getPlayer().isShiftKeyDown()) {
+            String breeds = LOUtils.getSheepBreeds(animal.getBreed());
+            tooltip.add(Component.translatable(breeds));
+        }
+    }
+
+    @Override
+    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "o_tooltips");}
+}

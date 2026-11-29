@@ -1,0 +1,95 @@
+package com.dragn0007.dragnlivestock.entities.horse;
+
+import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineEyeColorOverlay;
+import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineMarkingOverlay;
+import com.dragn0007.dragnlivestock.util.LivestockOverhaulClientConfig;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.renderer.GeoRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class OHorseBodyLayer extends GeoRenderLayer<OHorse> {
+    public OHorseBodyLayer(GeoRenderer entityRendererIn) {
+        super(entityRendererIn);
+    }
+
+    public static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();
+    public ResourceLocation getTexture(OHorse animatable) {
+        return TEXTURE_CACHE.computeIfAbsent(animatable.getOverlayLocation(), ResourceLocation::tryParse);
+    }
+
+    @Override
+    public void render(PoseStack poseStack, OHorse animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
+        Player player = Minecraft.getInstance().player;
+        double distanceSq = animatable.distanceToSqr(player);
+        boolean atCullDistance = distanceSq > LivestockOverhaulClientConfig.CULL_LAYERS_DISTANCE.get();
+        if (atCullDistance || LivestockOverhaulClientConfig.DISABLE_MARKINGS.get()) return;
+
+        if (!animatable.isUndead()) {
+            if (animatable.getOverlayVariant() != 0 || animatable.getOverlayLocation().equals(EquineMarkingOverlay.overlayFromOrdinal(animatable.getOverlayVariant()).toString())) {
+                EquineMarkingOverlay overlay = EquineMarkingOverlay.overlayFromOrdinal(animatable.getOverlayVariant());
+                RenderType renderMarkingType = RenderType.entityCutout(overlay.resourceLocation);
+                getRenderer().reRender(
+                        getDefaultBakedModel(animatable), poseStack, bufferSource,
+                        animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
+                        partialTick, packedLight, OverlayTexture.NO_OVERLAY,
+                        1
+                );
+            }
+
+            if (!animatable.getOverlayLocation().equals(EquineMarkingOverlay.overlayFromOrdinal(animatable.getOverlayVariant()).toString())) {
+                RenderType renderMarkingTypeDynamic = RenderType.entityCutout(this.getTexture(animatable));
+                getRenderer().reRender(
+                        getDefaultBakedModel(animatable), poseStack, bufferSource,
+                        animatable, renderMarkingTypeDynamic, bufferSource.getBuffer(renderMarkingTypeDynamic),
+                        partialTick, packedLight, OverlayTexture.NO_OVERLAY,
+                        1
+                );
+            }
+
+            EquineEyeColorOverlay eyes = EquineEyeColorOverlay.eyesFromOrdinal(animatable.getEyeVariant());
+            RenderType renderEyeType = RenderType.entityCutout(eyes.resourceLocation);
+            getRenderer().reRender(
+                    getDefaultBakedModel(animatable), poseStack, bufferSource,
+                    animatable, renderEyeType, bufferSource.getBuffer(renderEyeType),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
+                    1
+            );
+        }
+
+        if (animatable.isUndead() && !animatable.isHallow()) {
+            UndeadType overlay = UndeadType.overlayFromOrdinal(animatable.getDecompVariant());
+            RenderType renderMarkingType = RenderType.entityCutout(overlay.resourceLocation);
+            getRenderer().reRender(
+                    getDefaultBakedModel(animatable), poseStack, bufferSource,
+                    animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
+                    1
+            );
+        }
+    }
+
+    public enum UndeadType {
+        NONE(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/overlay/none.png")),
+        ZOMBIE(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/undead/zombie.png")),
+        DROWNED(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/undead/drowned.png")),
+        HUSK(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/undead/husk.png")),
+        SKELETON(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/undead/skeleton.png")),
+        STRAY(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/undead/stray.png")),
+        WITHER(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/undead/wither.png"));
+        public final ResourceLocation resourceLocation;
+        UndeadType(ResourceLocation resourceLocation) {this.resourceLocation = resourceLocation;}
+        public static UndeadType overlayFromOrdinal(int overlay) { return UndeadType.values()[overlay % values().length];}
+    }
+}

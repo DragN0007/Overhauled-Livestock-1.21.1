@@ -1,0 +1,32 @@
+package com.dragn0007.dragnlivestock.entities.horse.headlesshorseman;
+
+import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class HeadlessHorsemanModel extends DefaultedEntityGeoModel<HeadlessHorseman> {
+    public HeadlessHorsemanModel() {super(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "headless_horseman"), true);}
+
+    @Override
+    public void setCustomAnimations(HeadlessHorseman animatable, long instanceId, AnimationState<HeadlessHorseman> animationState) {}
+
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/headless_horseman.png");
+    public static final ResourceLocation MODEL = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "geo/headless_horseman.geo.json");
+    public static final ResourceLocation ANIMATION = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "animations/headless_horseman.animation.json");
+
+    @Override
+    public ResourceLocation getModelResource(HeadlessHorseman object) {return MODEL;}
+
+    public static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();
+
+    @Override
+    public ResourceLocation getTextureResource(HeadlessHorseman object) {return TEXTURE;}
+
+    @Override
+    public ResourceLocation getAnimationResource(HeadlessHorseman animatable) {return ANIMATION;}
+}
+
