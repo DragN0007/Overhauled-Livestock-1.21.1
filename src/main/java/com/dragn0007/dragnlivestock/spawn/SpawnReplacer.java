@@ -127,14 +127,12 @@ public class SpawnReplacer {
     }
 
     @SubscribeEvent
-    public static void onServerTick(ServerTickEvent event) {
-        if(event.phase == ServerTickEvent.Phase.END) {
-            if(!beehivesToUpdate.isEmpty()) {
-                // Beehives which need updates are added to beehivesToUpdate, then updated as the final step of the server tick in which they were marked.
-                // This prevents updating the beehive mid-tick basically. <Arraylist>.clear() cannot be used while the beehive is iterating, only add/remove.
-                beehivesToUpdate.forEach(IForgeBlockEntity::deserializeNBT);
-                beehivesToUpdate.clear();
-            }
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if(!beehivesToUpdate.isEmpty()) {
+            // Beehives which need updates are added to beehivesToUpdate, then updated as the final step of the server tick in which they were marked.
+            // This prevents updating the beehive mid-tick basically. <Arraylist>.clear() cannot be used while the beehive is iterating, only add/remove.
+            beehivesToUpdate.forEach(IForgeBlockEntity::deserializeNBT);
+            beehivesToUpdate.clear();
         }
     }
 
