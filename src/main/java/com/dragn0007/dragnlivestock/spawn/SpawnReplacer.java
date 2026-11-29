@@ -138,7 +138,6 @@ public class SpawnReplacer {
 
     @SubscribeEvent
     public static void onSpawn(EntityJoinLevelEvent event) {
-        //TODO: Vanilla animals spawn wrongly when replace spawn egg animals is false
         Random random = new Random();
         Level level = event.getLevel();
         Entity eventEntity = event.getEntity();

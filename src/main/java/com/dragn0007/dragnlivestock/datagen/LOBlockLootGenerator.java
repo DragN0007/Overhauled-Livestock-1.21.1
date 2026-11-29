@@ -1,17 +1,18 @@
-package com.dragn0007.dragnlivestock.datagen.biglooter;
+package com.dragn0007.dragnlivestock.datagen;
 
 import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.items.LOItems;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Set;
 
-public class LOBlockLoot extends BlockLootSubProvider {
-    public LOBlockLoot() {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags());
+public class LOBlockLootGenerator extends BlockLootSubProvider {
+    protected LOBlockLootGenerator(HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
     @Override
@@ -42,7 +43,7 @@ public class LOBlockLoot extends BlockLootSubProvider {
     }
 
     @Override
-    public Iterable<Block> getKnownBlocks() {
-        return LOBlocks.BLOCKS.getEntries().stream().map(RegistryObject::get)::iterator;
+    protected Iterable<Block> getKnownBlocks() {
+        return LOBlocks.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
     }
 }

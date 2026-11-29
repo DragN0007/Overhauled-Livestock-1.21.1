@@ -1,13 +1,13 @@
 package com.dragn0007.dragnlivestock.datagen;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
-import com.dragn0007.dragnlivestock.compat.medievalembroidery.MECompatItems;
 import com.dragn0007.dragnlivestock.datagen.conditions.BlanketConfigCondition;
 import com.dragn0007.dragnlivestock.datagen.conditions.HolidayConfigCondition;
 import com.dragn0007.dragnlivestock.datagen.conditions.LOMAConfigCondition;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.util.LOTags;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -18,24 +18,22 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.ConditionalRecipe;
-import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
-import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.Tags;
 
-import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
 
-public class LORecipeMaker extends RecipeProvider implements IConditionBuilder {
-    public LORecipeMaker(PackOutput pOutput) {
-        super(pOutput);
+public class LORecipeMaker extends RecipeProvider {
+    public LORecipeMaker(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
-    public void buildRecipes(Consumer<FinishedRecipe> pFinishedRecipeConsumer) {
+    public void buildRecipes(RecipeOutput pFinishedRecipeConsumer) {
         buildCommonRecipes(pFinishedRecipeConsumer);
         buildDyeRecipes(pFinishedRecipeConsumer);
     }
 
-    public void buildCommonRecipes(Consumer<FinishedRecipe> pFinishedRecipeConsumer) {
+    public void buildCommonRecipes(RecipeOutput pFinishedRecipeConsumer) {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, LOItems.VARA.get())
                 .define('A', Items.STICK)
                 .define('B', Items.IRON_NUGGET)
@@ -1694,39 +1692,39 @@ public class LORecipeMaker extends RecipeProvider implements IConditionBuilder {
                 .unlockedBy("has_caribou", has(LOItems.CARIBOU.get())).save(pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("dragnlivestock", "cooked_caribou_campfire_cooking"));
         }
 
-    public void buildDyeRecipes(Consumer<FinishedRecipe> pFinishedRecipeConsumer) {
-        ConditionalRecipe.builder()
-                .addCondition(new ModLoadedCondition("medievalembroidery"))
-                .addRecipe(
-                        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.LEATHER_RUMP_STRAPS.get())
-                                .define('A', Items.LEATHER)
-                                .define('B', LOTags.Items.CRAFTING_METAL_NUGGETS)
-                                .pattern("BAB")
-                                .pattern("A A")
-                                .pattern("A A")
-                                .unlockedBy("has_iron", has(LOTags.Items.CRAFTING_METAL_NUGGETS))
-                                ::save).build
-                        (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", MECompatItems.LEATHER_RUMP_STRAPS.get().toString()));
-
-        ConditionalRecipe.builder()
-                .addCondition(new ModLoadedCondition("medievalembroidery"))
-                .addRecipe(
-                        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, MECompatItems.BLACK_RUMP_STRAPS.get())
-                                .requires(MECompatItems.LEATHER_RUMP_STRAPS.get())
-                                .requires(Items.BLACK_DYE)
-                                .unlockedBy("has_rump_straps", has(MECompatItems.LEATHER_RUMP_STRAPS.get()))
-                                ::save).build
-                        (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", MECompatItems.BLACK_RUMP_STRAPS.get().toString()));
-
-        ConditionalRecipe.builder()
-                .addCondition(new ModLoadedCondition("medievalembroidery"))
-                .addRecipe(
-                        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, MECompatItems.WHITE_RUMP_STRAPS.get())
-                                .requires(MECompatItems.LEATHER_RUMP_STRAPS.get())
-                                .requires(Items.WHITE_DYE)
-                                .unlockedBy("has_rump_straps", has(MECompatItems.LEATHER_RUMP_STRAPS.get()))
-                                ::save).build
-                        (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", MECompatItems.WHITE_RUMP_STRAPS.get().toString()));
+    public void buildDyeRecipes(RecipeOutput pFinishedRecipeConsumer) {
+//        ConditionalRecipe.builder()
+//                .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                .addRecipe(
+//                        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.LEATHER_RUMP_STRAPS.get())
+//                                .define('A', Items.LEATHER)
+//                                .define('B', LOTags.Items.CRAFTING_METAL_NUGGETS)
+//                                .pattern("BAB")
+//                                .pattern("A A")
+//                                .pattern("A A")
+//                                .unlockedBy("has_iron", has(LOTags.Items.CRAFTING_METAL_NUGGETS))
+//                                ::save).build
+//                        (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", MECompatItems.LEATHER_RUMP_STRAPS.get().toString()));
+//
+//        ConditionalRecipe.builder()
+//                .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                .addRecipe(
+//                        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, MECompatItems.BLACK_RUMP_STRAPS.get())
+//                                .requires(MECompatItems.LEATHER_RUMP_STRAPS.get())
+//                                .requires(Items.BLACK_DYE)
+//                                .unlockedBy("has_rump_straps", has(MECompatItems.LEATHER_RUMP_STRAPS.get()))
+//                                ::save).build
+//                        (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", MECompatItems.BLACK_RUMP_STRAPS.get().toString()));
+//
+//        ConditionalRecipe.builder()
+//                .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                .addRecipe(
+//                        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, MECompatItems.WHITE_RUMP_STRAPS.get())
+//                                .requires(MECompatItems.LEATHER_RUMP_STRAPS.get())
+//                                .requires(Items.WHITE_DYE)
+//                                .unlockedBy("has_rump_straps", has(MECompatItems.LEATHER_RUMP_STRAPS.get()))
+//                                ::save).build
+//                        (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", MECompatItems.WHITE_RUMP_STRAPS.get().toString()));
 
 
         for (DyeColor color : DyeColor.values()) {
@@ -1865,51 +1863,51 @@ public class LORecipeMaker extends RecipeProvider implements IConditionBuilder {
                             (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, color.getName() + "_accented_heavy_saddle"));
 
 
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_CAPES.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .pattern("AA")
-                                    .pattern("BA")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                    (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_cape"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_FULLS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .pattern("  A")
-                                    .pattern("AAA")
-                                    .pattern("BAB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_full"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_HALFS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .pattern("AA ")
-                                    .pattern("BAB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_half"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_SHOULDERS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .pattern(" A")
-                                    .pattern("AA")
-                                    .pattern("AB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_shoulder"));
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_CAPES.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .pattern("AA")
+//                                    .pattern("BA")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                    (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_cape"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_FULLS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .pattern("  A")
+//                                    .pattern("AAA")
+//                                    .pattern("BAB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_full"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_HALFS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .pattern("AA ")
+//                                    .pattern("BAB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_half"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.SOLID_CAPARISON_SHOULDERS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .pattern(" A")
+//                                    .pattern("AA")
+//                                    .pattern("AB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", color.getName() + "_caparison_shoulder"));
         }
 
         for (DyeColor color : DyeColor.values()) {
@@ -1955,55 +1953,55 @@ public class LORecipeMaker extends RecipeProvider implements IConditionBuilder {
                             (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, color.getName() + "_accented_black_heavy_saddle"));
 
 
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_CAPES.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.BLACK_CARPET)
-                                    .pattern("CA")
-                                    .pattern("BA")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_cape"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_FULLS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.BLACK_CARPET)
-                                    .pattern("  C")
-                                    .pattern("ACA")
-                                    .pattern("BAB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_full"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_HALFS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.BLACK_CARPET)
-                                    .pattern("AC ")
-                                    .pattern("BAB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_half"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_SHOULDERS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.BLACK_CARPET)
-                                    .pattern(" C")
-                                    .pattern("CA")
-                                    .pattern("AB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_shoulder"));
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_CAPES.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.BLACK_CARPET)
+//                                    .pattern("CA")
+//                                    .pattern("BA")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_cape"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_FULLS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.BLACK_CARPET)
+//                                    .pattern("  C")
+//                                    .pattern("ACA")
+//                                    .pattern("BAB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_full"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_HALFS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.BLACK_CARPET)
+//                                    .pattern("AC ")
+//                                    .pattern("BAB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_half"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.BLACK_CHECKER_CAPARISON_SHOULDERS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.BLACK_CARPET)
+//                                    .pattern(" C")
+//                                    .pattern("CA")
+//                                    .pattern("AB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "black_" + color.getName() + "_caparison_shoulder"));
         }
 
         for (DyeColor color : DyeColor.values()) {
@@ -2048,55 +2046,55 @@ public class LORecipeMaker extends RecipeProvider implements IConditionBuilder {
                             (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, color.getName() + "_accented_white_heavy_saddle"));
 
 
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_CAPES.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.WHITE_CARPET)
-                                    .pattern("CA")
-                                    .pattern("BA")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_cape"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_FULLS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.WHITE_CARPET)
-                                    .pattern("  C")
-                                    .pattern("ACA")
-                                    .pattern("BAB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_full"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_HALFS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.WHITE_CARPET)
-                                    .pattern("AC ")
-                                    .pattern("BAB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_half"));
-
-            ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition("medievalembroidery"))
-                    .addRecipe(
-                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_SHOULDERS.get(color).get())
-                                    .define('A', carpetItem)
-                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
-                                    .define('C', Items.WHITE_CARPET)
-                                    .pattern(" C")
-                                    .pattern("CA")
-                                    .pattern("AB")
-                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
-                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_shoulder"));
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_CAPES.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.WHITE_CARPET)
+//                                    .pattern("CA")
+//                                    .pattern("BA")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_cape"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_FULLS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.WHITE_CARPET)
+//                                    .pattern("  C")
+//                                    .pattern("ACA")
+//                                    .pattern("BAB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_full"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_HALFS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.WHITE_CARPET)
+//                                    .pattern("AC ")
+//                                    .pattern("BAB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_half"));
+//
+//            ConditionalRecipe.builder()
+//                    .addCondition(new ModLoadedCondition("medievalembroidery"))
+//                    .addRecipe(
+//                            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MECompatItems.WHITE_CHECKER_CAPARISON_SHOULDERS.get(color).get())
+//                                    .define('A', carpetItem)
+//                                    .define('B', LOTags.Items.GOLD_METAL_NUGGETS)
+//                                    .define('C', Items.WHITE_CARPET)
+//                                    .pattern(" C")
+//                                    .pattern("CA")
+//                                    .pattern("AB")
+//                                    .unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))::save).build
+//                            (pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath("medievalembroidery", "white_" + color.getName() + "_caparison_shoulder"));
 
         }
     }
