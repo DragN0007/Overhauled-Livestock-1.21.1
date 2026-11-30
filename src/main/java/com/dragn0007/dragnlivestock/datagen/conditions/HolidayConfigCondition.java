@@ -1,47 +1,15 @@
 package com.dragn0007.dragnlivestock.datagen.conditions;
 
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
-import com.google.gson.JsonObject;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
+import com.mojang.serialization.MapCodec;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 public class HolidayConfigCondition implements ICondition {
-    private final ResourceLocation conditionId;
-
-    public HolidayConfigCondition(ResourceLocation id) {
-        this.conditionId = id;
-    }
+    @Override
+    public boolean test(ICondition.IContext iContext) {return LivestockOverhaulCommonConfig.ALLOW_HOLIDAY_EVENTS.get();}
 
     @Override
-    public ResourceLocation getID() {
-        return this.conditionId;
-    }
+    public MapCodec<? extends ICondition> codec() {return CODEC;}
 
-    @Override
-    public boolean test(IContext context) {
-        return LivestockOverhaulCommonConfig.ALLOW_HOLIDAY_EVENTS.get();
-    }
-
-    public static class Serializer implements IConditionSerializer<HolidayConfigCondition> {
-        private final ResourceLocation conditionId;
-
-        public Serializer(ResourceLocation id) {
-            this.conditionId = id;
-        }
-
-        @Override
-        public void write(JsonObject json, HolidayConfigCondition condition) {
-        }
-
-        @Override
-        public HolidayConfigCondition read(JsonObject json) {
-            return new HolidayConfigCondition(this.conditionId);
-        }
-
-        @Override
-        public ResourceLocation getID() {
-            return this.conditionId;
-        }
-    }
+    public static final MapCodec<HolidayConfigCondition> CODEC = MapCodec.unit(HolidayConfigCondition::new);
 }

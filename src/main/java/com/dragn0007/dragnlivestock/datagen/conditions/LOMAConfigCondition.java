@@ -1,49 +1,19 @@
 package com.dragn0007.dragnlivestock.datagen.conditions;
 
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
-import com.google.gson.JsonObject;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
-import net.minecraftforge.fml.ModList;
+import com.mojang.serialization.MapCodec;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 public class LOMAConfigCondition implements ICondition {
-    private final ResourceLocation conditionId;
-
-    public LOMAConfigCondition(ResourceLocation id) {
-        this.conditionId = id;
-    }
-
     @Override
-    public ResourceLocation getID() {
-        return this.conditionId;
-    }
-
-    @Override
-    public boolean test(IContext context) {
+    public boolean test(ICondition.IContext iContext) {
         return !ModList.get().isLoaded("dragnloequestrian") ||
                 (LivestockOverhaulCommonConfig.ALLOW_ACCENTED_SADDLES.get() && ModList.get().isLoaded("dragnloequestrian"));
     }
 
-    public static class Serializer implements IConditionSerializer<LOMAConfigCondition> {
-        private final ResourceLocation conditionId;
+    @Override
+    public MapCodec<? extends ICondition> codec() {return CODEC;}
 
-        public Serializer(ResourceLocation id) {
-            this.conditionId = id;
-        }
-
-        @Override
-        public void write(JsonObject json, LOMAConfigCondition condition) {
-        }
-
-        @Override
-        public LOMAConfigCondition read(JsonObject json) {
-            return new LOMAConfigCondition(this.conditionId);
-        }
-
-        @Override
-        public ResourceLocation getID() {
-            return this.conditionId;
-        }
-    }
+    public static final MapCodec<LOMAConfigCondition> CODEC = MapCodec.unit(LOMAConfigCondition::new);
 }

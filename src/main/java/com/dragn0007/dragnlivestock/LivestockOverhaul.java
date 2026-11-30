@@ -3,6 +3,7 @@ package com.dragn0007.dragnlivestock;
 import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.common.event.NeoForgeEvent;
 import com.dragn0007.dragnlivestock.common.gui.LOMenuTypes;
+import com.dragn0007.dragnlivestock.datagen.conditions.BlanketConfigCondition;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.items.LOItemGroup;
 import com.dragn0007.dragnlivestock.items.LOItems;
@@ -10,6 +11,7 @@ import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulClientConfig;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -20,11 +22,15 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
 
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.function.Supplier;
 
 @Mod(LivestockOverhaul.MODID)
 public class LivestockOverhaul {
@@ -43,13 +49,6 @@ public class LivestockOverhaul {
         NeoForge.EVENT_BUS.addListener(NeoForgeEvent::onUseMountRegistry);
         NeoForge.EVENT_BUS.addListener(NeoForgeEvent::onUseMagnifyingGlass);
 
-//        if (ModList.get().isLoaded("medievalembroidery")) {MECompatItems.register(eventBus);}
-
-//        new CraftingHelper(new BlanketConfigCondition.Serializer(ResourceLocation.fromNamespaceAndPath(MODID, "blanket_config_condition")));
-//        new CraftingHelper(new HolidayConfigCondition.Serializer(ResourceLocation.fromNamespaceAndPath(MODID, "holiday_config_condition")));
-//        new CraftingHelper(new LOMAConfigCondition.Serializer(ResourceLocation.fromNamespaceAndPath(MODID, "mount_additions_config_condition")));
-//        new CraftingHelper(new TFCCondition.Serializer(ResourceLocation.fromNamespaceAndPath(MODID, "tfc_condition")));
-
         modContainer.registerConfig(ModConfig.Type.CLIENT, LivestockOverhaulClientConfig.SPEC, "livestock-overhaul-client.toml");
         modContainer.registerConfig(ModConfig.Type.COMMON, LivestockOverhaulCommonConfig.SPEC, "livestock-overhaul-common.toml");
         NeoForge.EVENT_BUS.register(this);
@@ -57,6 +56,9 @@ public class LivestockOverhaul {
         LOGGER.info("Registered Livestock Overhaul.");
         LOGGER.info("Do not remove this mod without running the Failsafe Config!");
     }
+
+    public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITION_CODECS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MODID);
+    public static final Supplier<MapCodec<BlanketConfigCondition>> BLANKETS_ENABLED = CONDITION_CODECS.register("blankets_enabled", () -> BlanketConfigCondition.CODEC);
 
     public static void warn(Player entity){
         LocalDate date = LocalDate.now();

@@ -1,47 +1,15 @@
 package com.dragn0007.dragnlivestock.datagen.conditions;
 
-import com.google.gson.JsonObject;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
-import net.minecraftforge.fml.ModList;
+import com.mojang.serialization.MapCodec;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 public class TFCCondition implements ICondition {
-    private final ResourceLocation conditionId;
-
-    public TFCCondition(ResourceLocation id) {
-        this.conditionId = id;
-    }
+    @Override
+    public boolean test(ICondition.IContext iContext) {return ModList.get().isLoaded("tfc");}
 
     @Override
-    public ResourceLocation getID() {
-        return this.conditionId;
-    }
+    public MapCodec<? extends ICondition> codec() {return CODEC;}
 
-    @Override
-    public boolean test(IContext context) {
-        return ModList.get().isLoaded("tfc");
-    }
-
-    public static class Serializer implements IConditionSerializer<TFCCondition> {
-        private final ResourceLocation conditionId;
-
-        public Serializer(ResourceLocation id) {
-            this.conditionId = id;
-        }
-
-        @Override
-        public void write(JsonObject json, TFCCondition condition) {
-        }
-
-        @Override
-        public TFCCondition read(JsonObject json) {
-            return new TFCCondition(this.conditionId);
-        }
-
-        @Override
-        public ResourceLocation getID() {
-            return this.conditionId;
-        }
-    }
+    public static final MapCodec<BlanketConfigCondition> CODEC = MapCodec.unit(BlanketConfigCondition::new);
 }
