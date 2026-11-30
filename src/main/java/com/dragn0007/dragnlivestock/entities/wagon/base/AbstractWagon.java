@@ -37,8 +37,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
@@ -102,12 +104,10 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
                     continue;
             animal.setNoAi(true);
             animal.setInvulnerable(true);
-            animal.setMaxUpStep(1.0F);
             if(animal.isLeashed()) {
                 setAnimal(null, i);
                 animal.setNoAi(false);
                 animal.setInvulnerable(false);
-                animal.setMaxUpStep(animal.getStepHeight());
             } else if(!isAnimalInRange(i))
                 animal.setPos(rotateY(animalPositions[i], getYRot()).add(position()));
         }
@@ -122,15 +122,6 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
         final Vec3 velocity = forward.scale(speed);
 
         Vec3 move = collide(velocity);
-
-//        for(int i = 0; i < animals.length; i++) { // Get the smallest distance in case there's blocking
-//            Mob animal = getAnimal(i);
-//            if(animal != null) {
-//                Vec3 m = animal.collide(velocity);
-//                if(m.horizontalDistanceSqr() < move.horizontalDistanceSqr())
-//                    move = m;
-//            }
-//        }
 
         for(int i = 0; i < animals.length; i++) { // Get the smallest distance in case there's blocking
             Mob animal = getAnimal(i);
@@ -183,12 +174,6 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
             return;
 
         Vec3[] displacements = new Vec3[animals.length];
-
-//        for(int i = 0; i < animals.length; i++) {
-//            displacements[i] = collideSteering(i, steer);
-//            if(displacements[i].equals(Vec3.ZERO))
-//                return;
-//        }
 
         for (int i = 0; i < animals.length; i++) {
             Vec3 d = collideSteering(i, steer);
