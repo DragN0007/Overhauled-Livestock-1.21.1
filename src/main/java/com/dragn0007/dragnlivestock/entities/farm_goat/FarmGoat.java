@@ -509,9 +509,6 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 	public void setQuality(int i) {this.entityData.set(QUALITY, i);}
 
 	@Override
-	public void updateContainerEquipment() {if(!this.level().isClientSide) this.setDecorItem(this.inventory.getItem(1));}
-
-	@Override
 	public int decorSlot() {return 1;}
 
 	@Override

@@ -10,6 +10,7 @@ import com.dragn0007.dragnlivestock.util.LOTags;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -37,6 +38,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -796,7 +798,11 @@ public class OChicken extends Animal implements GeoEntity, Taggable {
             CompoundTag childNBT = new CompoundTag();
             child.save(childNBT);
             childNBT.remove("UUID");
-            fertilizedEgg.setTag(childNBT);
+
+			fertilizedEgg.set(DataComponents.CUSTOM_DATA, CustomData.of(childNBT));
+			CustomData customData = fertilizedEgg.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+			CompoundTag tag = customData.copyTag();
+			fertilizedEgg.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 
             ItemEntity eggEntity = new ItemEntity(serverLevel, this.getX(), this.getY(), this.getZ(), fertilizedEgg);
             serverLevel.addFreshEntity(eggEntity);
