@@ -34,8 +34,10 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -89,7 +91,8 @@ public class LivestockOverhaulClientEvent {
         EntityRenderers.register(EntityType.TADPOLE, ReplacedTadpoleRender::new);
 
         event.enqueueWork(() -> ItemProperties.register(LOItems.ANIMAL_CRATE.get(), ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "captured"), (stack, level, entity, seed) -> {
-            boolean captured = stack.hasTag() && stack.getTag().getBoolean(LivestockOverhaul.MODID + ":captured");
+            CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
+            boolean captured = customData != null && customData.copyTag().getBoolean(LivestockOverhaul.MODID + ":captured");
             return captured ? 1.0F : 0.0F;
         }));
     }
