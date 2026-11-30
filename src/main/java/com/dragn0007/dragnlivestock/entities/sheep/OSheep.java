@@ -288,8 +288,8 @@ public class OSheep extends Animal implements GeoEntity, Taggable {
 					return InteractionResult.SUCCESS;
 				}
 			}
-			SheepBreed.Breed currentBreed = SheepBreed.Breed.values()[this.getBreed()];
-			SheepBreed.Breed nextBreed = currentBreed.next();
+			SheepBreeds currentBreed = SheepBreeds.values()[this.getBreed()];
+			SheepBreeds nextBreed = currentBreed.next();
 			this.setBreed(nextBreed.ordinal());
 			this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
 			return InteractionResult.SUCCESS;
@@ -538,7 +538,7 @@ public class OSheep extends Animal implements GeoEntity, Taggable {
 		if (spawnGroupData == null) {spawnGroupData = new AgeableMobGroupData(0.2F);}
 		Random random = new Random();
 
-		this.setBreed(random.nextInt(SheepBreed.Breed.values().length));
+		this.setBreed(random.nextInt(SheepBreeds.values().length));
 		this.setGender(random.nextInt(Gender.values().length));
 
 		if (LivestockOverhaulCommonConfig.QUALITY.get()) this.setQuality(random.nextInt(30));
@@ -617,7 +617,7 @@ public class OSheep extends Animal implements GeoEntity, Taggable {
 		} else if (breedChance < (100 - LivestockOverhaulCommonConfig.BREED_CHANCE.get())) {
 			breed = partner.getBreed();
 		} else {
-			breed = this.random.nextInt(SheepBreed.Breed.values().length);
+			breed = this.random.nextInt(SheepBreeds.values().length);
 		}
 		lamb.setBreed(breed);
 

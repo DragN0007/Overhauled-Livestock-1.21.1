@@ -177,8 +177,8 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 					return InteractionResult.SUCCESS;
 				}
 			}
-			PigBreed.Breed currentBreed = PigBreed.Breed.values()[this.getBreed()];
-			PigBreed.Breed nextBreed = currentBreed.next();
+			PigBreeds currentBreed = PigBreeds.values()[this.getBreed()];
+			PigBreeds nextBreed = currentBreed.next();
 			this.setBreed(nextBreed.ordinal());
 			this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
 			return InteractionResult.SUCCESS;
@@ -292,7 +292,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 		Random random = new Random();
 		setVariant(random.nextInt(OPigModel.Variant.values().length));
 		setOverlayVariant(random.nextInt(OPigRenderLayer.Overlay.values().length));
-		setBreed(random.nextInt(PigBreed.Breed.values().length));
+		setBreed(random.nextInt(PigBreeds.values().length));
 		setGender(random.nextInt(Gender.values().length));
 		if (LivestockOverhaulCommonConfig.QUALITY.get()) this.setQuality(random.nextInt(30));
 		return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
@@ -382,7 +382,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 		} else if (breedChance < (100 - LivestockOverhaulCommonConfig.BREED_CHANCE.get())) {
 			breed = partner.getBreed();
 		} else {
-			breed = this.random.nextInt(PigBreed.Breed.values().length);
+			breed = this.random.nextInt(PigBreeds.values().length);
 		}
 		piglet.setBreed(breed);
 

@@ -456,7 +456,7 @@ public class OMule extends AbstractOMount implements GeoEntity {
 	}
 
 	public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OMule.class, EntityDataSerializers.INT);
-	public ResourceLocation getModelResource() {return MuleBreed.breedFromOrdinal(getBreed()).resourceLocation;}
+	public ResourceLocation getModelResource() {return MuleBreeds.breedFromOrdinal(getBreed()).resourceLocation;}
 	public int getBreed() {return this.entityData.get(BREED);}
 	public void setBreed(int breed) {this.entityData.set(BREED, breed);}
 
@@ -539,7 +539,7 @@ public class OMule extends AbstractOMount implements GeoEntity {
 		if (spawnGroupData == null) {spawnGroupData = new AgeableMobGroupData(0.2F);}
 		Random random = new Random();
 		this.setGender(random.nextInt(Gender.values().length));
-		this.setBreed(random.nextInt(MuleBreed.values().length));
+		this.setBreed(random.nextInt(MuleBreeds.values().length));
 
 		if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
 			this.setColor();

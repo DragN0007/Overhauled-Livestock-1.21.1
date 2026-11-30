@@ -78,7 +78,7 @@ public class ORabbitModel extends DefaultedEntityGeoModel<ORabbit> {
 
     @Override
     public ResourceLocation getModelResource(ORabbit object) {
-        return RabbitBreed.Breed.breedFromOrdinal(object.getBreed()).resourceLocation;
+        return RabbitBreeds.breedFromOrdinal(object.getBreed()).resourceLocation;
     }
 
     public static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();

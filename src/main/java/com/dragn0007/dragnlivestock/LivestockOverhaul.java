@@ -3,7 +3,6 @@ package com.dragn0007.dragnlivestock;
 import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.common.event.NeoForgeEvent;
 import com.dragn0007.dragnlivestock.common.gui.LOMenuTypes;
-import com.dragn0007.dragnlivestock.common.network.LOPackets;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.items.LOItemGroup;
 import com.dragn0007.dragnlivestock.items.LOItems;
@@ -40,7 +39,6 @@ public class LivestockOverhaul {
         LOMenuTypes.register(eventBus);
         LOSoundEvents.register(eventBus);
         LODataComponents.register(eventBus);
-        LOPackets.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent warn) -> warn(warn.getEntity()));
         NeoForge.EVENT_BUS.addListener(NeoForgeEvent::onUseMountRegistry);
         NeoForge.EVENT_BUS.addListener(NeoForgeEvent::onUseMagnifyingGlass);
