@@ -127,7 +127,6 @@ public class ODonkeyScreen extends AbstractContainerScreen<ODonkeyMenu> {
         this.yMouse = (float)mouseY;
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
-        this.renderBreedLabel(graphics);
     }
 
     private void renderBaseCoatLabel(GuiGraphics graphics) {
