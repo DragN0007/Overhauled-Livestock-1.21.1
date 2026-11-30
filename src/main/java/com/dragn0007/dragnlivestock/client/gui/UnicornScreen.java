@@ -38,6 +38,8 @@ public class UnicornScreen extends AbstractContainerScreen<UnicornMenu> {
     public int genderFLabelX;
     public int genderMLabelX;
     public int genderLabelY;
+    private float xMouse;
+    private float yMouse;
 
     public UnicornScreen(UnicornMenu unicornMenu, Inventory inventory, Component component) {
         super(unicornMenu, inventory, component);
@@ -118,11 +120,10 @@ public class UnicornScreen extends AbstractContainerScreen<UnicornMenu> {
             }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 51, y + 60, 17, (float)(x + 51), (float)(y + 75 - 50), this.unicorn);
-
-        renderBreedLabel(graphics);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.unicorn);
 
         if (LivestockOverhaulClientConfig.HORSE_COAT_GUI.get()) {
+            renderBreedLabel(graphics);
             renderBaseCoatLabel(graphics);
             renderMarkingLabel(graphics);
             renderHornLabel(graphics);
@@ -136,11 +137,11 @@ public class UnicornScreen extends AbstractContainerScreen<UnicornMenu> {
         }
     }
 
-    @Override
-    public void render(GuiGraphics graphics, int i, int i1, float v) {
-        renderBackground(graphics, i, i1, v);
-        super.render(graphics, i, i1, v);
-        this.renderTooltip(graphics, i, i1);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.xMouse = (float)mouseX;
+        this.yMouse = (float)mouseY;
+        super.render(graphics, mouseX, mouseY, partialTick);
+        this.renderTooltip(graphics, mouseX, mouseY);
         this.renderBreedLabel(graphics);
     }
 
