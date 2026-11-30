@@ -46,7 +46,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 
-@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT.CLIENT)
+@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT)
 public class LivestockOverhaulClientEvent {
 
     @SubscribeEvent

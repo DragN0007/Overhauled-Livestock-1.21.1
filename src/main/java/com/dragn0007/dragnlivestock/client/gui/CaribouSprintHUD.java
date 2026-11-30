@@ -3,6 +3,7 @@ package com.dragn0007.dragnlivestock.client.gui;
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.entities.caribou.Caribou;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulClientConfig;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
@@ -18,10 +19,11 @@ public class CaribouSprintHUD {
 
     @SubscribeEvent
     public static void onFMLClientSetupEvent(RegisterGuiLayersEvent event) {
-
-        event.registerAbove(VanillaGuiLayers.HOTBAR, "caribou_sprint_hud", (gui, guiGraphics, partialTick, screenWidth, screenHeight) -> {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "caribou_sprint_hud"), (guiGraphics, deltaTracker) -> {
             Minecraft minecraft = Minecraft.getInstance();
             LivingEntity livingEntity = (LivingEntity) minecraft.getCameraEntity();
+            int screenWidth = guiGraphics.guiWidth();
+            int screenHeight = guiGraphics.guiHeight();
 
             if(!minecraft.options.hideGui && livingEntity.getVehicle() instanceof Caribou caribou) {
                 if (caribou.getControllingPassenger() instanceof LocalPlayer && livingEntity instanceof LocalPlayer) {
@@ -45,7 +47,9 @@ public class CaribouSprintHUD {
                         guiGraphics.blit(location, x, y, 0, 0, 32, 50);
                     }
 
-                    gui.setupOverlayRenderState(true, false);
+                    RenderSystem.enableBlend();
+                    RenderSystem.defaultBlendFunc();
+                    RenderSystem.disableDepthTest();
                 }
             }
         });

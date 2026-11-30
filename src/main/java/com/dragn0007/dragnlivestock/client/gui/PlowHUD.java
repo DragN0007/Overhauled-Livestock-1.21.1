@@ -2,37 +2,38 @@ package com.dragn0007.dragnlivestock.client.gui;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.entities.wagon.Plow;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
-@Mod.EventBusSubscriber(modid = LivestockOverhaul.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT)
 public class PlowHUD {
 
     @SubscribeEvent
-    public static void onFMLClientSetupEvent(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "plow_hud", (gui, guiGraphics, partialTick, screenWidth, screenHeight) -> {
+    public static void onFMLClientSetupEvent(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "plow_hud"), (guiGraphics, deltaTracker) -> {
             Minecraft minecraft = Minecraft.getInstance();
-            Player player = (Player) minecraft.getCameraEntity();
+            LivingEntity player = (LivingEntity) minecraft.getCameraEntity();
+            int screenWidth = guiGraphics.guiWidth();
+            int screenHeight = guiGraphics.guiHeight();
 
             if(!minecraft.options.hideGui && player instanceof LocalPlayer && player.getVehicle() instanceof Plow plow) {
                 Plow.Mode mode = Plow.Mode.values()[plow.mode()];
                 ResourceLocation texture = mode.texture;
-
                 int x = (screenWidth / 2) + 92;
                 int y = screenHeight - 32;
-
-                gui.setupOverlayRenderState(true, false);
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+                RenderSystem.disableDepthTest();
                 guiGraphics.blit(texture, x, y, 0, 0, 32, 32);
 
             }
         });
-
     }
 }

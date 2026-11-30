@@ -3,25 +3,26 @@ package com.dragn0007.dragnlivestock.client.gui;
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulClientConfig;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
-@Mod.EventBusSubscriber(modid = LivestockOverhaul.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT)
 public class DonkeySprintHUD {
 
     @SubscribeEvent
-    public static void onFMLClientSetupEvent(RegisterGuiOverlaysEvent event) {
-
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "donkey_sprint_hud", (gui, guiGraphics, partialTick, screenWidth, screenHeight) -> {
+    public static void onFMLClientSetupEvent(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "donkey_sprint_hud"), (guiGraphics, deltaTracker) -> {
             Minecraft minecraft = Minecraft.getInstance();
             LivingEntity livingEntity = (LivingEntity) minecraft.getCameraEntity();
+            int screenWidth = guiGraphics.guiWidth();
+            int screenHeight = guiGraphics.guiHeight();
 
             if(!minecraft.options.hideGui && livingEntity.getVehicle() instanceof ODonkey donkey) {
                 if (donkey.getControllingPassenger() instanceof LocalPlayer && livingEntity instanceof LocalPlayer) {
@@ -45,12 +46,11 @@ public class DonkeySprintHUD {
                         guiGraphics.blit(location, x, y, 0, 0, 32, 50);
                     }
 
-                    gui.setupOverlayRenderState(true, false);
-
-
+                    RenderSystem.enableBlend();
+                    RenderSystem.defaultBlendFunc();
+                    RenderSystem.disableDepthTest();
                 }
             }
         });
-
     }
 }
