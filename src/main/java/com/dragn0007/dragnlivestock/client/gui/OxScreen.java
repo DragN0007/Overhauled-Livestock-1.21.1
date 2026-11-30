@@ -14,6 +14,8 @@ import net.minecraft.world.entity.player.Inventory;
 public class OxScreen extends AbstractContainerScreen<OxMenu> {
     public static final ResourceLocation OX_INVENTORY_LOCATION = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/gui/ox.png");
     public final AbstractOMount ox;
+    private float xMouse;
+    private float yMouse;
 
     public OxScreen(OxMenu oxMenu, Inventory inventory, Component component) {
         super(oxMenu, inventory, component);
@@ -42,11 +44,11 @@ public class OxScreen extends AbstractContainerScreen<OxMenu> {
         }
     }
 
-    @Override
-    public void render(GuiGraphics p_281697_, int p_282103_, int p_283529_, float p_283079_) {
-        this.renderBackground(p_281697_);
-        super.render(p_281697_, p_282103_, p_283529_, p_283079_);
-        this.renderTooltip(p_281697_, p_282103_, p_283529_);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.xMouse = (float)mouseX;
+        this.yMouse = (float)mouseY;
+        super.render(graphics, mouseX, mouseY, partialTick);
+        this.renderTooltip(graphics, mouseX, mouseY);
     }
 }
 

@@ -36,6 +36,8 @@ public class OMuleScreen extends AbstractContainerScreen<OMuleMenu> {
     public int genderFLabelX;
     public int genderMLabelX;
     public int genderLabelY;
+    private float xMouse;
+    private float yMouse;
 
     public OMuleScreen(OMuleMenu oMuleMenu, Inventory inventory, Component component) {
         super(oMuleMenu, inventory, component);
@@ -112,11 +114,10 @@ public class OMuleScreen extends AbstractContainerScreen<OMuleMenu> {
             }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 51, y + 60, 17, (float)(x + 51), (float)(y + 75 - 50), this.oMule);
-
-        renderBreedLabel(graphics);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.oMule);
 
         if (LivestockOverhaulClientConfig.HORSE_COAT_GUI.get()) {
+            renderBreedLabel(graphics);
             renderBaseCoatLabel(graphics);
             renderMarkingLabel(graphics);
             renderSpeedLabel(graphics);
@@ -129,11 +130,11 @@ public class OMuleScreen extends AbstractContainerScreen<OMuleMenu> {
         }
     }
 
-    @Override
-    public void render(GuiGraphics graphics, int i, int i1, float v) {
-        renderBackground(graphics, i, i1, v);
-        super.render(graphics, i, i1, v);
-        this.renderTooltip(graphics, i, i1);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.xMouse = (float)mouseX;
+        this.yMouse = (float)mouseY;
+        super.render(graphics, mouseX, mouseY, partialTick);
+        this.renderTooltip(graphics, mouseX, mouseY);
         this.renderBreedLabel(graphics);
     }
 

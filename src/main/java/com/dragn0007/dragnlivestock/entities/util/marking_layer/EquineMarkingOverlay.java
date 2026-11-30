@@ -32,7 +32,6 @@ public enum EquineMarkingOverlay {
         REVERSE_FULL_SILVER(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/overlay/reverse_full_silver.png")),
         MINIMAL_SABINO(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/overlay/minimal_sabino.png")),
         LIGHT_MARKER_OVERO(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/overlay/light_marker_overo.png"));
-
         public final ResourceLocation resourceLocation;
         EquineMarkingOverlay(ResourceLocation resourceLocation) {this.resourceLocation = resourceLocation;}
         public static EquineMarkingOverlay overlayFromOrdinal(int overlay) { return EquineMarkingOverlay.values()[overlay % EquineMarkingOverlay.values().length];}

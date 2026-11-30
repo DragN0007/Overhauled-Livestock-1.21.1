@@ -41,6 +41,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 
 @EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT.CLIENT)
@@ -85,28 +86,31 @@ public class LivestockOverhaulClientEvent {
         EntityRenderers.register(EntityTypes.CABRIOLET.get(), c -> new WagonRenderer<>(c, "cabriolet"));
         EntityRenderers.register(EntityTypes.SLEIGH.get(), c -> new WagonRenderer<>(c, "sleigh"));
 
-        MenuScreens.create(LOMenuTypes.O_HORSE_MENU.get(), OHorseScreen::new);
-        MenuScreens.create(LOMenuTypes.OX_MENU.get(), OxScreen::new);
-        MenuScreens.create(LOMenuTypes.O_MOUNT_MENU.get(), OMountScreen::new);
-        MenuScreens.create(LOMenuTypes.O_MULE_MENU.get(), OMuleScreen::new);
-        MenuScreens.create(LOMenuTypes.O_DONKEY_MENU.get(), ODonkeyScreen::new);
-        MenuScreens.create(LOMenuTypes.O_CAMEL_MENU.get(), OCamelScreen::new);
-        MenuScreens.create(LOMenuTypes.O_CARIBOU_MENU.get(), CaribouScreen::new);
-        MenuScreens.create(LOMenuTypes.UNICORN_MENU.get(), UnicornScreen::new);
-
-        MenuScreens.create(LOMenuTypes.HUGE_INVENTORY_WAGON.get(), HugeWagonScreen::new);
-        MenuScreens.create(LOMenuTypes.DEFAULT_INVENTORY_WAGON.get(), DefaultWagonScreen::new);
-        MenuScreens.create(LOMenuTypes.SMALL_INVENTORY_WAGON.get(), SmallWagonScreen::new);
-        MenuScreens.create(LOMenuTypes.TINY_INVENTORY_WAGON.get(), TinyWagonScreen::new);
-        MenuScreens.create(LOMenuTypes.LUMBER_WAGON.get(), LumberWagonScreen::new);
-        MenuScreens.create(LOMenuTypes.MINING_CART.get(), MiningCartScreen::new);
-
         EntityRenderers.register(EntityType.TADPOLE, ReplacedTadpoleRender::new);
 
         event.enqueueWork(() -> ItemProperties.register(LOItems.ANIMAL_CRATE.get(), ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "captured"), (stack, level, entity, seed) -> {
             boolean captured = stack.hasTag() && stack.getTag().getBoolean(LivestockOverhaul.MODID + ":captured");
             return captured ? 1.0F : 0.0F;
         }));
+    }
+
+    @SubscribeEvent
+    public static void clientSetupEvent(RegisterMenuScreensEvent event) {
+        event.register(LOMenuTypes.O_HORSE_MENU.get(), OHorseScreen::new);
+        event.register(LOMenuTypes.OX_MENU.get(), OxScreen::new);
+        event.register(LOMenuTypes.O_MOUNT_MENU.get(), OMountScreen::new);
+        event.register(LOMenuTypes.O_MULE_MENU.get(), OMuleScreen::new);
+        event.register(LOMenuTypes.O_DONKEY_MENU.get(), ODonkeyScreen::new);
+        event.register(LOMenuTypes.O_CAMEL_MENU.get(), OCamelScreen::new);
+        event.register(LOMenuTypes.O_CARIBOU_MENU.get(), CaribouScreen::new);
+        event.register(LOMenuTypes.UNICORN_MENU.get(), UnicornScreen::new);
+
+        event.register(LOMenuTypes.HUGE_INVENTORY_WAGON.get(), HugeWagonScreen::new);
+        event.register(LOMenuTypes.DEFAULT_INVENTORY_WAGON.get(), DefaultWagonScreen::new);
+        event.register(LOMenuTypes.SMALL_INVENTORY_WAGON.get(), SmallWagonScreen::new);
+        event.register(LOMenuTypes.TINY_INVENTORY_WAGON.get(), TinyWagonScreen::new);
+        event.register(LOMenuTypes.LUMBER_WAGON.get(), LumberWagonScreen::new);
+        event.register(LOMenuTypes.MINING_CART.get(), MiningCartScreen::new);
     }
 
     public static final KeyMapping HORSE_SPEED_UP = new KeyMapping("key.dragnlivestock.horse_speed_up", InputConstants.KEY_LCONTROL, "key.dragnlivestock.categories.dragnlivestock");

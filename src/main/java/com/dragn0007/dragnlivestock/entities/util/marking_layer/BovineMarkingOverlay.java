@@ -36,7 +36,6 @@ public enum BovineMarkingOverlay {
         FULL_SOCKS(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/overlay/full_socks.png")),
         PURE_WHITE(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/overlay/pure_white.png")),
         HEREFORD_SPLASH(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/overlay/hereford_splash.png"));
-
         public final ResourceLocation resourceLocation;
         BovineMarkingOverlay(ResourceLocation resourceLocation) {
                 this.resourceLocation = resourceLocation;

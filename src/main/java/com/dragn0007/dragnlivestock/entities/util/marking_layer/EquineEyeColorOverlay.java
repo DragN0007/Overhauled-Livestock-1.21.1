@@ -16,12 +16,9 @@ public enum EquineEyeColorOverlay {
         BROWN_GREEN(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/eyes/heterochromic_brown_and_green.png")),
         BROWN_BLUE(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/eyes/heterochromic_dark_brown_and_blue.png")),
         RED(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/eyes/red.png"));
-
         public final ResourceLocation resourceLocation;
         EquineEyeColorOverlay(ResourceLocation resourceLocation) {
                 this.resourceLocation = resourceLocation;
         }
-
-        public static EquineEyeColorOverlay eyesFromOrdinal(int eyes) { return EquineEyeColorOverlay.values()[eyes % EquineEyeColorOverlay.values().length];
-        }
+        public static EquineEyeColorOverlay eyesFromOrdinal(int eyes) { return EquineEyeColorOverlay.values()[eyes % EquineEyeColorOverlay.values().length];}
 }

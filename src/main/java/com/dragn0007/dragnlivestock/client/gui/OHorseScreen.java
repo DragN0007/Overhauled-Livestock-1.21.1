@@ -39,6 +39,8 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
     public int genderLabelY;
     public int decompStateLabelX;
     public int decompStateLabelY;
+    private float xMouse;
+    private float yMouse;
 
     public OHorseScreen(OHorseMenu oHorseMenu, Inventory inventory, Component component) {
         super(oHorseMenu, inventory, component);
@@ -127,11 +129,10 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
             }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 51, y + 60, 17, (float)(x + 51), (float)(y + 75 - 50), this.oHorse);
-
-        renderBreedLabel(graphics);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.oHorse);
 
         if (LivestockOverhaulClientConfig.HORSE_COAT_GUI.get()) {
+            renderBreedLabel(graphics);
             renderBaseCoatLabel(graphics);
             renderMarkingLabel(graphics);
             renderSpeedLabel(graphics);
@@ -139,16 +140,14 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
             renderHealthLabel(graphics);
         }
 
-        if (LivestockOverhaulClientConfig.ACCESSIBILITY_GENDER_IDENTIFIER.get()) {
-            renderGenderLabel(graphics);
-        }
+        if (LivestockOverhaulClientConfig.ACCESSIBILITY_GENDER_IDENTIFIER.get()) {renderGenderLabel(graphics);}
     }
 
-    @Override
-    public void render(GuiGraphics graphics, int i, int i1, float v) {
-        renderBackground(graphics, i, i1, v);
-        super.render(graphics, i, i1, v);
-        this.renderTooltip(graphics, i, i1);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.xMouse = (float)mouseX;
+        this.yMouse = (float)mouseY;
+        super.render(graphics, mouseX, mouseY, partialTick);
+        this.renderTooltip(graphics, mouseX, mouseY);
         this.renderBreedLabel(graphics);
     }
 

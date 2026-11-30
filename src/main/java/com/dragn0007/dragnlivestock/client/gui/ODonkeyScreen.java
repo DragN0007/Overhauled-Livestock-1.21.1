@@ -33,6 +33,8 @@ public class ODonkeyScreen extends AbstractContainerScreen<ODonkeyMenu> {
     public int genderFLabelX;
     public int genderMLabelX;
     public int genderLabelY;
+    private float xMouse;
+    private float yMouse;
 
     public ODonkeyScreen(ODonkeyMenu oDonkeyMenu, Inventory inventory, Component component) {
         super(oDonkeyMenu, inventory, component);
@@ -105,7 +107,7 @@ public class ODonkeyScreen extends AbstractContainerScreen<ODonkeyMenu> {
             }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 51, y + 60, 17, (float)(x + 51), (float)(y + 75 - 50), this.oDonkey);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.oDonkey);
 
         if (LivestockOverhaulClientConfig.HORSE_COAT_GUI.get()) {
             renderBaseCoatLabel(graphics);
@@ -120,11 +122,12 @@ public class ODonkeyScreen extends AbstractContainerScreen<ODonkeyMenu> {
         }
     }
 
-    @Override
-    public void render(GuiGraphics graphics, int i, int i1, float v) {
-        renderBackground(graphics, i, i1, v);
-        super.render(graphics, i, i1, v);
-        this.renderTooltip(graphics, i, i1);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.xMouse = (float)mouseX;
+        this.yMouse = (float)mouseY;
+        super.render(graphics, mouseX, mouseY, partialTick);
+        this.renderTooltip(graphics, mouseX, mouseY);
+        this.renderBreedLabel(graphics);
     }
 
     private void renderBaseCoatLabel(GuiGraphics graphics) {
