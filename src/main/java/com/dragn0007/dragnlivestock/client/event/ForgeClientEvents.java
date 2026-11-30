@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT.CLIENT)
+@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT)
 public class ForgeClientEvents {
 
     @SubscribeEvent
