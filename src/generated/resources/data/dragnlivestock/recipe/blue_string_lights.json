@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:holiday_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "forge:string"
+    },
+    "B": {
+      "item": "minecraft:blue_dye"
+    }
+  },
+  "pattern": [
+    "B B",
+    " A ",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:blue_string_lights"
+  }
+}

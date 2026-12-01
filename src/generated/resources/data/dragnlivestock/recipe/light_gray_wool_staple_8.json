@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dragnlivestock:light_gray_wool_dye"
+    },
+    "B": {
+      "tag": "dragnlivestock:wool_staples"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "count": 8,
+    "id": "dragnlivestock:light_gray_wool_staple"
+  }
+}

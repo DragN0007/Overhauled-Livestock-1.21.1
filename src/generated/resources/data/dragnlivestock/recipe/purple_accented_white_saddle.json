@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:loma_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dragnlivestock:white_saddle"
+    },
+    "B": {
+      "item": "minecraft:purple_wool"
+    }
+  },
+  "pattern": [
+    "AB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:purple_accented_white_saddle"
+  }
+}

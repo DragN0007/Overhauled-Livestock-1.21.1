@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "dragnlivestock:cooked_unicorn_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_unicorn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "dragnlivestock:unicorn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_unicorn"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dragnlivestock:cooked_unicorn_smoking"
+    ]
+  }
+}

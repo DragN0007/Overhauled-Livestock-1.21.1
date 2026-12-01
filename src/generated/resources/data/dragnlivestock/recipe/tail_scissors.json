@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "dragnlivestock:crafting_metals"
+    },
+    "B": {
+      "tag": "dragnlivestock:crafting_metal_nuggets"
+    }
+  },
+  "pattern": [
+    "A A",
+    "A A",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:tail_scissors"
+  }
+}

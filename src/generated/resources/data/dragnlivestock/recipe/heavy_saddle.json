@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:leather"
+    },
+    "B": {
+      "tag": "dragnlivestock:crafting_metal_nuggets"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:heavy_saddle"
+  }
+}

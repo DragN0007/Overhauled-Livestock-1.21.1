@@ -4,6 +4,9 @@ import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.common.event.NeoForgeEvent;
 import com.dragn0007.dragnlivestock.common.gui.LOMenuTypes;
 import com.dragn0007.dragnlivestock.datagen.conditions.BlanketConfigCondition;
+import com.dragn0007.dragnlivestock.datagen.conditions.HolidayConfigCondition;
+import com.dragn0007.dragnlivestock.datagen.conditions.LOMAConfigCondition;
+import com.dragn0007.dragnlivestock.datagen.conditions.TFCCondition;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.items.LOItemGroup;
 import com.dragn0007.dragnlivestock.items.LOItems;
@@ -48,6 +51,7 @@ public class LivestockOverhaul {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent warn) -> warn(warn.getEntity()));
         NeoForge.EVENT_BUS.addListener(NeoForgeEvent::onUseMountRegistry);
         NeoForge.EVENT_BUS.addListener(NeoForgeEvent::onUseMagnifyingGlass);
+        CONDITION_CODECS.register(eventBus);
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, LivestockOverhaulClientConfig.SPEC, "livestock-overhaul-client.toml");
         modContainer.registerConfig(ModConfig.Type.COMMON, LivestockOverhaulCommonConfig.SPEC, "livestock-overhaul-common.toml");
@@ -57,8 +61,11 @@ public class LivestockOverhaul {
         LOGGER.info("Do not remove this mod without running the Failsafe Config!");
     }
 
-//    public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITION_CODECS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MODID);
-//    public static final Supplier<MapCodec<BlanketConfigCondition>> BLANKETS_ENABLED = CONDITION_CODECS.register("blankets_enabled", () -> BlanketConfigCondition.CODEC);
+    public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITION_CODECS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MODID);
+    public static final Supplier<MapCodec<BlanketConfigCondition>> BLANKETS_ENABLED = CONDITION_CODECS.register("blankets_enabled", () -> BlanketConfigCondition.CODEC);
+    public static final Supplier<MapCodec<HolidayConfigCondition>> HOLIDAY_ENABLED = CONDITION_CODECS.register("holiday_enabled", () -> HolidayConfigCondition.CODEC);
+    public static final Supplier<MapCodec<LOMAConfigCondition>> LOMA_ENABLED = CONDITION_CODECS.register("loma_enabled", () -> LOMAConfigCondition.CODEC);
+    public static final Supplier<MapCodec<TFCCondition>> TFC_ENABLED = CONDITION_CODECS.register("tfc_enabled", () -> TFCCondition.CODEC);
 
     public static void warn(Player entity){
         LocalDate date = LocalDate.now();

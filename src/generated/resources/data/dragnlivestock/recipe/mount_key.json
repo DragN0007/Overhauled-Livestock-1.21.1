@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "dragnlivestock:gold_metal_nuggets"
+    }
+  },
+  "pattern": [
+    " A",
+    "A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:mount_key"
+  }
+}

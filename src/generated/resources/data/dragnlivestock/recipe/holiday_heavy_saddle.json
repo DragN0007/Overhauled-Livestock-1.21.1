@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:holiday_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dragnlivestock:heavy_saddle"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "tag": "dragnlivestock:gold_metals"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:holiday_heavy_saddle"
+  }
+}

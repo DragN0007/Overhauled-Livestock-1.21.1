@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:chest"
+    },
+    "A": {
+      "item": "dragnlivestock:wagon_body"
+    },
+    "B": {
+      "item": "dragnlivestock:wagon_axel"
+    }
+  },
+  "pattern": [
+    " A#",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:transport_cart"
+  }
+}

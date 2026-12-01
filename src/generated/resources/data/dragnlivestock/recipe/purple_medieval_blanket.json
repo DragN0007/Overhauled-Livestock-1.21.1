@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:purple_carpet"
+    },
+    "B": {
+      "tag": "dragnlivestock:gold_metal_nuggets"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "BAB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:purple_medieval_blanket"
+  }
+}

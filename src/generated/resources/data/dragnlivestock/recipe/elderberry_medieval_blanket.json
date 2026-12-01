@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:blue_carpet"
+    },
+    "D": {
+      "tag": "dragnlivestock:gold_metal_nuggets"
+    }
+  },
+  "pattern": [
+    "DAD",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:elderberry_medieval_blanket"
+  }
+}

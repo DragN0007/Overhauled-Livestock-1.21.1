@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "dragnlivestock:crafting_metals"
+    },
+    "A": {
+      "item": "dragnlivestock:wagon_body"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "#AC",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:sleigh"
+  }
+}

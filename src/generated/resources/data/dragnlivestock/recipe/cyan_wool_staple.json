@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "dragnlivestock:wool_staples"
+    },
+    {
+      "item": "dragnlivestock:cyan_wool_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:cyan_wool_staple"
+  }
+}

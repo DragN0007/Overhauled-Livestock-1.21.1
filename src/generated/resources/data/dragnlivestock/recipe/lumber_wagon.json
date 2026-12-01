@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "minecraft:logs"
+    },
+    "A": {
+      "item": "dragnlivestock:wagon_body"
+    },
+    "B": {
+      "item": "dragnlivestock:wagon_axel"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:lumber_wagon"
+  }
+}

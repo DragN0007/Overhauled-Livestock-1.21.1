@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dragnlivestock:pink_wool_staple"
+    },
+    {
+      "item": "dragnlivestock:spindle"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:pink_wool"
+  }
+}

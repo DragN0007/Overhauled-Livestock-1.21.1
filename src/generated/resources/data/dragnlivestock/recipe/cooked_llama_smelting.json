@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "dragnlivestock:llama"
+  },
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:cooked_llama"
+  }
+}

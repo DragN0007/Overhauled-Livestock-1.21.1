@@ -11,5 +11,5 @@ public class TFCCondition implements ICondition {
     @Override
     public MapCodec<? extends ICondition> codec() {return CODEC;}
 
-    public static final MapCodec<BlanketConfigCondition> CODEC = MapCodec.unit(BlanketConfigCondition::new);
+    public static final MapCodec<TFCCondition> CODEC = MapCodec.unit(TFCCondition::new);
 }

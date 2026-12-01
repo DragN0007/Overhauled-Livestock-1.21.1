@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:holiday_enabled"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_harness": {
+      "conditions": {
+        "items": [
+          {
+            "items": "dragnlivestock:wagon_harness"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "dragnlivestock:holiday_wagon_harness"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_harness"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dragnlivestock:holiday_wagon_harness"
+    ]
+  }
+}

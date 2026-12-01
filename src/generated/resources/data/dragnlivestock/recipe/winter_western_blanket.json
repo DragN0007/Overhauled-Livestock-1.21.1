@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:light_blue_carpet"
+    },
+    "B": {
+      "item": "minecraft:white_carpet"
+    },
+    "C": {
+      "item": "minecraft:brown_carpet"
+    }
+  },
+  "pattern": [
+    "ABB",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:winter_western_blanket"
+  }
+}

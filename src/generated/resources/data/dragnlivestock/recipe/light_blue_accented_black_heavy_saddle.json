@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:loma_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dragnlivestock:black_heavy_saddle"
+    },
+    "B": {
+      "item": "minecraft:light_blue_wool"
+    }
+  },
+  "pattern": [
+    "AB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:light_blue_accented_black_heavy_saddle"
+  }
+}

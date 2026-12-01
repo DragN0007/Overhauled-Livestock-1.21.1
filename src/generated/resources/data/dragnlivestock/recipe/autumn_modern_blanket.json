@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "dragnlivestock:blankets_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:purple_carpet"
+    },
+    "B": {
+      "item": "minecraft:orange_carpet"
+    },
+    "C": {
+      "item": "minecraft:brown_carpet"
+    }
+  },
+  "pattern": [
+    "ABB",
+    "CC "
+  ],
+  "result": {
+    "count": 1,
+    "id": "dragnlivestock:autumn_modern_blanket"
+  }
+}
