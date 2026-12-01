@@ -95,7 +95,7 @@ repositories {
 }
 
 dependencies {
-    implementation "net.neoforged:neoforge:21.1.107"
+    implementation "net.neoforged:neoforge:21.1.238"
     implementation "curse.maven:geckolib-388172:8350073"
     implementation "curse.maven:patchouli-306770:7730942"
     implementation "curse.maven:jade-324717:7545219"

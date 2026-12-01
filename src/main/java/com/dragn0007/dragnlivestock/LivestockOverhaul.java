@@ -51,14 +51,14 @@ public class LivestockOverhaul {
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, LivestockOverhaulClientConfig.SPEC, "livestock-overhaul-client.toml");
         modContainer.registerConfig(ModConfig.Type.COMMON, LivestockOverhaulCommonConfig.SPEC, "livestock-overhaul-common.toml");
-        NeoForge.EVENT_BUS.register(this);
+//        NeoForge.EVENT_BUS.register(this); //register this if adding a @SubscribeEvent
 
         LOGGER.info("Registered Livestock Overhaul.");
         LOGGER.info("Do not remove this mod without running the Failsafe Config!");
     }
 
-    public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITION_CODECS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MODID);
-    public static final Supplier<MapCodec<BlanketConfigCondition>> BLANKETS_ENABLED = CONDITION_CODECS.register("blankets_enabled", () -> BlanketConfigCondition.CODEC);
+//    public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITION_CODECS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MODID);
+//    public static final Supplier<MapCodec<BlanketConfigCondition>> BLANKETS_ENABLED = CONDITION_CODECS.register("blankets_enabled", () -> BlanketConfigCondition.CODEC);
 
     public static void warn(Player entity){
         LocalDate date = LocalDate.now();

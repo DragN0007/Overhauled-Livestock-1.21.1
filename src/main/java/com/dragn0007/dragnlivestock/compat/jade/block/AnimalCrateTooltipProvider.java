@@ -24,5 +24,5 @@ public class AnimalCrateTooltipProvider implements IBlockComponentProvider {
     }
 
     @Override
-    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "o_tooltips");}
+    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "animal_crate");}
 }

@@ -22,5 +22,5 @@ public class RabbitGenderTooltip implements IEntityComponentProvider {
     }
 
     @Override
-    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "o_tooltips");}
+    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "rabbit_gender");}
 }

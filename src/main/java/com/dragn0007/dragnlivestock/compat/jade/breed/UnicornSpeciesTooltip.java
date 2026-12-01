@@ -30,5 +30,5 @@ public class UnicornSpeciesTooltip implements IEntityComponentProvider {
     }
 
     @Override
-    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "o_tooltips");}
+    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "unicorn_breed");}
 }

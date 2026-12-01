@@ -17,5 +17,5 @@ public class HoldShiftTooltip implements IEntityComponentProvider {
     }
 
     @Override
-    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "o_tooltips");}
+    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "hold_shift");}
 }

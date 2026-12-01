@@ -26,5 +26,5 @@ public class FarmGoatShearTooltip implements IEntityComponentProvider {
     }
 
     @Override
-    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "o_tooltips");}
+    public ResourceLocation getUid() {return ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "farm_goat_shearable");}
 }
