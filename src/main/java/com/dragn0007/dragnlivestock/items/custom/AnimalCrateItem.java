@@ -4,6 +4,7 @@ import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.blocks.custom.AnimalCrateBlockEntity;
 import com.dragn0007.dragnlivestock.items.LOItems;
+import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.dragn0007.dragnlivestock.util.LOTags;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.ChatFormatting;
@@ -12,9 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -77,13 +76,12 @@ public class AnimalCrateItem extends ItemNameBlockItem {
          BlockPos blockpos = context.getClickedPos();
          Level level = context.getLevel();
          ItemStack stack = context.getItemInHand();
-         CompoundTag tag = stack.getTag();
+         final var tag = stack.get(LODataComponents.ANIMAL);
          if (context.getPlayer().isCrouching())
             level.setBlock(blockpos, LOBlocks.ANIMAL_CRATE.get().defaultBlockState(), 2);
          if (context.getLevel().getBlockEntity(blockpos) instanceof AnimalCrateBlockEntity crateBlockEntity) {
-            if (stack.getItem() instanceof AnimalCrateItem && stack.getTag() != null) {
-               if (stack.getTag().get("Animal") != null) crateBlockEntity.animal = stack.getTag().get("Animal");
-               crateBlockEntity.saveAdditional(tag);
+            if (stack.getItem() instanceof AnimalCrateItem) {
+               if (tag != null) crateBlockEntity.animal = tag;
                crateBlockEntity.setChanged();
             }
          }
@@ -127,15 +125,15 @@ public class AnimalCrateItem extends ItemNameBlockItem {
       return fullCrates;
    }
 
-   public static boolean capture(ItemStack stack, LivingEntity target) { //modified
+   public static boolean capture(ItemStack stack, LivingEntity target) { //modified; ported to 1.21.1 from 1.20.1
       if (target.level().isClientSide || getType(stack) != null) return false;
       if (target instanceof Player || !target.isAlive()) return false;
       if (!target.getType().is(LOTags.Entity_Types.O_ANIMALS) && !LivestockOverhaulCommonConfig.ALLOW_ALL_IN_CRATES.get()) return false;
       if (!target.getType().is(LOTags.Entity_Types.SMALL_O_ANIMALS) && LivestockOverhaulCommonConfig.SMALL_ONLY_IN_CRATES.get()) return false;
       final var nbt = new CompoundTag();
-      nbt.putString(ENTITY_TYPE, EntityType.getKey(target.getType()).toString());
       target.saveWithoutId(nbt);
-      CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.put(ANIMAL, nbt));
+      stack.set(LODataComponents.ANIMAL.get(), nbt);
+      stack.set(LODataComponents.ENTITY_TYPE.get(), EntityType.getKey(target.getType()));
       target.remove(Entity.RemovalReason.KILLED);
       CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(LivestockOverhaul.MODID + ":captured", true));
       return true;
@@ -153,7 +151,7 @@ public class AnimalCrateItem extends ItemNameBlockItem {
       }
    }
 
-   public static boolean release(BlockPos pos, Direction facing, Level level, ItemStack stack) { //modified
+   public static boolean release(BlockPos pos, Direction facing, Level level, ItemStack stack) { //modified; ported to 1.21.1 from 1.20.1
       if (level.isClientSide)
          return false;
       final var entityType = getType(stack);
@@ -161,12 +159,10 @@ public class AnimalCrateItem extends ItemNameBlockItem {
          return false;
       final var entity = entityType.create(level);
       if (entity != null) {
-         CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-         CompoundTag tag = customData.copyTag();
-         if (tag.contains(ANIMAL)) {entity.load(tag.getCompound(ANIMAL));}
          BlockPos blockPos = pos.relative(facing);
          entity.absMoveTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, 0, 0);
-         CustomData.update(DataComponents.CUSTOM_DATA, stack, compoundTag -> compoundTag.remove(ANIMAL));
+         stack.remove(LODataComponents.ANIMAL.get());
+         stack.remove(LODataComponents.ENTITY_TYPE.get());
          level.addFreshEntity(entity);
          CustomData.update(DataComponents.CUSTOM_DATA, stack, compoundTag -> compoundTag.putBoolean(LivestockOverhaul.MODID + ":captured", false));
          return true;
@@ -175,17 +171,16 @@ public class AnimalCrateItem extends ItemNameBlockItem {
    }
 
    @Nullable
-   public static EntityType<?> getType(ItemStack stack) { //changed name from getEntityType
-      if (stack.getOrCreateTag().contains(ANIMAL, Tag.TAG_COMPOUND)) {
-         final var typeStr = stack.getOrCreateTagElement(ANIMAL).getString(ENTITY_TYPE);
-         final var rl = new ResourceLocation(typeStr);
-         return BuiltInRegistries.ENTITY_TYPE.getOptional(rl).orElse(null);
+   public static EntityType<?> getType(ItemStack stack) { //changed name from getEntityType. modified; ported to 1.21.1 from 1.20.1
+      if (stack.has(LODataComponents.ENTITY_TYPE.get())) {
+         final var typeData = stack.get(LODataComponents.ENTITY_TYPE.get());
+         return BuiltInRegistries.ENTITY_TYPE.getOptional(typeData).orElse(null);
       }
       return null;
    }
 
    @Override
-   public Component getName(ItemStack stack) { //modified
+   public Component getName(ItemStack stack) { //modified; ported to 1.21.1 from 1.20.1
       final var entity = getType(stack);
       if (entity != null) {
          final var name = Component.translatable(entity.getDescriptionId());
@@ -195,9 +190,9 @@ public class AnimalCrateItem extends ItemNameBlockItem {
    }
 
    @Override
-   public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) { //modified
+   public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) { //modified; ported to 1.21.1 from 1.20.1
       final var entity = getType(stack);
-      final var tag = stack.getOrCreateTagElement(ANIMAL);
+      final var tag = stack.get(LODataComponents.ANIMAL.get());
       if (entity != null) {
          pTooltipComponents.add(Component.literal(BuiltInRegistries.ENTITY_TYPE.getKey(entity).toString()).withStyle(ChatFormatting.GOLD));
          if (entity.is(LOTags.Entity_Types.O_ANIMALS)) {

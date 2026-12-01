@@ -3,6 +3,7 @@ package com.dragn0007.dragnlivestock.items.custom;
 import com.dragn0007.dragnlivestock.client.WagonItemRenderer;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon.Type;
+import com.dragn0007.dragnlivestock.util.LODataComponents;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -45,7 +46,7 @@ public class WagonItem extends Item {
 
         Type type = Type.OAK;
 
-        CompoundTag nbt = context.getItemInHand().getTag();
+        CompoundTag nbt = context.getItemInHand().get(LODataComponents.WOOD_TYPE);
         if(nbt != null && nbt.contains("type"))
             type = Type.values()[nbt.getInt("type")];
 
@@ -56,29 +57,12 @@ public class WagonItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    @Override
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
-
-            private WagonItemRenderer renderer = null;
-
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                if(renderer == null)
-                    renderer = new WagonItemRenderer(entityType.get());
-                return renderer;
-            }
-
-        });
-    }
-
     public static ItemStack setupNbt(ItemStack stack, Type type) {
         if(type != null) {
-            CompoundTag nbt = stack.getOrCreateTag();
+            CompoundTag nbt = stack.get(LODataComponents.WOOD_TYPE);
             nbt.putInt("type", type.ordinal());
-            stack.setTag(nbt);
+            stack.set(LODataComponents.WOOD_TYPE, nbt);
         }
         return stack;
     }
-
 }

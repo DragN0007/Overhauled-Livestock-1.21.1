@@ -58,6 +58,7 @@ import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineEyeColorOv
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineMarkingOverlay;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -80,7 +81,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.common.extensions.IForgeBlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -108,7 +108,7 @@ public class SpawnReplacer {
     public static Map<BeehiveBlockEntity, CompoundTag> beehivesToUpdate = new HashMap<>();
     public static void handleBeehiveData(BlockEntity blockEntity) {
         if(blockEntity instanceof BeehiveBlockEntity beehiveBlockEntity) {
-            CompoundTag beehiveData = beehiveBlockEntity.serializeNBT();
+            CompoundTag beehiveData = beehiveBlockEntity.saveWithoutMetadata(blockEntity.getLevel().registryAccess());
             ListTag stored = beehiveData.getList("Bees", 10);
             for (Tag beeData : stored) {
                 CompoundTag entityData = ((CompoundTag) beeData).getCompound("EntityData");
@@ -126,7 +126,8 @@ public class SpawnReplacer {
         if(!beehivesToUpdate.isEmpty()) {
             // Beehives which need updates are added to beehivesToUpdate, then updated as the final step of the server tick in which they were marked.
             // This prevents updating the beehive mid-tick basically. <Arraylist>.clear() cannot be used while the beehive is iterating, only add/remove.
-            beehivesToUpdate.forEach(IForgeBlockEntity::deserializeNBT);
+            HolderLookup.Provider registries = event.getServer().registryAccess();
+            beehivesToUpdate.forEach((be, tag) -> be.loadWithComponents(tag, registries));
             beehivesToUpdate.clear();
         }
     }
@@ -563,7 +564,9 @@ public class SpawnReplacer {
                 OBee oBee = EntityTypes.O_BEE_ENTITY.get().create(level);
                 if (oBee != null) {
                     oBee.setCustomName(animal.getCustomName());
-                    oBee.deserializeNBT(animal.serializeNBT());
+                    CompoundTag tag = new CompoundTag();
+                    animal.saveWithoutId(tag);
+                    oBee.load(tag);
                     oBee.setVariant(random.nextInt(OBeeModel.Variant.values().length));
                     animal.remove(Entity.RemovalReason.DISCARDED);
                     level.addFreshEntity(oBee);

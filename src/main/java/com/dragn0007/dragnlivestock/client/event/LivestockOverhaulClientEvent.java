@@ -31,7 +31,6 @@ import com.dragn0007.dragnlivestock.entities.unicorn.UnicornRender;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;

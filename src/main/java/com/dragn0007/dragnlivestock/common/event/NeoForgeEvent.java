@@ -20,11 +20,13 @@ import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.items.custom.AnimalCrateItem;
 import com.dragn0007.dragnlivestock.items.custom.MountRegistryItem;
+import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.dragn0007.dragnlivestock.util.LOTags;
 import com.dragn0007.dragnlivestock.util.LOUtils;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -37,10 +39,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.item.ItemExpireEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
@@ -61,8 +65,8 @@ public class NeoForgeEvent {
         if (blockEntity instanceof AnimalCrateBlockEntity crateBlockEntity) {
             ItemStack crateStack = new ItemStack(LOItems.ANIMAL_CRATE.get());
             if (crateBlockEntity.getAnimalNBT() != null && !crateBlockEntity.getAnimalNBT().toString().equalsIgnoreCase("") && !crateBlockEntity.getAnimalNBT().toString().isEmpty() && !crateBlockEntity.getAnimalNBT().toString().isBlank()) {
-                crateStack.getOrCreateTag().put("Animal", crateBlockEntity.animal);
-                crateStack.getOrCreateTag().putBoolean(LivestockOverhaul.MODID + ":captured", true);
+                crateStack.set(LODataComponents.ANIMAL, crateBlockEntity.animal);
+                CustomData.update(DataComponents.CUSTOM_DATA, crateStack, compoundTag -> compoundTag.putBoolean(LivestockOverhaul.MODID + ":captured", true));
             }
             event.getLevel().addFreshEntity(new ItemEntity(event.getPlayer().level(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, crateStack));
         }
@@ -70,16 +74,16 @@ public class NeoForgeEvent {
 
     @SubscribeEvent
     public static void preventCrateItemDespawn(ItemExpireEvent event) {
-        if (event.getEntity().getItem().is(LOItems.ANIMAL_CRATE.get())) event.setCanceled(true);
+        if (event.getEntity().getItem().is(LOItems.ANIMAL_CRATE.get())) event.addExtraLife(72000);
     }
 
     @SubscribeEvent
-    public static void preventFilledCratePickup(ItemEntityPickupEvent event) {
+    public static void preventFilledCratePickup(ItemEntityPickupEvent.Pre event) {
         LivingEntity entity = event.getPlayer();
         if (entity instanceof Player player && event.getItemEntity().getItem().is(LOItems.ANIMAL_CRATE.get())) {
             if (AnimalCrateItem.getFilledCrateAmount(player) >= LivestockOverhaulCommonConfig.MAX_CRATES.get()) {
                 player.displayClientMessage(Component.translatable("tooltip.dragnlivestock.too_many_crates.tooltip").withStyle(ChatFormatting.RED), true);
-                event.setCanceled(true);
+                event.setCanPickup(TriState.FALSE);
             }
         }
     }
@@ -136,11 +140,11 @@ public class NeoForgeEvent {
         Item item = stack.getItem();
         if (item instanceof MountRegistryItem && event.getTarget() instanceof AbstractOMount entity) {
             Player player = event.getEntity();
-            CompoundTag tag = stack.getOrCreateTag();
+            CompoundTag tag = stack.get(LODataComponents.MOUNT);
             if (entity.getOwnerUUID() != player.getUUID()) {
-                String ownerUUID = stack.getTag().getString("ownerUUID");
+                String ownerUUID = tag.getString("ownerUUID");
                 if (!ownerUUID.isEmpty()) {
-                    String name = stack.getTag().getString("mount_name");
+                    String name = tag.getString("mount_name");
                     tag.putString("mount_name", entity.getName().getString());
                     tag.putBoolean("has_mount", true);
                     tag.putString("ownerUUID", player.getUUID().toString());

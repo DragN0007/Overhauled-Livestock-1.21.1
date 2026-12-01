@@ -2,6 +2,7 @@ package com.dragn0007.dragnlivestock.client;
 
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon.Type;
+import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -24,7 +25,7 @@ public class WagonItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffer, int packedLight, int packedOverlay) {
         if(entity == null) entity = type.create(Minecraft.getInstance().level);
-        CompoundTag nbt = stack.getTag();
+        CompoundTag nbt = stack.get(LODataComponents.WOOD_TYPE);
         entity.setWoodType(nbt != null && nbt.contains("type") ? Type.values()[nbt.getInt("type")] : Type.OAK);
         Minecraft.getInstance().getEntityRenderDispatcher().render(entity, 0, 0, 0, 0, 0, pose, buffer, packedLight);
     }

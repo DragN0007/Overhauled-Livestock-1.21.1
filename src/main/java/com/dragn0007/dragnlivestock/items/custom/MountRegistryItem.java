@@ -1,6 +1,7 @@
 package com.dragn0007.dragnlivestock.items.custom;
 
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
+import com.dragn0007.dragnlivestock.util.LODataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,7 @@ public class MountRegistryItem extends Item {
    @Override
    public InteractionResult interactLivingEntity(ItemStack pStack, Player pPlayer, LivingEntity pInteractionTarget, InteractionHand pUsedHand) {
       ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-      CompoundTag tag = stack.getOrCreateTag();
+      CompoundTag tag = stack.get(LODataComponents.MOUNT);
       String name = tag.getString("mount_name");
       tag.putString("mount_name", name);
       boolean hasMount = tag.getBoolean("has_mount");
@@ -47,9 +48,10 @@ public class MountRegistryItem extends Item {
 
    @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {
-      if (stack.hasTag() && stack.getTag().contains("mount_name") && stack.getTag().contains("owner_name")) {
-         String name = stack.getTag().getString("mount_name");
-         String owner_name = stack.getTag().getString("owner_name");
+      CompoundTag tag = stack.get(LODataComponents.MOUNT);
+      if (tag != null && tag.contains("mount_name") && tag.contains("owner_name")) {
+         String name = tag.getString("mount_name");
+         String owner_name = tag.getString("owner_name");
          pTooltipComponents.add(Component.translatable(name).withStyle(ChatFormatting.GOLD));
          pTooltipComponents.add(Component.translatable(owner_name).withStyle(ChatFormatting.GRAY));
       } else {
