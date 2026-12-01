@@ -60,7 +60,7 @@ public class WagonItem extends Item {
     public static ItemStack setupNbt(ItemStack stack, Type type) {
         if(type != null) {
             CompoundTag nbt = stack.get(LODataComponents.WOOD_TYPE);
-            nbt.putInt("type", type.ordinal());
+            if (nbt != null) nbt.putInt("type", type.ordinal());
             stack.set(LODataComponents.WOOD_TYPE, nbt);
         }
         return stack;

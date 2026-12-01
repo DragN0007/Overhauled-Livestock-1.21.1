@@ -39,7 +39,7 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import java.util.Random;
 
 public class OMooshroom extends OCow implements GeoEntity {
-    public OMooshroom(EntityType<? extends OCow> type, Level level) {super(type, level);}
+    public OMooshroom(EntityType<? extends OMooshroom> type, Level level) {super(type, level);}
 
     public static final ResourceLocation LOOT_TABLE = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "entities/o_cow");
     public static final ResourceLocation VANILLA_LOOT_TABLE = ResourceLocation.fromNamespaceAndPath("minecraft", "entities/cow");

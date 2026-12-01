@@ -6,6 +6,7 @@ import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.camel.CamelBreeds;
 import com.dragn0007.dragnlivestock.entities.camel.OCamel;
 import com.dragn0007.dragnlivestock.entities.cow.OCow;
+import com.dragn0007.dragnlivestock.entities.cow.OCowModel;
 import com.dragn0007.dragnlivestock.entities.farm_goat.FarmGoat;
 import com.dragn0007.dragnlivestock.entities.farm_goat.GoatBreeds;
 import com.dragn0007.dragnlivestock.entities.goat.OGoat;
@@ -16,6 +17,7 @@ import com.dragn0007.dragnlivestock.entities.mule.MuleBreeds;
 import com.dragn0007.dragnlivestock.entities.mule.OMule;
 import com.dragn0007.dragnlivestock.entities.unicorn.Unicorn;
 import com.dragn0007.dragnlivestock.entities.unicorn.UnicornSpecies;
+import com.dragn0007.dragnlivestock.entities.util.marking_layer.BovineMarkingOverlay;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.items.custom.LightHorseArmorItem;
 import com.dragn0007.dragnlivestock.util.LOTags;
@@ -145,18 +147,10 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         }
     }
 
-    public static final UUID ARMOR_MODIFIER_UUID = UUID.fromString("3c50e848-b2e3-404a-9879-7550b12dd09b");
-    public static final UUID SPRINT_SPEED_MOD_UUID = UUID.fromString("c9379664-01b5-4e19-a7e9-11264453bdce");
-    public static final UUID TROT_SPEED_MOD_UUID = UUID.fromString("b0c44eda-c7c8-4c2f-abc1-f351d8bfc972");
-    public static final UUID WALK_SPEED_MOD_UUID = UUID.fromString("59b55c98-e39b-45e2-846c-f91f3e9ea861");
-
     public static final AttributeModifier ARMOR_MODIFIER = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "armor_mod"), 0.0D, AttributeModifier.Operation.ADD_VALUE);
     public static final AttributeModifier SPRINT_SPEED_MOD = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "sprint_speed_mod"), 0.3D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     public static final AttributeModifier TROT_SPEED_MOD = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "trot_speed_mod"), -0.4D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     public static final AttributeModifier WALK_SPEED_MOD = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "walk_speed_mod"), -0.7D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL); // KEEP THIS NEGATIVE. It is calculated by adding 1. So -0.1 actually means 0.9
-
-    public static final EntityDataAccessor<ItemStack> DECOR_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
-    public static final EntityDataAccessor<ItemStack> SADDLE_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
 
     public boolean shouldEmote;
 
@@ -613,25 +607,6 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
 
     public boolean canWearArmor() {return true;}
 
-    protected static final EntityDataAccessor<Boolean> DATA_ID_CHEST = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-
-    public static final EntityDataAccessor<Boolean> LOCKED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-    public boolean isLocked() {return this.entityData.get(LOCKED);}
-    public void setLocked(boolean locked) {this.entityData.set(LOCKED, locked);}
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_ID_CHEST, false);
-        builder.define(DECOR_ITEM, ItemStack.EMPTY);
-        builder.define(SADDLE_ITEM, ItemStack.EMPTY);
-        builder.define(LOCKED, false);
-        builder.define(SNIPPED, false);
-    }
-
-    public ItemStack getDecorItem() {return this.entityData.get(DECOR_ITEM);}
-    public void setDecorItem(ItemStack decorItem) {this.entityData.set(DECOR_ITEM, decorItem);}
-
     @Override
     public void addAdditionalSaveData(CompoundTag compoundTag) {
         super.addAdditionalSaveData(compoundTag);
@@ -722,16 +697,6 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
             }
         }
     }
-
-//    @Override
-//    public void updateContainerEquipment() {
-//       if(!this.level().isClientSide) {
-//           this.setSaddleItem(this.inventory.getItem(this.saddleSlot()));
-//           this.setArmorEquipment(this.inventory.getItem(this.armorSlot()));
-//           this.setDropChance(EquipmentSlot.CHEST, 0f);
-//           this.setDecorItem(this.inventory.getItem(this.decorSlot()));
-//       }
-//    }
 
     private boolean falling = false;
     public boolean isFalling() {return this.falling;}
@@ -848,37 +813,95 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         return flag;
     }
 
-    public static final EntityDataAccessor<Boolean> SNIPPED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ID_CHEST, false);
+        builder.define(DECOR_ITEM, ItemStack.EMPTY);
+        builder.define(SADDLE_ITEM, ItemStack.EMPTY);
+        builder.define(LOCKED, false);
+        builder.define(SNIPPED, false);
+        builder.define(BREED, 0);
+        builder.define(VARIANT, 0);
+        builder.define(OVERLAY, 0);
+        builder.define(GENDER, 0);
+//        builder.define(QUALITY, 0);
+//        builder.define(HORN_TYPE, 0);
+//        builder.define(BRAND_TAG_COLOR, DyeColor.YELLOW.getId());
+//        builder.define(TAGGED, false);
+//        builder.define(MILKED, false);
+//        builder.define(HARNESSED, false);
+//        builder.define(BELLED, false);
+//        builder.define(REINDEER_VARIANT, 0);
+//        builder.define(DECOMP, 0);
+//        builder.define(MANE_TYPE, 0);
+//        builder.define(TAIL_TYPE, 0);
+//        builder.define(FEATHERING, 0);
+//        builder.define(EYES, 0);
+//        builder.define(UNDEAD, false);
+//        builder.define(FLOWER_ITEM, ItemStack.EMPTY);
+//        builder.define(FLOWER_TYPE, 0);
+//        builder.define(BRANDED, false);
+//        builder.define(HALLOW, false);
+    }
+
+    private static final EntityDataAccessor<Boolean> DATA_ID_CHEST = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<ItemStack> DECOR_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<ItemStack> SADDLE_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Boolean> LOCKED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> SNIPPED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<ItemStack> FLOWER_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Integer> FLOWER_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> BRANDED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Integer> HORN_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Integer> BRAND_TAG_COLOR = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Boolean> TAGGED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Boolean> MILKED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Boolean> HARNESSED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Boolean> BELLED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Integer> QUALITY = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Integer> REINDEER_VARIANT = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Integer> FEATHERING = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Boolean> UNDEAD = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Boolean> HALLOW = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+//    private static final EntityDataAccessor<Integer> DECOMP = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Integer> EYES = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Integer> MANE_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Integer> TAIL_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+
+    public boolean isLocked() {return this.entityData.get(LOCKED);}
+    public void setLocked(boolean locked) {this.entityData.set(LOCKED, locked);}
+
+    public ItemStack getDecorItem() {return this.entityData.get(DECOR_ITEM);}
+    public void setDecorItem(ItemStack decorItem) {this.entityData.set(DECOR_ITEM, decorItem);}
+
     public boolean isSnipped() {return this.entityData.get(SNIPPED);}
     public void setSnipped(boolean snipped) {this.entityData.set(SNIPPED, snipped);}
 
-    public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
     public int getVariant() {return this.entityData.get(VARIANT);}
     public void setVariant(int variant) {this.entityData.set(VARIANT, variant);}
     public static final EntityDataAccessor<String> VARIANT_TEXTURE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.STRING);
     public String getTextureResource() {return this.entityData.get(VARIANT_TEXTURE);}
     public void setVariantTexture(String variant) {this.entityData.set(VARIANT_TEXTURE, variant);}
 
-    public static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
     public int getOverlayVariant() {return this.entityData.get(OVERLAY);}
     public void setOverlayVariant(int variant) {this.entityData.set(OVERLAY, variant);}
     public static final EntityDataAccessor<String> OVERLAY_TEXTURE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.STRING);
     public String getOverlayLocation() {return this.entityData.get(OVERLAY_TEXTURE);}
     public void setOverlayVariantTexture(String variant) {this.entityData.set(OVERLAY_TEXTURE, variant);}
 
-    public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
     public int getBreed() {return this.entityData.get(BREED);}
     public void setBreed(int breed) {this.entityData.set(BREED, breed);}
 
-    public static final EntityDataAccessor<ItemStack> FLOWER_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
     public ItemStack getFlowerItem() {return this.entityData.get(FLOWER_ITEM);}
     public void setFlowerItem(ItemStack decorItem) {this.entityData.set(FLOWER_ITEM, decorItem);}
 
-    public static final EntityDataAccessor<Integer> FLOWER_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
     public int getFlowerType() {return this.entityData.get(FLOWER_TYPE);}
     public void setFlowerType(int decompVariant) {this.entityData.set(FLOWER_TYPE, decompVariant);}
 
-    public static final EntityDataAccessor<Boolean> BRANDED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
     public boolean isBranded() {return this.entityData.get(BRANDED);}
     public void setIsBranded(boolean canBeBranded) {this.entityData.set(BRANDED, canBeBranded);}
 }

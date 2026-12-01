@@ -4,6 +4,7 @@ import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.common.gui.UnicornMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
+import com.dragn0007.dragnlivestock.entities.horse.HorseBreeds;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.horse.OHorseModel;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
@@ -276,6 +277,13 @@ public class Unicorn extends OHorse implements GeoEntity {
 	public int getFlowerType() {return this.entityData.get(FLOWER_TYPE);}
 	public void setFlowerType(int decompVariant) {this.entityData.set(FLOWER_TYPE, decompVariant);}
 
+	public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> REINDEER_VARIANT = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Boolean> UNDEAD = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<Boolean> HALLOW = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<Integer> DECOMP = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Boolean> BRANDED = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.BOOLEAN);
+
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
 		super.readAdditionalSaveData(tag);
@@ -393,6 +401,13 @@ public class Unicorn extends OHorse implements GeoEntity {
 		builder.define(HORN, 0);
 		builder.define(FLOWER_ITEM, ItemStack.EMPTY);
 		builder.define(FLOWER_TYPE, 0);
+
+		builder.define(BREED, 0);
+		builder.define(REINDEER_VARIANT, 0);
+		builder.define(DECOMP, 0);
+		builder.define(UNDEAD, false);
+		builder.define(BRANDED, false);
+		builder.define(HALLOW, false);
 	}
 
 	public boolean canMate(Animal animal) {
@@ -533,9 +548,7 @@ public class Unicorn extends OHorse implements GeoEntity {
 		ROACHED,
 		SHORT,
 		NONE;
-		public Mane next() {
-			return Mane.values()[(this.ordinal() + 1) % Mane.values().length];
-		}
+		public Mane next() {return Mane.values()[(this.ordinal() + 1) % Mane.values().length];}
 	}
 
 	public static final EntityDataAccessor<Integer> MANE_TYPE = SynchedEntityData.defineId(Unicorn.class, EntityDataSerializers.INT);

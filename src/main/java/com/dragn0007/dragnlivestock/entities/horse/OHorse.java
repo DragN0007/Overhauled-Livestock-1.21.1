@@ -794,9 +794,7 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 	public void setReindeerVariant(int reindeerVariant) {this.entityData.set(REINDEER_VARIANT, reindeerVariant);}
 
 	public enum Feathering {
-		NONE,
-		HALF,
-		FULL;
+		NONE, HALF, FULL;
 		public Feathering next() {return Feathering.values()[(this.ordinal() + 1) % Feathering.values().length];}
 	}
 	public static final EntityDataAccessor<Integer> FEATHERING = SynchedEntityData.defineId(OHorse.class, EntityDataSerializers.INT);

@@ -46,7 +46,7 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import java.util.Random;
 
 public class Moobloom extends OCow implements GeoEntity {
-    public Moobloom(EntityType<? extends OCow> type, Level level) {
+    public Moobloom(EntityType<? extends Moobloom> type, Level level) {
         super(type, level);
     }
 
