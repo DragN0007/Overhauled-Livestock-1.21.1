@@ -185,6 +185,8 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 				this.setSheared(true);
 				this.dropWoolByColorAndMarking();
 				regrowWoolCounter = 0;
+				itemstack.setDamageValue(itemstack.getDamageValue() + 1);
+				if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
 				return InteractionResult.sidedSuccess(this.level().isClientSide);
 			}
 		}
@@ -243,10 +245,7 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 		if (this.isTamed()) {
 			if (this.isFood(itemstack) && this.getHealth() < this.getMaxHealth()) {
 				this.heal(2F);
-				if (!player.getAbilities().instabuild) {
-					itemstack.shrink(1);
-				}
-
+				if (!player.getAbilities().instabuild) itemstack.shrink(1);
 				this.gameEvent(GameEvent.EAT, this);
 				return InteractionResult.SUCCESS;
 			}
@@ -254,10 +253,7 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 			if (!this.hasChest() && itemstack.is(Blocks.CHEST.asItem())) {
 				this.setChest(true);
 				this.playChestEquipsSound();
-				if (!player.getAbilities().instabuild) {
-					itemstack.shrink(1);
-				}
-
+				if (!player.getAbilities().instabuild) itemstack.shrink(1);
 				this.createInventory();
 				return InteractionResult.sidedSuccess(this.level().isClientSide);
 			}
@@ -273,10 +269,7 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 		}
 
 		if (!this.isTamed() && (itemstack.is(Items.RAW_COPPER) || itemstack.is(Items.COPPER_INGOT))) {
-			if (!player.getAbilities().instabuild) {
-				itemstack.shrink(1);
-			}
-
+			if (!player.getAbilities().instabuild) itemstack.shrink(1);
 			if (!this.level().isClientSide) {
 				if (this.random.nextInt(5) == 0 && !EventHooks.onAnimalTame(this, player)) {
 					this.setTamed(true);

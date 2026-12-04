@@ -9,9 +9,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class KeyItem extends Item {
-    public KeyItem() {
-        super(new Properties().stacksTo(1));
-    }
+    public KeyItem() {super(new Properties().stacksTo(1));}
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {

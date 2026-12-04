@@ -9,10 +9,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class HairScissorItem extends Item {
-
-   public HairScissorItem(Properties properties) {
-      super(new Properties().durability(35));
-   }
+   public HairScissorItem() {super(new Item.Properties().stacksTo(1).durability(35));}
 
    @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {

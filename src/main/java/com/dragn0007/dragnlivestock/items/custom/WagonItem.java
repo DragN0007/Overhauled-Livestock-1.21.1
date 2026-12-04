@@ -1,10 +1,8 @@
 package com.dragn0007.dragnlivestock.items.custom;
 
-import com.dragn0007.dragnlivestock.client.WagonItemRenderer;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon.Type;
 import com.dragn0007.dragnlivestock.util.LODataComponents;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
@@ -14,9 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
-import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class WagonItem extends Item {

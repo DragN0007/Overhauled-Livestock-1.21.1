@@ -1,18 +1,5 @@
 package com.dragn0007.dragnlivestock.client.event;
 
-import com.dragn0007.dragnlivestock.LivestockOverhaul;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-
-import java.util.List;
-
 //TODO: Remove on full release
 //@EventBusSubscriber(modid = LivestockOverhaul.MODID, value = Dist.CLIENT)
 //public class PlayerCheckEvent {

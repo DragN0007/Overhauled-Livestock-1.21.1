@@ -17,10 +17,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class MountRegistryItem extends Item {
-
-   public MountRegistryItem() {
-      super(new Properties().stacksTo(1).rarity(Rarity.RARE));
-   }
+   public MountRegistryItem() {super(new Properties().stacksTo(1).rarity(Rarity.RARE));}
 
    @Override
    public InteractionResult interactLivingEntity(ItemStack pStack, Player pPlayer, LivingEntity pInteractionTarget, InteractionHand pUsedHand) {

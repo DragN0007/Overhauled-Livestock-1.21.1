@@ -9,11 +9,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class CosmeticsItem extends Item {
-
-   public CosmeticsItem(Properties properties) {
-      super(properties);
-      properties.stacksTo(1);
-   }
+   public CosmeticsItem() {super(new Item.Properties().stacksTo(1));}
 
    @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {

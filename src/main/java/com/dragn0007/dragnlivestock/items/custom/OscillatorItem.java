@@ -11,7 +11,6 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class OscillatorItem extends Item {
-
     public OscillatorItem() {super(new Properties().stacksTo(1).rarity(Rarity.EPIC));}
 
     @Override

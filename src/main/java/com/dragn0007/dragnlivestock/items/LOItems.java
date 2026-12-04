@@ -59,11 +59,9 @@ public class LOItems {
     public static final DeferredItem<Item> BREED_OSCILLATOR = ITEMS.register("breed_oscillator", OscillatorItem::new);
     public static final DeferredItem<Item> VARA = ITEMS.register("vara", VaraItem::new);
     public static final DeferredItem<Item> ANIMAL_CRATE = ITEMS.register("animal_crate", AnimalCrateItem::new);
-
-    public static final DeferredItem<Item> MANE_SCISSORS = ITEMS.register("mane_scissors",
-            () -> new HairScissorItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> TAIL_SCISSORS = ITEMS.register("tail_scissors",
-            () -> new HairScissorItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> MANE_SCISSORS = ITEMS.register("mane_scissors", HairScissorItem::new);
+    public static final DeferredItem<Item> TAIL_SCISSORS = ITEMS.register("tail_scissors", HairScissorItem::new);
+    public static final DeferredItem<Item> MAGNIFYING_GLASS = ITEMS.register("magnifying_glass", MagnifyingGlassItem::new);
 
     public static final DeferredItem<Item> LIGHT_HORSE_ARMOR_SMITHING_TEMPLATE = ITEMS.register("light_horse_armor_smithing_template",
             () -> new Item(new Item.Properties()));
@@ -117,12 +115,9 @@ public class LOItems {
     public static final DeferredItem<Item> WHITE_HEAVY_SADDLE = ITEMS.register("white_heavy_saddle",
             () -> new SaddleItem(new Item.Properties().stacksTo(1)));
 
-    public static final DeferredItem<Item> RODEO_HARNESS = ITEMS.register("rodeo_harness",
-            () -> new HarnessItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> WAGON_HARNESS = ITEMS.register("wagon_harness",
-            () -> new HarnessItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> BLACK_WAGON_HARNESS = ITEMS.register("black_wagon_harness",
-            () -> new HarnessItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> RODEO_HARNESS = ITEMS.register("rodeo_harness", HarnessItem::new);
+    public static final DeferredItem<Item> WAGON_HARNESS = ITEMS.register("wagon_harness", HarnessItem::new);
+    public static final DeferredItem<Item> BLACK_WAGON_HARNESS = ITEMS.register("black_wagon_harness", HarnessItem::new);
 
     public static final DeferredItem<Item> FERTILIZED_EGG = ITEMS.register("fertilized_egg",
             () -> new FertilizedEggItem((new Item.Properties()).stacksTo(1)));
@@ -320,9 +315,6 @@ public class LOItems {
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 2880, 1, true, false),
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2880, 2, true, false)
             ));
-
-    public static final DeferredItem<Item> MAGNIFYING_GLASS = ITEMS.register("magnifying_glass",
-            () -> new Item(new Item.Properties()));
 
     //Special Carpets
     public static final DeferredItem<Item> AMERICAN_MEDIEVAL_BLANKET = ITEMS.register("american_medieval_blanket",
@@ -594,18 +586,12 @@ public class LOItems {
             () -> new SaddleItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> HOLIDAY_HEAVY_SADDLE = ITEMS.register("holiday_heavy_saddle",
             () -> new SaddleItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> HOLIDAY_WAGON_HARNESS = ITEMS.register("holiday_wagon_harness",
-            () -> new HarnessItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> RED_NOSE = ITEMS.register("red_nose",
-            () -> new CosmeticsItem(new Item.Properties()));
-    public static final DeferredItem<Item> RAINBOW_STRING_LIGHTS = ITEMS.register("rainbow_string_lights",
-            () -> new CosmeticsItem(new Item.Properties()));
-    public static final DeferredItem<Item> BLUE_STRING_LIGHTS = ITEMS.register("blue_string_lights",
-            () -> new CosmeticsItem(new Item.Properties()));
-    public static final DeferredItem<Item> RED_STRING_LIGHTS = ITEMS.register("red_string_lights",
-            () -> new CosmeticsItem(new Item.Properties()));
-    public static final DeferredItem<Item> YELLOW_STRING_LIGHTS = ITEMS.register("yellow_string_lights",
-            () -> new CosmeticsItem(new Item.Properties()));
+    public static final DeferredItem<Item> HOLIDAY_WAGON_HARNESS = ITEMS.register("holiday_wagon_harness", HarnessItem::new);
+    public static final DeferredItem<Item> RED_NOSE = ITEMS.register("red_nose", CosmeticsItem::new);
+    public static final DeferredItem<Item> RAINBOW_STRING_LIGHTS = ITEMS.register("rainbow_string_lights", CosmeticsItem::new);
+    public static final DeferredItem<Item> BLUE_STRING_LIGHTS = ITEMS.register("blue_string_lights", CosmeticsItem::new);
+    public static final DeferredItem<Item> RED_STRING_LIGHTS = ITEMS.register("red_string_lights", CosmeticsItem::new);
+    public static final DeferredItem<Item> YELLOW_STRING_LIGHTS = ITEMS.register("yellow_string_lights", CosmeticsItem::new);
 
     public static final DeferredItem<Item> HALLOW_HEART = ITEMS.register("hallow_heart", HallowHeartItem::new);
 

@@ -10,7 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class WoolDyeItem extends Item {
-
    public final DyeColor color;
 
    public WoolDyeItem(DyeColor dyeColor, Properties properties) {

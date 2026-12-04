@@ -16,7 +16,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class FishOilItem extends Item {
-
     public MobEffectInstance[] effectInstances;
 
     public FishOilItem(MobEffectInstance... effectInstances) {
@@ -24,19 +23,13 @@ public class FishOilItem extends Item {
         this.effectInstances = effectInstances;
     }
 
-    public SoundEvent getDrinkingSound() {
-        return SoundEvents.GENERIC_DRINK;
-    }
+    public SoundEvent getDrinkingSound() {return SoundEvents.GENERIC_DRINK;}
 
     @Override
-    public SoundEvent getEatingSound() {
-        return SoundEvents.GENERIC_DRINK;
-    }
+    public SoundEvent getEatingSound() {return SoundEvents.GENERIC_DRINK;}
 
     @Override
-    public UseAnim getUseAnimation(ItemStack pStack) {
-        return UseAnim.DRINK;
-    }
+    public UseAnim getUseAnimation(ItemStack pStack) {return UseAnim.DRINK;}
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {return 32;}
@@ -48,13 +41,10 @@ public class FishOilItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
         if (!pLevel.isClientSide) {
-            for (int i = 0; i < effectInstances.length; i++) {
-                pLivingEntity.addEffect(effectInstances[i]);
-            }
+            for (int i = 0; i < effectInstances.length; i++) {pLivingEntity.addEffect(effectInstances[i]);}
             pLivingEntity.getItemInHand(InteractionHand.MAIN_HAND).shrink(0);
         }
         return super.finishUsingItem(pStack, pLevel, pLivingEntity);
-
     }
 
     @Override

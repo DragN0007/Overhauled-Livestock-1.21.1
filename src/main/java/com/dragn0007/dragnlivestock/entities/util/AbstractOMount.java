@@ -6,7 +6,6 @@ import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.camel.CamelBreeds;
 import com.dragn0007.dragnlivestock.entities.camel.OCamel;
 import com.dragn0007.dragnlivestock.entities.cow.OCow;
-import com.dragn0007.dragnlivestock.entities.cow.OCowModel;
 import com.dragn0007.dragnlivestock.entities.farm_goat.FarmGoat;
 import com.dragn0007.dragnlivestock.entities.farm_goat.GoatBreeds;
 import com.dragn0007.dragnlivestock.entities.goat.OGoat;
@@ -17,7 +16,6 @@ import com.dragn0007.dragnlivestock.entities.mule.MuleBreeds;
 import com.dragn0007.dragnlivestock.entities.mule.OMule;
 import com.dragn0007.dragnlivestock.entities.unicorn.Unicorn;
 import com.dragn0007.dragnlivestock.entities.unicorn.UnicornSpecies;
-import com.dragn0007.dragnlivestock.entities.util.marking_layer.BovineMarkingOverlay;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.items.custom.LightHorseArmorItem;
 import com.dragn0007.dragnlivestock.util.LOTags;
@@ -61,7 +59,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.time.Month;
-import java.util.UUID;
 
 public abstract class AbstractOMount extends AbstractChestedHorse {
     public SimpleContainer getInventory() {return inventory;}
@@ -304,6 +301,8 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                 oHorse.setManeType(nextMane.ordinal());
             }
             this.playSound(SoundEvents.SHEEP_SHEAR, 0.5f, 1f);
+            itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+            if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
@@ -323,6 +322,8 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                 oHorse.setTailType(nextTail.ordinal());
             }
             this.playSound(SoundEvents.SHEEP_SHEAR, 0.5f, 1f);
+            itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+            if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
@@ -345,7 +346,9 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                     if (!this.isSnipped()) {
                         this.setSnipped(true);
                         this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
-                        return InteractionResult.SUCCESS;
+                        itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+                        if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+                        return InteractionResult.sidedSuccess(this.level().isClientSide);
                     }
                 }
             }

@@ -10,7 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class CaparisonItem extends Item {
-
    public final DyeColor color;
 
    public CaparisonItem(DyeColor dyeColor, Properties properties) {

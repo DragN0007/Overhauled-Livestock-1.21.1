@@ -10,7 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class GrubSweaterItem extends Item {
-
    public final DyeColor color;
 
    public GrubSweaterItem(DyeColor dyeColor, Properties properties) {
@@ -18,9 +17,7 @@ public class GrubSweaterItem extends Item {
       this.color = dyeColor;
    }
 
-   public DyeColor getColor() {
-      return this.color;
-   }
+   public DyeColor getColor() {return this.color;}
 
    @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {

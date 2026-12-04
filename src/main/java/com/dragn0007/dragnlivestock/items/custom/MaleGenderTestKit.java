@@ -9,10 +9,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 public class MaleGenderTestKit extends Item {
-
-    public MaleGenderTestKit(Properties properties) {
-        super(properties);
-    }
+    public MaleGenderTestKit(Properties properties) {super(properties);}
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {

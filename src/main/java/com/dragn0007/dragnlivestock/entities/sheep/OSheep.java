@@ -308,6 +308,8 @@ public class OSheep extends Animal implements GeoEntity, Taggable {
 					this.setWoolDyeVariant(0);
 				}
 			}
+			itemstack.setDamageValue(itemstack.getDamageValue() + 1);
+			if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
 			return InteractionResult.sidedSuccess(this.level().isClientSide);
 		}
 

@@ -1871,5 +1871,4 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 			}
 		}
 	}
-
 }
