@@ -97,8 +97,7 @@ public class OMuleTackLayer extends GeoRenderLayer<OMule> {
                     bufferSource,
                     animatable,
                     renderType1,
-                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         //anything below this point is not included in simple models

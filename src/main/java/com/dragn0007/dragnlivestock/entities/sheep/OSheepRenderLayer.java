@@ -14,42 +14,32 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class OSheepRenderLayer extends GeoRenderLayer<OSheep> {
-    public OSheepRenderLayer(GeoRenderer entityRendererIn) {
-        super(entityRendererIn);
-    }
+    public OSheepRenderLayer(GeoRenderer entityRendererIn) {super(entityRendererIn);}
 
     @Override
     public void render(PoseStack poseStack, OSheep animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
         if (!animatable.isDyed()) {
-            if (!animatable.isBaby() && animatable.isSheared() || animatable.getBreed() == 6 || animatable.isBaby())
-                return;
+            if (!animatable.isBaby() && animatable.isSheared() || animatable.getBreed() == 6 || animatable.isBaby()) return;
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getWoolLocation());
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
-            super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
+                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         } else {
             if (animatable.getBreed() == 6) return;
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getWoolDyeLocation());
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
-            super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
+                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (animatable.getOverlayVariant() != 0 && ((!animatable.isDyed() && animatable.getOverlayVariant() != 3) && !animatable.isBaby())) {
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getOverlayLocation());
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
-            super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
+                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
-        if (!LivestockOverhaulClientConfig.RENDER_BRAND_TAGS.get())
-            return;
+        if (!LivestockOverhaulClientConfig.RENDER_BRAND_TAGS.get()) return;
         if (animatable.isTagged()) {
             DyeColor dyeColor = animatable.getBrandTagColor();
             ResourceLocation resourceLocation = null;
@@ -62,8 +52,7 @@ public class OSheepRenderLayer extends GeoRenderLayer<OSheep> {
                     bufferSource,
                     animatable,
                     renderType1,
-                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }
 

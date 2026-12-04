@@ -117,8 +117,7 @@ public class UnicornTackLayer extends GeoRenderLayer<Unicorn> {
                     bufferSource,
                     animatable,
                     renderType1,
-                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (!decorStack.isEmpty() && !(decorStack.getItem() instanceof CaparisonItem)) {

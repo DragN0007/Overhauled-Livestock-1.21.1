@@ -37,8 +37,7 @@ public class OMuleBodyLayer extends GeoRenderLayer<OMule> {
             RenderType renderMarkingType = RenderType.entityCutout(overlay.resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
 
             RenderType renderMarkingTypeDynamic = RenderType.entityCutout(this.getTexture(animatable));
             getRenderer().reRender(getDefaultBakedModel(animatable),
@@ -46,8 +45,7 @@ public class OMuleBodyLayer extends GeoRenderLayer<OMule> {
                     bufferSource,
                     animatable,
                     renderMarkingTypeDynamic,
-                    bufferSource.getBuffer(renderMarkingTypeDynamic), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderMarkingTypeDynamic), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         EquineEyeColorOverlay eyes = EquineEyeColorOverlay.eyesFromOrdinal(animatable.getEyeVariant());

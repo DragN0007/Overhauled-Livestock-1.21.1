@@ -38,8 +38,7 @@ public class UnicornBodyLayer extends GeoRenderLayer<Unicorn> {
             RenderType renderMarkingType = RenderType.entityCutout(this.getTexture(animatable));
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         RenderType renderMarkingType = RenderType.entityCutout(animatable.getHornTextureResource());

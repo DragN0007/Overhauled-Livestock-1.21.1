@@ -399,63 +399,36 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 	}
 
 	public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.INT);
-	public int getVariant() {
-		return this.entityData.get(VARIANT);
-	}
+	public int getVariant() {return this.entityData.get(VARIANT);}
 	public void setVariant(int variant) {
 		this.entityData.set(VARIANT, variant);
 		this.entityData.set(VARIANT_TEXTURE, ODonkeyModel.Variant.variantFromOrdinal(variant).resourceLocation.toString());
 	}
 	public static final EntityDataAccessor<String> VARIANT_TEXTURE = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.STRING);
-	public String getTextureResource() {
-		return this.entityData.get(VARIANT_TEXTURE);
-	}
-	public void setVariantTexture(String variant) {
-		this.entityData.set(VARIANT_TEXTURE, variant);
-	}
+	public String getTextureResource() {return this.entityData.get(VARIANT_TEXTURE);}
+	public void setVariantTexture(String variant) {this.entityData.set(VARIANT_TEXTURE, variant);}
 
 	public static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.INT);
-	public int getOverlayVariant() {
-		return this.entityData.get(OVERLAY);
-	}
+	public int getOverlayVariant() {return this.entityData.get(OVERLAY);}
 	public void setOverlayVariant(int variant) {
 		this.entityData.set(OVERLAY, variant);
 		this.entityData.set(OVERLAY_TEXTURE, EquineMarkingOverlay.overlayFromOrdinal(variant).resourceLocation.toString());
 	}
 	public static final EntityDataAccessor<String> OVERLAY_TEXTURE = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.STRING);
-	public String getOverlayLocation() {
-		return this.entityData.get(OVERLAY_TEXTURE);
-	}
-	public void setOverlayVariantTexture(String variant) {
-		this.entityData.set(OVERLAY_TEXTURE, variant);
-	}
+	public String getOverlayLocation() {return this.entityData.get(OVERLAY_TEXTURE);}
+	public void setOverlayVariantTexture(String variant) {this.entityData.set(OVERLAY_TEXTURE, variant);}
 
 	public static final EntityDataAccessor<Integer> EYES = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.INT);
-	public ResourceLocation getEyeTextureResource() {
-		return EquineEyeColorOverlay.eyesFromOrdinal(getEyeVariant()).resourceLocation;
-	}
-	public int getEyeVariant() {
-		return this.entityData.get(EYES);
-	}
-	public void setEyeVariant(int eyeVariant) {
-		this.entityData.set(EYES, eyeVariant);
-	}
+	public int getEyeVariant() {return this.entityData.get(EYES);}
+	public void setEyeVariant(int eyeVariant) {this.entityData.set(EYES, eyeVariant);}
 
 	public static final EntityDataAccessor<ItemStack> FLOWER_ITEM = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.ITEM_STACK);
-	public ItemStack getFlowerItem() {
-		return this.entityData.get(FLOWER_ITEM);
-	}
-	public void setFlowerItem(ItemStack decorItem) {
-		this.entityData.set(FLOWER_ITEM, decorItem);
-	}
+	public ItemStack getFlowerItem() {return this.entityData.get(FLOWER_ITEM);}
+	public void setFlowerItem(ItemStack decorItem) {this.entityData.set(FLOWER_ITEM, decorItem);}
 
 	public static final EntityDataAccessor<Integer> FLOWER_TYPE = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.INT);
-	public int getFlowerType() {
-		return this.entityData.get(FLOWER_TYPE);
-	}
-	public void setFlowerType(int decompVariant) {
-		this.entityData.set(FLOWER_TYPE, decompVariant);
-	}
+	public int getFlowerType() {return this.entityData.get(FLOWER_TYPE);}
+	public void setFlowerType(int decompVariant) {this.entityData.set(FLOWER_TYPE, decompVariant);}
 
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
@@ -629,7 +602,6 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 
 			foal.setGender(random.nextInt(Gender.values().length));
 
-
 			if (this.random.nextInt(3) >= 1) {
 				((ODonkey) foal).generateRandomJumpStrength();
 
@@ -645,7 +617,6 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 	}
 
 	public void setEyeColorByChance() {
-
 		//white, cream and mostly-white or bald donkeys have a better chance of gaining blue or green eyes
 		if (this.getVariant() == 2 || this.getVariant() == 5 || this.getOverlayVariant() == 2 || this.getOverlayVariant() == 8
 				|| this.getOverlayVariant() == 9 || this.getOverlayVariant() == 10 || this.getOverlayVariant() == 15
@@ -677,11 +648,9 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 				this.setEyeVariant(0);
 			}
 		}
-
 	}
 
 	public void setColor() {
-
 		//donkeys tend to come in browns, grey and black but can uncommonly come in other colors
 		if (random.nextDouble() < 0.20) {
 			this.setOverlayVariant(random.nextInt(ODonkeyModel.Variant.values().length));
@@ -690,11 +659,9 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 			int randomIndex = new Random().nextInt(variants.length);
 			this.setVariant(variants[randomIndex]);
 		}
-
 	}
 
 	public void setMarking() {
-
 		//donkeys dont usually come with markings but can. generally come with small ones
 		if (random.nextDouble() < 0.20) {
 			this.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
@@ -704,6 +671,4 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 			this.setVariant(variants[randomIndex]);
 		}
 	}
-
-
 }

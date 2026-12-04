@@ -30,8 +30,7 @@ public class OFrogRenderLayer extends GeoRenderLayer<OFrog> {
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getOverlayLocation());
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         RenderType renderMarkingType = RenderType.entityCutout(animatable.getEyesLocation());

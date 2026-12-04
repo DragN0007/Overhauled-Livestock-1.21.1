@@ -43,8 +43,7 @@ public class ORabbitMarkingLayer extends GeoRenderLayer<ORabbit> {
                     bufferSource,
                     animatable,
                     renderType1,
-                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (animatable.getOverlayVariant() == 0 || animatable.isBaby()) return;

@@ -41,8 +41,7 @@ public class FarmGoatTackLayer extends GeoRenderLayer<FarmGoat> {
                     bufferSource,
                     animatable,
                     renderType1,
-                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1);
+                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (animatable.isCollared()) {
