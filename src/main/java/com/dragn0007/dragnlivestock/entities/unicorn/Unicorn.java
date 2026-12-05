@@ -150,6 +150,7 @@ public class Unicorn extends OHorse implements GeoEntity {
 
 	public static AttributeSupplier.Builder createUnicornAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.JUMP_STRENGTH)
 				.add(Attributes.MAX_HEALTH, 80.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.250F)

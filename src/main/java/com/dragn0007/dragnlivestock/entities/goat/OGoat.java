@@ -107,6 +107,7 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.STEP_HEIGHT, 2.0D)
 				.add(Attributes.MAX_HEALTH, 10.0D)
 				.add(Attributes.MOVEMENT_SPEED, (double)0.2F)
 				.add(Attributes.ATTACK_DAMAGE, 2.0D);

@@ -101,6 +101,7 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return createBaseHorseAttributes()
+				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.20F)
 				.add(Attributes.JUMP_STRENGTH, 0.5D)
 				.add(Attributes.FOLLOW_RANGE, 40.0D);

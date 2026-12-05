@@ -88,6 +88,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.MAX_HEALTH, 10.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.18D);
 	}

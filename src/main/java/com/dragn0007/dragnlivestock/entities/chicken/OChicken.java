@@ -96,6 +96,7 @@ public class OChicken extends Animal implements GeoEntity, Taggable {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.MAX_HEALTH, 4.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.16F)
 				.add(Attributes.ATTACK_DAMAGE, 0.5D);

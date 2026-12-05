@@ -128,6 +128,7 @@ public class OCamel extends AbstractOMount implements GeoEntity, Taggable {
 
 	public static AttributeSupplier.Builder createBaseHorseAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.JUMP_STRENGTH)
 				.add(Attributes.MAX_HEALTH, 53.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.255F)

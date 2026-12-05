@@ -56,6 +56,7 @@ public class Grub extends Animal implements GeoEntity {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.MAX_HEALTH, 2.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.14D);
 	}
