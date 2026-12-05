@@ -8,7 +8,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "forge:string"
+      "tag": "c:string"
     },
     {
       "item": "minecraft:paper"

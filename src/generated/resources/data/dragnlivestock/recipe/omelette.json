@@ -3,13 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "forge:egg"
+      "tag": "c:egg"
     },
     {
-      "tag": "forge:egg"
+      "tag": "c:egg"
     },
     {
-      "tag": "forge:vegetables"
+      "tag": "c:vegetables"
     }
   ],
   "result": {

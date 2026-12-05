@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "forge:milk"
+      "tag": "c:milk"
     },
     "C": {
       "item": "minecraft:sugar"
@@ -12,7 +12,7 @@
       "item": "minecraft:wheat"
     },
     "E": {
-      "tag": "forge:egg"
+      "tag": "c:egg"
     }
   },
   "pattern": [

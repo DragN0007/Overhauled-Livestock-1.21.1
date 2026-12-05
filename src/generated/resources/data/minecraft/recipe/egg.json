@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "forge:egg"
+      "tag": "c:egg"
     }
   ],
   "result": {

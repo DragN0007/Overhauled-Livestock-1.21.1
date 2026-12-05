@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#forge:egg"
+            "items": "#c:egg"
           }
         ]
       },
