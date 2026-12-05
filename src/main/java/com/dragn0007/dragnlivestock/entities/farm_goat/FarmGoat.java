@@ -39,6 +39,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -69,6 +70,7 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 import java.util.Random;
 
 public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
@@ -106,11 +108,14 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 		else return ResourceKey.create(Registries.LOOT_TABLE, LOOT_TABLE);
 	}
 
+	@Override
+	protected void randomizeAttributes(RandomSource random) {}
+
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
 				.add(Attributes.STEP_HEIGHT, 2.0D)
 				.add(Attributes.MAX_HEALTH, 10.0D)
-				.add(Attributes.MOVEMENT_SPEED, (double)0.2F)
+				.add(Attributes.MOVEMENT_SPEED, 0.2F)
 				.add(Attributes.ATTACK_DAMAGE, 2.0D);
 	}
 

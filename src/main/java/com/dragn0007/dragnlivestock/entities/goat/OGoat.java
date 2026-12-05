@@ -105,11 +105,14 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 		else return ResourceKey.create(Registries.LOOT_TABLE, LOOT_TABLE);
 	}
 
+	@Override
+	protected void randomizeAttributes(RandomSource random) {}
+
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
 				.add(Attributes.STEP_HEIGHT, 2.0D)
 				.add(Attributes.MAX_HEALTH, 10.0D)
-				.add(Attributes.MOVEMENT_SPEED, (double)0.2F)
+				.add(Attributes.MOVEMENT_SPEED, 0.2F)
 				.add(Attributes.ATTACK_DAMAGE, 2.0D);
 	}
 
