@@ -5,8 +5,7 @@
   "pages": [
     {
       "type": "patchouli:crafting",
-      "recipe": "dragnlivestock:gender_test_strip",
-      "recipe2": "dragnlivestock:grub_sweater"
+      "recipe": "dragnlivestock:gender_test_strip"
     },
     {
       "type": "patchouli:crafting",

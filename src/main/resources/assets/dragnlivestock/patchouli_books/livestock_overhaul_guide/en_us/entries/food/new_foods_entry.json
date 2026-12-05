@@ -10,8 +10,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "dragnlivestock:cheesecake",
-      "recipe2": "dragnlivestock:berry_glazed_mutton_rib"
+      "recipe": "dragnlivestock:cheesecake"
     },
     {
       "type": "patchouli:crafting",
