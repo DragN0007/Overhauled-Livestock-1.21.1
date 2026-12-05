@@ -55,6 +55,7 @@ import com.dragn0007.dragnlivestock.entities.util.marking_layer.BovineMarkingOve
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineEyeColorOverlay;
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineMarkingOverlay;
 import com.dragn0007.dragnlivestock.items.LOItems;
+import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -103,7 +104,7 @@ public class SpawnReplacer {
     public static Map<BeehiveBlockEntity, CompoundTag> beehivesToUpdate = new HashMap<>();
     public static void handleBeehiveData(BlockEntity blockEntity) {
         if(blockEntity instanceof BeehiveBlockEntity beehiveBlockEntity) {
-            CompoundTag beehiveData = beehiveBlockEntity.saveWithoutMetadata(blockEntity.getLevel().registryAccess());
+            CompoundTag beehiveData = beehiveBlockEntity.getPersistentData();
             ListTag stored = beehiveData.getList("Bees", 10);
             for (Tag beeData : stored) {
                 CompoundTag entityData = ((CompoundTag) beeData).getCompound("EntityData");
@@ -121,8 +122,7 @@ public class SpawnReplacer {
         if(!beehivesToUpdate.isEmpty()) {
             // Beehives which need updates are added to beehivesToUpdate, then updated as the final step of the server tick in which they were marked.
             // This prevents updating the beehive mid-tick basically. <Arraylist>.clear() cannot be used while the beehive is iterating, only add/remove.
-            HolderLookup.Provider registries = event.getServer().registryAccess();
-            beehivesToUpdate.forEach((be, tag) -> be.loadWithComponents(tag, registries));
+            beehivesToUpdate.forEach((be, tag) -> be.loadWithComponents(tag, event.getServer().registryAccess()));
             beehivesToUpdate.clear();
         }
     }

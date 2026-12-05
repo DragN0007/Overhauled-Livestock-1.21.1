@@ -22,6 +22,8 @@ public class LODataComponents {
             register("mount", builder -> builder.persistent(CompoundTag.CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> WOOD_TYPE =
             register("wood_type", builder -> builder.persistent(CompoundTag.CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> BEE_DATA =
+            register("bee_data", builder -> builder.persistent(CompoundTag.CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return DATA_COMPONENT_TYPES.register(name, () -> builderOperator.apply(DataComponentType.builder()).build());
