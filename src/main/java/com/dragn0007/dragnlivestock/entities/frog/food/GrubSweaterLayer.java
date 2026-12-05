@@ -43,11 +43,7 @@ public class GrubSweaterLayer extends GeoRenderLayer<Grub> {
         RenderType renderType1 = RenderType.entityCutout(resourceLocation);
         
         getRenderer().reRender(getDefaultBakedModel(animatable),
-                poseStack,
-                bufferSource,
-                animatable,
-                renderType1,
-                bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                1);
+                poseStack, bufferSource, animatable, renderType1,
+                bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
     }
 }
