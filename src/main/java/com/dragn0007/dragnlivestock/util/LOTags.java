@@ -28,23 +28,23 @@ public class LOTags {
         public static final TagKey<Item> FARM_GOAT_EATS = tag("farm_goat_eats");
         public static final TagKey<Item> GRUB_EATS = tag("grub_eats");
 
-        public static final TagKey<Item> RAW_CHICKEN = forgeTag("raw_chicken");
-        public static final TagKey<Item> RAW_PORK = forgeTag("raw_pork");
-        public static final TagKey<Item> RAW_MUTTON = forgeTag("raw_mutton");
-        public static final TagKey<Item> RAW_BEEF = forgeTag("raw_beef");
-        public static final TagKey<Item> RAW_RABBIT = forgeTag("raw_rabbit");
-        public static final TagKey<Item> COOKED_CHICKEN = forgeTag("cooked_chicken");
-        public static final TagKey<Item> COOKED_PORK = forgeTag("cooked_pork");
-        public static final TagKey<Item> COOKED_MUTTON = forgeTag("cooked_mutton");
-        public static final TagKey<Item> COOKED_BEEF = forgeTag("cooked_beef");
-        public static final TagKey<Item> COOKED_RABBIT = forgeTag("cooked_rabbit");
+        public static final TagKey<Item> RAW_CHICKEN = cTag("raw_chicken");
+        public static final TagKey<Item> RAW_PORK = cTag("raw_pork");
+        public static final TagKey<Item> RAW_MUTTON = cTag("raw_mutton");
+        public static final TagKey<Item> RAW_BEEF = cTag("raw_beef");
+        public static final TagKey<Item> RAW_RABBIT = cTag("raw_rabbit");
+        public static final TagKey<Item> COOKED_CHICKEN = cTag("cooked_chicken");
+        public static final TagKey<Item> COOKED_PORK = cTag("cooked_pork");
+        public static final TagKey<Item> COOKED_MUTTON = cTag("cooked_mutton");
+        public static final TagKey<Item> COOKED_BEEF = cTag("cooked_beef");
+        public static final TagKey<Item> COOKED_RABBIT = cTag("cooked_rabbit");
 
-        public static final TagKey<Item> RAW_HORSE = forgeTag("raw_horse");
-        public static final TagKey<Item> RAW_LLAMA = forgeTag("raw_llama");
-        public static final TagKey<Item> RAW_UNICORN = forgeTag("raw_unicorn");
-        public static final TagKey<Item> COOKED_HORSE = forgeTag("cooked_horse");
-        public static final TagKey<Item> COOKED_LLAMA = forgeTag("cooked_llama");
-        public static final TagKey<Item> COOKED_UNICORN = forgeTag("cooked_unicorn");
+        public static final TagKey<Item> RAW_HORSE = cTag("raw_horse");
+        public static final TagKey<Item> RAW_LLAMA = cTag("raw_llama");
+        public static final TagKey<Item> RAW_UNICORN = cTag("raw_unicorn");
+        public static final TagKey<Item> COOKED_HORSE = cTag("cooked_horse");
+        public static final TagKey<Item> COOKED_LLAMA = cTag("cooked_llama");
+        public static final TagKey<Item> COOKED_UNICORN = cTag("cooked_unicorn");
 
         public static final TagKey<Item> MAKES_BEEF_JERKY = tag("makes_beef_jerky");
         public static final TagKey<Item> MAKES_CHICKEN_JERKY = tag("makes_chicken_jerky");
@@ -56,17 +56,17 @@ public class LOTags {
 
         public static final TagKey<Item> WOOL_STAPLES = tag("wool_staples");
 
-        public static final TagKey<Item> RAW_MEATS = forgeTag("cooked_fishes");
-        public static final TagKey<Item> COOKED_MEATS = forgeTag("cooked_meats");
+        public static final TagKey<Item> RAW_MEATS = cTag("cooked_fishes");
+        public static final TagKey<Item> COOKED_MEATS = cTag("cooked_meats");
 
-        public static final TagKey<Item> RAW_FISHES = forgeTag("raw_fishes");
-        public static final TagKey<Item> COOKED_FISHES = forgeTag("cooked_fishes");
+        public static final TagKey<Item> RAW_FISHES = cTag("raw_fishes");
+        public static final TagKey<Item> COOKED_FISHES = cTag("cooked_fishes");
 
-        public static final TagKey<Item> ROE = forgeTag("roe");
-        public static final TagKey<Item> CHEESE = forgeTag("cheese");
-        public static final TagKey<Item> MILK = forgeTag("milk");
-        public static final TagKey<Item> EGG = forgeTag("egg");
-        public static final TagKey<Item> VEGETABLES = forgeTag("vegetables");
+        public static final TagKey<Item> ROE = cTag("roe");
+        public static final TagKey<Item> CHEESE = cTag("cheese");
+        public static final TagKey<Item> MILK = cTag("milk");
+        public static final TagKey<Item> EGG = cTag("egg");
+        public static final TagKey<Item> VEGETABLES = cTag("vegetables");
 
         public static final TagKey<Item> SADDLE = tag("saddle");
         public static final TagKey<Item> DECOR_FOR_O_MOUNTS = tag("decor_for_o_mounts");
@@ -85,55 +85,55 @@ public class LOTags {
         public static final TagKey<Item> LO_ARMORS = tag("lo_armor_do_not_change");
         public static final TagKey<Item> CAMEL_ARMOR = tag("camel_armor");
 
-        public static final TagKey<Item> SHEARS = forgeTag("shears");
-        public static final TagKey<Item> SPINDLE = forgeTag("spindle");
-        public static final TagKey<Item> STRING = forgeTag("string");
+        public static final TagKey<Item> SHEARS = cTag("shears");
+        public static final TagKey<Item> SPINDLE = cTag("spindle");
+        public static final TagKey<Item> STRING = cTag("string");
         public static final TagKey<Item> CRAFTING_METALS = tag("crafting_metals");
         public static final TagKey<Item> CRAFTING_METAL_NUGGETS = tag("crafting_metal_nuggets");
         public static final TagKey<Item> GOLD_METALS = tag("gold_metals");
         public static final TagKey<Item> GOLD_METAL_NUGGETS = tag("gold_metal_nuggets");
 
-        public static final TagKey<Item> HAM_KNIVES = forgeTag("ham_knives");
-        public static final TagKey<Item> OIL_KNIVES = forgeTag("oil_knives");
+        public static final TagKey<Item> HAM_KNIVES = cTag("ham_knives");
+        public static final TagKey<Item> OIL_KNIVES = cTag("oil_knives");
 
-        public static TagKey<Item> forgeTag (String name) {return ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", name));}
+        public static TagKey<Item> cTag(String name) {return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));}
         public static TagKey<Item> tag (String name) {return ItemTags.create(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, name));}
     }
 
     public static class Entity_Types {
         public static final TagKey<EntityType<?>> O_ANIMALS = tag("o_animals");
         public static final TagKey<EntityType<?>> SMALL_O_ANIMALS = tag("small_o_animals");
-        public static final TagKey<EntityType<?>> HORSES = forgeTag("horses");
-        public static final TagKey<EntityType<?>> WOLVES = forgeTag("wolves");
-        public static final TagKey<EntityType<?>> FOXES = forgeTag("foxes");
-        public static final TagKey<EntityType<?>> CATS = forgeTag("cats");
-        public static final TagKey<EntityType<?>> DOGS = forgeTag("dogs");
+        public static final TagKey<EntityType<?>> HORSES = cTag("horses");
+        public static final TagKey<EntityType<?>> WOLVES = cTag("wolves");
+        public static final TagKey<EntityType<?>> FOXES = cTag("foxes");
+        public static final TagKey<EntityType<?>> CATS = cTag("cats");
+        public static final TagKey<EntityType<?>> DOGS = cTag("dogs");
         public static final TagKey<EntityType<?>> DRAUGHT_ANIMALS = tag("draught_animals");
         public static final TagKey<EntityType<?>> LARGE_DRAUGHT_ANIMALS = tag("large_draught_animals");
         public static final TagKey<EntityType<?>> MEDIUM_DRAUGHT_ANIMALS = tag("medium_draught_animals");
         public static final TagKey<EntityType<?>> MEDIUM_PLUS_DRAUGHT_ANIMALS = tag("medium_plus_draught_animals");
         public static final TagKey<EntityType<?>> SMALL_DRAUGHT_ANIMALS = tag("small_draught_animals");
         public static final TagKey<EntityType<?>> CANNOT_MOUNT_WAGON = tag("cannot_mount_wagon");
-        public static final TagKey<EntityType<?>> ROOSTERS_FEND = forgeTag("roosters_fend");
-        public static final TagKey<EntityType<?>> HUNTING_DOGS = forgeTag("hunting_dogs"); //this is just to appease Permafrost
+        public static final TagKey<EntityType<?>> ROOSTERS_FEND = cTag("roosters_fend");
+        public static final TagKey<EntityType<?>> HUNTING_DOGS = cTag("hunting_dogs"); //this is just to appease Permafrost
 
         public static final TagKey<EntityType<?>> LUMBER_WAGON = tag("lumber_wagon");
         public static final TagKey<EntityType<?>> MINING_CART = tag("mining_cart");
 
-        public static TagKey<EntityType<?>> forgeTag(String name) {return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", name));}
+        public static TagKey<EntityType<?>> cTag(String name) {return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("c", name));}
         public static TagKey<EntityType<?>> tag(String name) {return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, name));}
     }
 
     public static class Blocks {
-        public static final TagKey<Block> GRASS_BLOCKS = forgeTag("grass_blocks");
-        public static final TagKey<Block> FOLIAGE = forgeTag("foliage");
-        public static final TagKey<Block> TWIGS = forgeTag("twigs");
-        public static final TagKey<Block> LOOSE_ROCKS = forgeTag("loose_rocks");
-        public static final TagKey<Block> SAND = forgeTag("sand");
-        public static final TagKey<Block> DIRT = forgeTag("dirt");
-        public static final TagKey<Block> RABBIT_HUTCHES = forgeTag("rabbit_hutches");
+        public static final TagKey<Block> GRASS_BLOCKS = cTag("grass_blocks");
+        public static final TagKey<Block> FOLIAGE = cTag("foliage");
+        public static final TagKey<Block> TWIGS = cTag("twigs");
+        public static final TagKey<Block> LOOSE_ROCKS = cTag("loose_rocks");
+        public static final TagKey<Block> SAND = cTag("sand");
+        public static final TagKey<Block> DIRT = cTag("dirt");
+        public static final TagKey<Block> RABBIT_HUTCHES = cTag("rabbit_hutches");
 
-        public static TagKey<Block> forgeTag (String name) {return BlockTags.create(ResourceLocation.fromNamespaceAndPath("forge", name));}
+        public static TagKey<Block> cTag(String name) {return BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", name));}
     }
 
 }

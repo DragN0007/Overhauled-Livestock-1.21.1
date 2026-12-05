@@ -17,7 +17,7 @@
     "dragnlivestock:game_jerky",
     "dragnlivestock:generic_jerky",
 
-    "#forge:raw_meats",
-    "#forge:cooked_meats"
+    "#c:raw_meats",
+    "#c:cooked_meats"
   ]
 }

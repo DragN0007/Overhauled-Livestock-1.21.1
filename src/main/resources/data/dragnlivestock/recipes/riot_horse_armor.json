@@ -9,7 +9,7 @@
       "tag": "minecraft:wool_carpets"
     },
     "C": {
-      "tag": "forge:bones"
+      "tag": "c:bones"
     }
   },
   "pattern": [

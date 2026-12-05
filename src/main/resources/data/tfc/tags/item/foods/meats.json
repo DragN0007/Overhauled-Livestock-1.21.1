@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#forge:cooked_meats",
-    "#forge:raw_meats"
+    "#c:cooked_meats",
+    "#c:raw_meats"
   ]
 }

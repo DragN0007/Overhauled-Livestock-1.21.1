@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#forge:raw_meats"
+    "#c:raw_meats"
   ]
 }
