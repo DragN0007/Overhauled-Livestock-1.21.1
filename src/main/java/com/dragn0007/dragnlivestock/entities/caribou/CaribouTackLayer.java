@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AnimalArmorItem;
@@ -50,8 +51,8 @@ public class CaribouTackLayer extends GeoRenderLayer<Caribou> {
 
         if(!saddleStack.isEmpty()) {
             if (saddleStack.getItem() instanceof SaddleItem saddleItem && !animatable.isWearingHarness()) {
-                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + saddleItem + ".png");
-               
+                String item = BuiltInRegistries.ITEM.getKey(saddleItem).getPath();
+                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + item + ".png");
                 if (resourceLocation != null) {
                     RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
@@ -65,24 +66,17 @@ public class CaribouTackLayer extends GeoRenderLayer<Caribou> {
             String armorpath;
             armorpath = "textures/entity/horse/armor/";
             if (!armorItemStack.isEmpty()) {
-                if (armorItemStack.getItem() == LOItems.OBSIDIAN_HORSE_ARMOR.get()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", armorpath + "obsidian_horse_armor.png");
-                } else if (armorItemStack.getItem() == LOItems.MINIMAL_OBSIDIAN_HORSE_ARMOR.get()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", armorpath + "minimal_obsidian_horse_armor.png");
-                } else if (armorItemStack.getItem() == LOItems.RIOT_HORSE_ARMOR.get()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("deadlydinos", "textures/entity/horse/armor/riot_horse_armor.png");
-                } else if (armorItemStack.getItem() instanceof AnimalArmorItem horseArmorItem) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + horseArmorItem + ".png");
+                if (armorItemStack.getItem() instanceof AnimalArmorItem horseArmorItem) {
+                    String item = BuiltInRegistries.ITEM.getKey(horseArmorItem.asItem()).getPath();
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + item + ".png");
                 } else if (armorItemStack.getItem() instanceof LightHorseArmorItem horseArmorItem) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + horseArmorItem + ".png");
-                } else if ((armorItemStack.getItem() instanceof RumpStrapItem rumpStrapItem) && !armorItemStack.isEmpty()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", "textures/entity/horse/caparison/" + rumpStrapItem + ".png");
-                } else if ((armorItemStack.getItem() instanceof CaparisonItem caparisonItem) && !armorItemStack.isEmpty()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", "textures/entity/horse/caparison/" + caparisonItem + ".png");
+                    String item = BuiltInRegistries.ITEM.getKey(horseArmorItem.asItem()).getPath();
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + item + ".png");
                 } else if (armorItemStack.is(LOTags.Items.COSMETICS)) {
-                    String item = armorItemStack.getItem().toString();
+                    String item = BuiltInRegistries.ITEM.getKey(armorItemStack.getItem().asItem()).getPath();
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + item + ".png");
-                } else if (armorItemStack.getItem() instanceof HarnessItem item) {
+                } else if (armorItemStack.getItem() instanceof HarnessItem harnessItem) {
+                    String item = BuiltInRegistries.ITEM.getKey(harnessItem.asItem()).getPath();
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + item + ".png");
                 } else {
                     return;
@@ -104,16 +98,14 @@ public class CaribouTackLayer extends GeoRenderLayer<Caribou> {
             }
             if (!decorStack.isEmpty()) {
                 if (!armorItemStack.isEmpty() &&
-                        !(decorStack.getItem() instanceof CaparisonItem) && !(decorStack.getItem() instanceof RumpStrapItem) &&
-                        !(armorItemStack.getItem() instanceof CaparisonItem) && !(armorItemStack.getItem() instanceof RumpStrapItem) &&
                         !(decorStack.getItem() instanceof CosmeticsItem)) {
                     if (!(armorItemStack.getItem() == LOItems.RIOT_HORSE_ARMOR.get()) && !animatable.isWearingHarness()) {
                         if (armorItemStack.getItem() == Items.LEATHER_HORSE_ARMOR) {
                             if (decorStack.getItem() instanceof BlanketItem || decorStack.is(LOTags.Items.CARPET_BLANKETS))
-                            resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/leather/" + color + ".png");
+                                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/leather/" + color + ".png");
                         } else if (armorItemStack.getItem() == LOItems.MINIMAL_LEATHER_HORSE_ARMOR.get()) {
                             if (decorStack.getItem() instanceof BlanketItem || decorStack.is(LOTags.Items.CARPET_BLANKETS))
-                            resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/leather/" + color + "_minimal.png");
+                                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/leather/" + color + "_minimal.png");
                         } else if (decorStack.is(LOTags.Items.CARPET_BLANKETS) || decorStack.is(LOTags.Items.MEDIEVAL_BLANKETS) || decorStack.is(LOTags.Items.MODERN_BLANKETS) || decorStack.is(LOTags.Items.RACING_BLANKETS) || decorStack.is(LOTags.Items.WESTERN_BLANKETS)) {
                             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/carpet/" + color + ".png");
                         } else if (decorStack.getItem() instanceof BlanketItem blanketItem) {
@@ -137,8 +129,8 @@ public class CaribouTackLayer extends GeoRenderLayer<Caribou> {
                     } else if (decorStack.is(LOTags.Items.WESTERN_BLANKETS)) {
                         resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/carpet/western/" + color + ".png");
                     } else if (decorStack.is(LOTags.Items.SPECIAL_BLANKETS)) {
-                        String blanketItem = decorStack.getItem().toString();
-                        resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/carpet/special/" + blanketItem + ".png");
+                        String item = BuiltInRegistries.ITEM.getKey(decorStack.getItem().asItem()).getPath();
+                        resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/carpet/special/" + item + ".png");
                     }
                 }
 

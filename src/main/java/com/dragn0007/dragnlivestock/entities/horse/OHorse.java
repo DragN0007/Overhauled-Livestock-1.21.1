@@ -812,10 +812,9 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		if (tag.contains("TailGrowthTime")) {this.tailGrowthTick = tag.getInt("TailGrowthTime");}
 		if (tag.contains("Undead")) {this.setUndead(tag.getBoolean("Undead"));}
 		if (tag.contains("Flower_Type")) {this.setFlowerType(tag.getInt("Flower_Type"));}
-		if (tag.contains("Flower_Type")) {this.setFlowerType(tag.getInt("Flower_Type"));}
 		if (tag.contains("FlowerItem", 10)) {
-			ItemStack itemstack = ItemStack.parse(this.registryAccess(), tag.getCompound("FlowerItem")).orElse(ItemStack.EMPTY);
-			this.inventory.setItem(this.saddleSlot(), itemstack);
+			ItemStack decorItem = ItemStack.parse(this.registryAccess(), tag.getCompound("FlowerItem")).orElse(ItemStack.EMPTY);
+			this.setFlowerItem(decorItem);
 		}
 		if (tag.contains("IsBranded")) {this.setIsBranded(tag.getBoolean("IsBranded"));}
 		if (tag.contains("IsHallow")) {this.setHallow(tag.getBoolean("IsHallow"));}

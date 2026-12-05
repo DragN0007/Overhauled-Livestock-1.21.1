@@ -70,17 +70,10 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
             String armorpath;
             armorpath = "textures/entity/horse/armor/";
             if (!armorItemStack.isEmpty()) {
-                if (armorItemStack.getItem() == LOItems.OBSIDIAN_HORSE_ARMOR.get()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", armorpath + "obsidian_horse_armor.png");
-                } else if (armorItemStack.getItem() == LOItems.MINIMAL_OBSIDIAN_HORSE_ARMOR.get()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", armorpath + "minimal_obsidian_horse_armor.png");
-                } else if (armorItemStack.getItem() == LOItems.RIOT_HORSE_ARMOR.get()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("deadlydinos", "textures/entity/horse/armor/riot_horse_armor.png");
-
                     // if youre another modder looking to add new armor, use this pathway v
                     // it'll find the name for you so long as your registry item is named the same as your texture AND it's a HorseAmorItem or LightHorseArmorItem
                     // this works for all equines and caribou too, no extra steps required
-                } else if (armorItemStack.getItem() instanceof AnimalArmorItem horseArmorItem) {
+                if (armorItemStack.getItem() instanceof AnimalArmorItem horseArmorItem) {
                     String item = BuiltInRegistries.ITEM.getKey(horseArmorItem.asItem()).getPath();
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + item + ".png");
                 } else if (armorItemStack.getItem() instanceof LightHorseArmorItem horseArmorItem) {
@@ -112,8 +105,6 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
             }
             if (!decorStack.isEmpty()) {
                 if (!armorItemStack.isEmpty() &&
-                        !(decorStack.getItem() instanceof CaparisonItem) && !(decorStack.getItem() instanceof RumpStrapItem) &&
-                        !(armorItemStack.getItem() instanceof CaparisonItem) && !(armorItemStack.getItem() instanceof RumpStrapItem) &&
                         !(decorStack.getItem() instanceof CosmeticsItem)) {
                     if (!(armorItemStack.getItem() == LOItems.RIOT_HORSE_ARMOR.get()) && !animatable.isWearingHarness()) {
                         if (armorItemStack.getItem() == Items.LEATHER_HORSE_ARMOR) {
@@ -154,8 +145,8 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                         // make sure to put your blanket in the dragnlivestock:special_blankets tag so you can actually put it in the slot
                         // this works for all equines and caribou too, no extra steps required
                     } else if (decorStack.is(LOTags.Items.SPECIAL_BLANKETS)) {
-                        String blanketItem = decorStack.getItem().toString();
-                        resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/carpet/special/" + blanketItem + ".png");
+                        String item = BuiltInRegistries.ITEM.getKey(decorStack.getItem().asItem()).getPath();
+                        resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/carpet/special/" + item + ".png");
                     }
                 }
 
@@ -170,8 +161,10 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
 
         if (animatable.getFlowerItem() != null && !(animatable.getDecompVariant() == 4) && !(animatable.getDecompVariant() == 5) && !(animatable.getDecompVariant() == 6)) {
             if (animatable.getFlowerItem().is(LOTags.Items.HAIR_FLOWERS)) {
+                String item = BuiltInRegistries.ITEM.getKey(animatable.getFlowerItem().getItem().asItem()).getPath();
+
                 if (animatable.getFlowerType() == 0) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_mane.png");
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + item + "_mane.png");
                     RenderType renderFlowerDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
                             poseStack, bufferSource, animatable, renderFlowerDecor,
@@ -179,7 +172,7 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                 }
 
                 if (animatable.getFlowerType() == 1) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_tail.png");
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + item + "_tail.png");
                     RenderType renderFlowerDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
                             poseStack, bufferSource, animatable, renderFlowerDecor,
@@ -187,13 +180,13 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                 }
 
                 if (animatable.getFlowerType() == 2) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_tail.png");
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + item + "_tail.png");
                     RenderType renderFlowerDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
                             poseStack, bufferSource, animatable, renderFlowerDecor,
                             bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
 
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_mane.png");
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + item + "_mane.png");
                     RenderType renderFlowerManeDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
                             poseStack, bufferSource, animatable, renderFlowerDecor,

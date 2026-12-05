@@ -33,7 +33,6 @@ public class OCamelTackLayer extends GeoRenderLayer<OCamel> {
 
         if (animatable.isSaddled()) {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/camel/tack/saddle.png");
-
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderType1,
