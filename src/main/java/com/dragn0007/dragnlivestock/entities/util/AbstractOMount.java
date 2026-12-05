@@ -701,7 +701,7 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         }
     }
 
-    private boolean falling = false;
+    public boolean falling = false;
     public boolean isFalling() {return this.falling;}
     public void setFalling(boolean fall) {this.falling = fall;}
 
@@ -816,64 +816,32 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         return flag;
     }
 
+    public static final EntityDataAccessor<ItemStack> DECOR_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
+    public static final EntityDataAccessor<ItemStack> SADDLE_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
+    public static final EntityDataAccessor<Boolean> LOCKED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Boolean> SNIPPED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<ItemStack> FLOWER_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
+    public static final EntityDataAccessor<Integer> FLOWER_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Boolean> BRANDED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
+
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    public void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_ID_CHEST, false);
         builder.define(DECOR_ITEM, ItemStack.EMPTY);
         builder.define(SADDLE_ITEM, ItemStack.EMPTY);
-        builder.define(LOCKED, false);
-        builder.define(SNIPPED, false);
         builder.define(BREED, 0);
         builder.define(VARIANT, 0);
         builder.define(OVERLAY, 0);
         builder.define(GENDER, 0);
-//        builder.define(QUALITY, 0);
-//        builder.define(HORN_TYPE, 0);
-//        builder.define(BRAND_TAG_COLOR, DyeColor.YELLOW.getId());
-//        builder.define(TAGGED, false);
-//        builder.define(MILKED, false);
-//        builder.define(HARNESSED, false);
-//        builder.define(BELLED, false);
-//        builder.define(REINDEER_VARIANT, 0);
-//        builder.define(DECOMP, 0);
-//        builder.define(MANE_TYPE, 0);
-//        builder.define(TAIL_TYPE, 0);
-//        builder.define(FEATHERING, 0);
-//        builder.define(EYES, 0);
-//        builder.define(UNDEAD, false);
-//        builder.define(FLOWER_ITEM, ItemStack.EMPTY);
-//        builder.define(FLOWER_TYPE, 0);
-//        builder.define(BRANDED, false);
-//        builder.define(HALLOW, false);
+        builder.define(LOCKED, false);
+        builder.define(SNIPPED, false);
+        builder.define(FLOWER_ITEM, ItemStack.EMPTY);
+        builder.define(FLOWER_TYPE, 0);
+        builder.define(BRANDED, false);
     }
-
-    private static final EntityDataAccessor<Boolean> DATA_ID_CHEST = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<ItemStack> DECOR_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
-    private static final EntityDataAccessor<ItemStack> SADDLE_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
-    private static final EntityDataAccessor<Boolean> LOCKED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> SNIPPED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<ItemStack> FLOWER_ITEM = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.ITEM_STACK);
-    private static final EntityDataAccessor<Integer> FLOWER_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> BRANDED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Integer> HORN_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Integer> BRAND_TAG_COLOR = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Boolean> TAGGED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Boolean> MILKED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Boolean> HARNESSED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Boolean> BELLED = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Integer> QUALITY = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Integer> REINDEER_VARIANT = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Integer> FEATHERING = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Boolean> UNDEAD = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Boolean> HALLOW = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.BOOLEAN);
-//    private static final EntityDataAccessor<Integer> DECOMP = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Integer> EYES = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Integer> MANE_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
-//    private static final EntityDataAccessor<Integer> TAIL_TYPE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.INT);
 
     public boolean isLocked() {return this.entityData.get(LOCKED);}
     public void setLocked(boolean locked) {this.entityData.set(LOCKED, locked);}
@@ -886,15 +854,9 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
 
     public int getVariant() {return this.entityData.get(VARIANT);}
     public void setVariant(int variant) {this.entityData.set(VARIANT, variant);}
-    public static final EntityDataAccessor<String> VARIANT_TEXTURE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.STRING);
-    public String getTextureResource() {return this.entityData.get(VARIANT_TEXTURE);}
-    public void setVariantTexture(String variant) {this.entityData.set(VARIANT_TEXTURE, variant);}
 
     public int getOverlayVariant() {return this.entityData.get(OVERLAY);}
     public void setOverlayVariant(int variant) {this.entityData.set(OVERLAY, variant);}
-    public static final EntityDataAccessor<String> OVERLAY_TEXTURE = SynchedEntityData.defineId(AbstractOMount.class, EntityDataSerializers.STRING);
-    public String getOverlayLocation() {return this.entityData.get(OVERLAY_TEXTURE);}
-    public void setOverlayVariantTexture(String variant) {this.entityData.set(OVERLAY_TEXTURE, variant);}
 
     public int getBreed() {return this.entityData.get(BREED);}
     public void setBreed(int breed) {this.entityData.set(BREED, breed);}

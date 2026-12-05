@@ -260,13 +260,13 @@ public class Moobloom extends OCow implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("PlantType")) {setPlantType(tag.getInt("PlantType"));}
-        if (tag.contains("Variant")) {setVariant(tag.getInt("Variant"));}
-        if (tag.contains("Overlay")) {setOverlayVariant(tag.getInt("Overlay"));}
-        if (tag.contains("HornType")) {setHornVariant(tag.getInt("HornType"));}
+        if (tag.contains("PlantType")) {this.setPlantType(tag.getInt("PlantType"));}
+        if (tag.contains("Variant")) {this.setVariant(tag.getInt("Variant"));}
+        if (tag.contains("Overlay")) {this.setOverlayVariant(tag.getInt("Overlay"));}
+        if (tag.contains("HornType")) {this.setHornVariant(tag.getInt("HornType"));}
         if (tag.contains("Gender")) {this.setGender(0);}
         if (tag.contains("MilkedTime")) {this.replenishMilkCounter = tag.getInt("MilkedTime");}
-        if (tag.contains("Milked")) {setMilked(tag.getBoolean("Milked"));}
+        if (tag.contains("Milked")) {this.setMilked(tag.getBoolean("Milked"));}
         if(tag.contains("Tagged")) {this.setTagged(tag.getBoolean("Tagged"));}
         this.setBrandTagColor(DyeColor.byId(tag.getInt("BrandTagColor")));
         if(tag.contains("Harnessed")) {this.setHarnessed(tag.getBoolean("Harnessed"));}
@@ -278,10 +278,10 @@ public class Moobloom extends OCow implements GeoEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("PlantType", getPlantType());
-        tag.putInt("PlantType", getVariant());
-        tag.putInt("Overlay", getOverlayVariant());
-        tag.putInt("HornType", getHornVariant());
+        tag.putInt("PlantType", this.getPlantType());
+        tag.putInt("PlantType", this.getVariant());
+        tag.putInt("Overlay", this.getOverlayVariant());
+        tag.putInt("HornType", this.getHornVariant());
         tag.putInt("Gender", this.getGender());
         tag.putBoolean("Milked", this.wasMilked());
         tag.putInt("MilkedTime", this.replenishMilkCounter);

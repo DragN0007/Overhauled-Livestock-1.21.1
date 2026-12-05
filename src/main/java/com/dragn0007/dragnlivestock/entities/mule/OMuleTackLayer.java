@@ -54,12 +54,8 @@ public class OMuleTackLayer extends GeoRenderLayer<OMule> {
                 if (resourceLocation != null) {
                     RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderType1,
-                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderType1,
+                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
             }
         }
@@ -93,10 +89,7 @@ public class OMuleTackLayer extends GeoRenderLayer<OMule> {
             }
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
@@ -152,12 +145,8 @@ public class OMuleTackLayer extends GeoRenderLayer<OMule> {
                 if (resourceLocation != null) {
                     RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderType1,
-                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderType1,
+                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
             }
         }

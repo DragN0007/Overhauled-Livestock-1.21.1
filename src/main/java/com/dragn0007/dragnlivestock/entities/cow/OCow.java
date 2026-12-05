@@ -67,13 +67,12 @@ import java.util.Random;
 import java.util.stream.Stream;
 
 public class OCow extends AbstractOMount implements GeoEntity, Taggable {
-
 	public OCow leader;
 	public int herdSize = 1;
 
 	public OCow(EntityType<? extends OCow> type, Level level) {
 		super(type, level);
-		setMilked(false);
+		this.setMilked(false);
 	}
 
 	public static final ResourceLocation LOOT_TABLE = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "entities/o_cow");
@@ -444,9 +443,7 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 				return InteractionResult.sidedSuccess(this.level().isClientSide);
 			}
 
-			if (this.level().isClientSide) {
-				return InteractionResult.CONSUME;
-			}
+			if (this.level().isClientSide) return InteractionResult.CONSUME;
 		}
 
 		if (item instanceof BrandTagItem) {
@@ -456,9 +453,7 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 			DyeColor color = tagItem.getColor();
 				if (color != this.getBrandTagColor()) {
 					this.setBrandTagColor(color);
-				if (!player.getAbilities().instabuild) {
-					itemStack.shrink(1);
-				}
+					if (!player.getAbilities().instabuild) itemStack.shrink(1);
 				return InteractionResult.sidedSuccess(this.level().isClientSide);
 			}
 		}
@@ -514,14 +509,8 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		}
 
 		if (this.isFood(itemStack)) {
-			if (!player.getAbilities().instabuild) {
-				itemStack.shrink(1);
-			}
-
-			if (!this.isTamed() && this.random.nextInt(3) == 0 && !EventHooks.onAnimalTame(this, player)) {
-				this.setTamed(true);
-			}
-
+			if (!player.getAbilities().instabuild) {itemStack.shrink(1);}
+			if (!this.isTamed() && this.random.nextInt(3) == 0 && !EventHooks.onAnimalTame(this, player)) {this.setTamed(true);}
 			return InteractionResult.SUCCESS;
 		}
 
@@ -570,26 +559,30 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 	public void setDoneWaiting(boolean doneWaiting) {this.doneWaiting = doneWaiting;}
 
 	// Generates the base texture
-	private static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
+
+	public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
 	public int getBreed() {return this.entityData.get(BREED);}
 	public void setBreed(int breed) {this.entityData.set(BREED, breed);}
 
-	private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
 	public ResourceLocation getTextureLocation() {return OCowModel.Variant.variantFromOrdinal(getVariant()).resourceLocation;}
 	public int getVariant() {return this.entityData.get(VARIANT);}
 	public void setVariant(int variant) {this.entityData.set(VARIANT, variant);}
 
-	private static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
 	public String getOverlayLocation() {return BovineMarkingOverlay.overlayFromOrdinal(getOverlayVariant()).resourceLocation.toString();}
 	public int getOverlayVariant() {return this.entityData.get(OVERLAY);}
 	public void setOverlayVariant(int overlayVariant) {this.entityData.set(OVERLAY, overlayVariant);}
 
-	private static final EntityDataAccessor<Integer> HORN_TYPE = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> HORN_TYPE = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
 	public int getHornVariant() {return this.entityData.get(HORN_TYPE);}
 	public void setHornVariant(int hornVariant) {this.entityData.set(HORN_TYPE, hornVariant);}
 
-	private static final EntityDataAccessor<Integer> BRAND_TAG_COLOR = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Boolean> TAGGED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<Integer> BRAND_TAG_COLOR = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Boolean> TAGGED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
 	public DyeColor getBrandTagColor() {return DyeColor.byId(this.entityData.get(BRAND_TAG_COLOR));}
 	public void setBrandTagColor(DyeColor color) {this.entityData.set(BRAND_TAG_COLOR, color.getId());}
 	@Override
@@ -602,26 +595,26 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		if(soundSource != null) this.level().playSound(null, this, SoundEvents.BOOK_PAGE_TURN, soundSource, 0.5f, 1f);
 	}
 
-	private static final EntityDataAccessor<Boolean> MILKED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<Boolean> MILKED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
 	public boolean wasMilked() {return this.entityData.get(MILKED);}
 	public void setMilked(boolean milked) {this.entityData.set(MILKED, milked);}
 
-	private static final EntityDataAccessor<Boolean> HARNESSED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<Boolean> HARNESSED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
 	public boolean isHarnessed() {return this.entityData.get(HARNESSED);}
 	public void setHarnessed(boolean harnessed) {this.entityData.set(HARNESSED, harnessed);}
 
-	private static final EntityDataAccessor<Boolean> BELLED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<Boolean> BELLED = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.BOOLEAN);
 	public boolean isBelled() {return this.entityData.get(BELLED);}
 	public void setBelled(boolean belled) {this.entityData.set(BELLED, belled);}
 
-	private static final EntityDataAccessor<Integer> QUALITY = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> QUALITY = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
 	public int getQuality() {return this.entityData.get(QUALITY);}
 	public void setQuality(int i) {this.entityData.set(QUALITY, i);}
 
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
 		super.readAdditionalSaveData(tag);
-		if(tag.contains("Quality")) {this.setQuality(tag.getInt("Quality"));}
+		if (tag.contains("Quality")) {this.setQuality(tag.getInt("Quality"));}
 		if (tag.contains("Breed")) {this.setBreed(tag.getInt("Breed"));}
 		if (tag.contains("Variant")) {this.setVariant(tag.getInt("Variant"));}
 		if (tag.contains("Overlay")) {this.setOverlayVariant(tag.getInt("Overlay"));}
@@ -629,10 +622,10 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		if (tag.contains("Gender")) {this.setGender(tag.getInt("Gender"));}
 		if (tag.contains("MilkedTime")) {this.replenishMilkCounter = tag.getInt("MilkedTime");}
 		if (tag.contains("Milked")) {this.setMilked(tag.getBoolean("Milked"));}
-		if(tag.contains("Tagged")) {this.setTagged(tag.getBoolean("Tagged"));}
-		this.setBrandTagColor(DyeColor.byId(tag.getInt("BrandTagColor")));
-		if(tag.contains("Harnessed")) {this.setHarnessed(tag.getBoolean("Harnessed"));}
-		if(tag.contains("Belled")) {this.setBelled(tag.getBoolean("Belled"));}
+		if (tag.contains("Tagged")) {this.setTagged(tag.getBoolean("Tagged"));}
+		if (tag.contains("BrandTagColor")) {this.setBrandTagColor(DyeColor.byId(tag.getInt("BrandTagColor")));}
+		if (tag.contains("Harnessed")) {this.setHarnessed(tag.getBoolean("Harnessed"));}
+		if (tag.contains("Belled")) {this.setBelled(tag.getBoolean("Belled"));}
 	}
 
 	@Override
@@ -674,20 +667,20 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 				this.setHornVariant(random.nextInt(BreedHorns.values().length));
 			}
 
-			if (LivestockOverhaulCommonConfig.QUALITY.get()) this.setQuality(random.nextInt(30));
+			if (LivestockOverhaulCommonConfig.QUALITY.get()) setQuality(random.nextInt(30));
 			this.setAttackDamage();
 		}
 		return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
 	}
 
 	@Override
-	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+	public void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(QUALITY, 0);
 		builder.define(BREED, 0);
 		builder.define(VARIANT, 0);
 		builder.define(OVERLAY, 0);
 		builder.define(GENDER, 0);
+		builder.define(QUALITY, 0);
 		builder.define(HORN_TYPE, 0);
 		builder.define(BRAND_TAG_COLOR, DyeColor.YELLOW.getId());
 		builder.define(TAGGED, false);
@@ -696,12 +689,6 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		builder.define(BELLED, false);
 	}
 
-	public enum Gender {FEMALE,MALE}
-	public boolean isFemale() {return this.getGender() == 0;}
-	public boolean isMale() {return this.getGender() == 1;}
-	private static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OCow.class, EntityDataSerializers.INT);
-	public int getGender() {return this.entityData.get(GENDER);}
-	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 	public boolean canParent() {return !this.isBaby() && this.isInLove();}
 
 	public boolean canMate(Animal animal) {
@@ -858,7 +845,6 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 	}
 
 	public void setColorByBreed() {
-
 		if (this.getBreed() == 0) { //angus
 			if (random.nextDouble() < 0.05) {
 				this.setVariant(random.nextInt(OCowModel.Variant.values().length));
@@ -966,7 +952,6 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 	}
 
 	public void setMarkingByBreed() {
-
 		if (this.getBreed() == 0) { //angus
 			if (random.nextDouble() < 0.05) {
 				this.setOverlayVariant(random.nextInt(BovineMarkingOverlay.values().length));
@@ -1072,7 +1057,6 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 	}
 
 	public void setHornsByBreed() {
-
 		if (this.getBreed() == 0) { //angus
 			if (random.nextDouble() < 0.05) {
 				this.setHornVariant(random.nextInt(BreedHorns.values().length));
@@ -1197,14 +1181,11 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		CLASSIC_BULL_FORWARD,
 		ZEBU,
 		SMALL_FORWARD;
-
-		public static BreedHorns hornsFromOrdinal(int ordinal) {
-			return BreedHorns.values()[ordinal % BreedHorns.values().length];
-		}
+		public static BreedHorns hornsFromOrdinal(int ordinal) {return BreedHorns.values()[ordinal % BreedHorns.values().length];}
 	}
 
 	//ox stuff
-	private static final AttributeModifier WALK_SPEED_MOD = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "walk_speed_mod"), -0.8D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+	public static final AttributeModifier WALK_SPEED_MOD = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "walk_speed_mod"), -0.8D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
 	@Override
 	public int getInventoryColumns() {

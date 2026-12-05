@@ -5,6 +5,7 @@ import com.dragn0007.dragnlivestock.common.gui.OxMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.OAvoidEntityGoal;
 import com.dragn0007.dragnlivestock.entities.ai.OGoatFollowCaravanGoal;
+import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.sheep.OSheepRenderLayer;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
@@ -405,6 +406,10 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 	}
 
 	public EntityDimensions getDefaultDimensions(Pose pose) {return pose == Pose.LONG_JUMPING ? LONG_JUMPING_DIMENSIONS.scale(this.getAgeScale()) : super.getDefaultDimensions(pose);}
+
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OGoat.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 
 	public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(OGoat.class, EntityDataSerializers.INT);
 	public ResourceLocation getTextureLocation() {return OGoatModel.Variant.variantFromOrdinal(getVariant()).resourceLocation;}

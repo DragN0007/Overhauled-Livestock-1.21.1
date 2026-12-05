@@ -36,10 +36,7 @@ public class OMooshroomTackLayer extends GeoRenderLayer<OMooshroom> {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/tack/rodeo_harness.png");
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
@@ -47,10 +44,7 @@ public class OMooshroomTackLayer extends GeoRenderLayer<OMooshroom> {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/tack/bell.png");
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
@@ -58,10 +52,7 @@ public class OMooshroomTackLayer extends GeoRenderLayer<OMooshroom> {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/tack/wagon_harness.png");
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
@@ -69,10 +60,7 @@ public class OMooshroomTackLayer extends GeoRenderLayer<OMooshroom> {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/cow/tack/saddlebags.png");
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }

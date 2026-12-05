@@ -34,8 +34,7 @@ public class MoobloomBodyLayer extends GeoRenderLayer<Moobloom> {
             getRenderer().reRender(
                     getDefaultBakedModel(animatable), poseStack, bufferSource,
                     animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
-                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1
             );
         }
 
@@ -51,8 +50,7 @@ public class MoobloomBodyLayer extends GeoRenderLayer<Moobloom> {
             getRenderer().reRender(
                     getDefaultBakedModel(animatable), poseStack, bufferSource,
                     animatable, renderType1, bufferSource.getBuffer(renderType1),
-                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1
             );
         }
     }

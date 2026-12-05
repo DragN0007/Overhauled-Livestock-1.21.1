@@ -6,6 +6,7 @@ import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.FarmGoatFollowCaravanGoal;
 import com.dragn0007.dragnlivestock.entities.ai.GoatFollowOwnerGoal;
 import com.dragn0007.dragnlivestock.entities.ai.OAvoidEntityGoal;
+import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
 import com.dragn0007.dragnlivestock.entities.util.Taggable;
@@ -438,6 +439,10 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 		super.sendDebugPackets();
 		DebugPackets.sendEntityBrain(this);
 	}
+
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(FarmGoat.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 
 	public static final EntityDataAccessor<Integer> DATA_COLLAR_COLOR = SynchedEntityData.defineId(FarmGoat.class, EntityDataSerializers.INT);
 	public DyeColor getCollarColor() {return DyeColor.byId(this.entityData.get(DATA_COLLAR_COLOR));}

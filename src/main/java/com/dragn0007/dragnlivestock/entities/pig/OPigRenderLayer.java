@@ -31,13 +31,8 @@ public class OPigRenderLayer extends GeoRenderLayer<OPig> {
         if (animatable.getOverlayVariant() != 0) {
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getOverlayLocation());
             getRenderer().reRender(
-                    getDefaultBakedModel(animatable),
-                    poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType),
-                    partialTick,
-                    packedLight,
-                    OverlayTexture.NO_OVERLAY,
-                    1
+                    getDefaultBakedModel(animatable), poseStack, bufferSource, animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1
             );
         }
 
@@ -50,10 +45,7 @@ public class OPigRenderLayer extends GeoRenderLayer<OPig> {
             }
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }

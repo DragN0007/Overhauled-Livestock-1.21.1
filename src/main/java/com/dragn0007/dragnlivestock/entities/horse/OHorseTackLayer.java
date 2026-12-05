@@ -58,12 +58,8 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                 if (resourceLocation != null) {
                     RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderType1,
-                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderType1,
+                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
             }
         }
@@ -81,12 +77,8 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
             if(resourceLocation != null) {
                 RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                 getRenderer().reRender(getDefaultBakedModel(animatable),
-                        poseStack,
-                        bufferSource,
-                        animatable,
-                        renderType1,
-                        bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                        1);
+                        poseStack, bufferSource, animatable, renderType1,
+                        bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
             }
         }
 
@@ -123,10 +115,7 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
             }
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
@@ -190,12 +179,8 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                 if (resourceLocation != null) {
                     RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderType1,
-                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderType1,
+                            bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
             }
         }
@@ -206,46 +191,30 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_mane.png");
                     RenderType renderFlowerDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderFlowerDecor,
-                            bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderFlowerDecor,
+                            bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
 
                 if (animatable.getFlowerType() == 1) {
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_tail.png");
                     RenderType renderFlowerDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderFlowerDecor,
-                            bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderFlowerDecor,
+                            bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
 
                 if (animatable.getFlowerType() == 2) {
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_tail.png");
                     RenderType renderFlowerDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderFlowerDecor,
-                            bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderFlowerDecor,
+                            bufferSource.getBuffer(renderFlowerDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
 
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/" + animatable.getFlowerItem().getItem() + "_mane.png");
                     RenderType renderFlowerManeDecor = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
-                            poseStack,
-                            bufferSource,
-                            animatable,
-                            renderFlowerManeDecor,
-                            bufferSource.getBuffer(renderFlowerManeDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                            1);
+                            poseStack, bufferSource, animatable, renderFlowerDecor,
+                            bufferSource.getBuffer(renderFlowerManeDecor), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
             }
         }
@@ -255,10 +224,7 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/decor/mustang_brand.png");
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }

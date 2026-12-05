@@ -298,7 +298,7 @@ public class NeoForgeEvent {
                 }
 
                 if (entity instanceof OGoat animal) {
-                    String coat = animal.getTextureResource();
+                    String coat = animal.getTextureLocation().toString();
                     String noFillerTextCoat = coat.replaceAll(".+goat/", "");
                     String noUnderscoresTextCoat = noFillerTextCoat.replaceAll("_", " ");
                     String noPNGTextCoat = noUnderscoresTextCoat.replace(".png", "");

@@ -4,6 +4,7 @@ import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.client.event.LivestockOverhaulClientEvent;
 import com.dragn0007.dragnlivestock.common.gui.OMuleMenu;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
+import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.horse.OHorseModel;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
@@ -454,6 +455,10 @@ public class OMule extends AbstractOMount implements GeoEntity {
 		super.getAngrySound();
 		return SoundEvents.MULE_ANGRY;
 	}
+
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OMule.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 
 	public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OMule.class, EntityDataSerializers.INT);
 	public ResourceLocation getModelResource() {return MuleBreeds.breedFromOrdinal(getBreed()).resourceLocation;}

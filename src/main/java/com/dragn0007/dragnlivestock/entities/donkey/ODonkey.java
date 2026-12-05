@@ -5,6 +5,7 @@ import com.dragn0007.dragnlivestock.client.event.LivestockOverhaulClientEvent;
 import com.dragn0007.dragnlivestock.common.gui.ODonkeyMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
+import com.dragn0007.dragnlivestock.entities.cow.OCow;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.horse.OHorseModel;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
@@ -397,6 +398,10 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 		super.getAngrySound();
 		return SoundEvents.DONKEY_ANGRY;
 	}
+
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 
 	public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(ODonkey.class, EntityDataSerializers.INT);
 	public int getVariant() {return this.entityData.get(VARIANT);}

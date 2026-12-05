@@ -39,24 +39,16 @@ public class FarmGoatBodyLayer extends GeoRenderLayer<FarmGoat> {
             if (animatable.getOverlayVariant() != 0) {
                 RenderType renderMarkingType = RenderType.entityCutout(this.getTexture(animatable));
                 getRenderer().reRender(getDefaultBakedModel(animatable),
-                        poseStack,
-                        bufferSource,
-                        animatable,
-                        renderMarkingType,
-                        bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                        1);
+                        poseStack, bufferSource, animatable, renderMarkingType,
+                        bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
             }
 
             if (animatable.getFaceOverlayVariant() != 0) {
                 RenderType renderFaceMarkingType = RenderType.entityCutout(animatable.getFaceOverlayLocation());
                 getRenderer().reRender(getDefaultBakedModel(animatable),
-                        poseStack,
-                        bufferSource,
-                        animatable,
-                        renderFaceMarkingType,
-                        bufferSource.getBuffer(renderFaceMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                        1);
+                        poseStack, bufferSource, animatable, renderFaceMarkingType,
+                        bufferSource.getBuffer(renderFaceMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
             }
 
@@ -77,10 +69,7 @@ public class FarmGoatBodyLayer extends GeoRenderLayer<FarmGoat> {
             }
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack,
-                    bufferSource,
-                    animatable,
-                    renderType1,
+                    poseStack, bufferSource, animatable, renderType1,
                     bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }

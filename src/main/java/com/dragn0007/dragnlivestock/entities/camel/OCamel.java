@@ -6,6 +6,7 @@ import com.dragn0007.dragnlivestock.common.gui.OCamelMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
 import com.dragn0007.dragnlivestock.entities.ai.OCamelFollowCaravanGoal;
+import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
 import com.dragn0007.dragnlivestock.entities.util.Taggable;
@@ -496,6 +497,10 @@ public class OCamel extends AbstractOMount implements GeoEntity, Taggable {
 		super.getAngrySound();
 		return SoundEvents.CAMEL_HURT;
 	}
+
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OCamel.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 
 	public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OCamel.class, EntityDataSerializers.INT);
 	public ResourceLocation getModelResource() {return CamelBreeds.breedFromOrdinal(getBreed()).resourceLocation;}

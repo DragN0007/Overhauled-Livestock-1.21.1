@@ -43,9 +43,7 @@ public class OHorseBodyLayer extends GeoRenderLayer<OHorse> {
                 getRenderer().reRender(
                         getDefaultBakedModel(animatable), poseStack, bufferSource,
                         animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
-                        partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                        1
-                );
+                        partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
             }
 
             if (!animatable.getOverlayLocation().equals(EquineMarkingOverlay.overlayFromOrdinal(animatable.getOverlayVariant()).toString())) {
@@ -53,9 +51,7 @@ public class OHorseBodyLayer extends GeoRenderLayer<OHorse> {
                 getRenderer().reRender(
                         getDefaultBakedModel(animatable), poseStack, bufferSource,
                         animatable, renderMarkingTypeDynamic, bufferSource.getBuffer(renderMarkingTypeDynamic),
-                        partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                        1
-                );
+                        partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
             }
 
             EquineEyeColorOverlay eyes = EquineEyeColorOverlay.eyesFromOrdinal(animatable.getEyeVariant());
@@ -63,9 +59,7 @@ public class OHorseBodyLayer extends GeoRenderLayer<OHorse> {
             getRenderer().reRender(
                     getDefaultBakedModel(animatable), poseStack, bufferSource,
                     animatable, renderEyeType, bufferSource.getBuffer(renderEyeType),
-                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1
-            );
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (animatable.isUndead() && !animatable.isHallow()) {
@@ -74,9 +68,7 @@ public class OHorseBodyLayer extends GeoRenderLayer<OHorse> {
             getRenderer().reRender(
                     getDefaultBakedModel(animatable), poseStack, bufferSource,
                     animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
-                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1
-            );
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }
 

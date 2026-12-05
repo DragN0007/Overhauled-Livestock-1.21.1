@@ -14,9 +14,7 @@ import java.util.Map;
 
 public class UnicornModel extends DefaultedEntityGeoModel<Unicorn> {
 
-    public UnicornModel() {
-        super(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "unicorn"), true);
-    }
+    public UnicornModel() {super(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "unicorn"), true);}
 
     @Override
     public void setCustomAnimations(Unicorn animatable, long instanceId, AnimationState<Unicorn> animationState) {

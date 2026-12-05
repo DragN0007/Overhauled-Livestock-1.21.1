@@ -43,22 +43,14 @@ public class UnicornBodyLayer extends GeoRenderLayer<Unicorn> {
 
         RenderType renderMarkingType = RenderType.entityCutout(animatable.getHornTextureResource());
         getRenderer().reRender(getDefaultBakedModel(animatable),
-                poseStack,
-                bufferSource,
-                animatable,
-                renderMarkingType,
-                bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                1);
+                poseStack, bufferSource, animatable, renderMarkingType,
+                bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
 
         EquineEyeColorOverlay eyes = EquineEyeColorOverlay.eyesFromOrdinal(animatable.getEyeVariant());
         RenderType renderEyeType = RenderType.entityCutout(eyes.resourceLocation);
         getRenderer().reRender(getDefaultBakedModel(animatable),
-                poseStack,
-                bufferSource,
-                animatable,
-                renderEyeType,
-                bufferSource.getBuffer(renderEyeType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                1);
+                poseStack, bufferSource, animatable, renderEyeType,
+                bufferSource.getBuffer(renderEyeType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
     }
 
     public enum HornType {

@@ -4,6 +4,7 @@ import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.cow.CowBreeds;
 import com.dragn0007.dragnlivestock.entities.cow.OCow;
+import com.dragn0007.dragnlivestock.entities.cow.moobloom.Moobloom;
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.BovineMarkingOverlay;
 import com.dragn0007.dragnlivestock.util.LOTags;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
@@ -113,6 +114,7 @@ public class OMooshroom extends OCow implements GeoEntity {
     }
 
     // Generates the base texture
+    public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OMooshroom.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OMooshroom.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(OMooshroom.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> HORN_TYPE = SynchedEntityData.defineId(OMooshroom.class, EntityDataSerializers.INT);
@@ -139,14 +141,14 @@ public class OMooshroom extends OCow implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("Breed")) {setBreed(tag.getInt("Breed"));}
-        if (tag.contains("Variant")) {setVariant(tag.getInt("Variant"));}
-        if (tag.contains("Overlay")) {setOverlayVariant(tag.getInt("Overlay"));}
-        if (tag.contains("Mushrooms")) {setMushroomVariant(tag.getInt("Mushrooms"));}
-        if (tag.contains("HornType")) {setHornVariant(tag.getInt("HornType"));}
+        if (tag.contains("Breed")) {this.setBreed(tag.getInt("Breed"));}
+        if (tag.contains("Variant")) {this.setVariant(tag.getInt("Variant"));}
+        if (tag.contains("Overlay")) {this.setOverlayVariant(tag.getInt("Overlay"));}
+        if (tag.contains("Mushrooms")) {this.setMushroomVariant(tag.getInt("Mushrooms"));}
+        if (tag.contains("HornType")) {this.setHornVariant(tag.getInt("HornType"));}
         if (tag.contains("Gender")) {this.setGender(tag.getInt("Gender"));}
         if (tag.contains("MilkedTime")) {this.replenishMilkCounter = tag.getInt("MilkedTime");}
-        if (tag.contains("Milked")) {setMilked(tag.getBoolean("Milked"));}
+        if (tag.contains("Milked")) {this.setMilked(tag.getBoolean("Milked"));}
         if(tag.contains("Tagged")) {this.setTagged(tag.getBoolean("Tagged"));}
         this.setBrandTagColor(DyeColor.byId(tag.getInt("BrandTagColor")));
         if(tag.contains("Harnessed")) {this.setHarnessed(tag.getBoolean("Harnessed"));}
@@ -158,11 +160,11 @@ public class OMooshroom extends OCow implements GeoEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("Breed", getBreed());
-        tag.putInt("Variant", getVariant());
-        tag.putInt("Overlay", getOverlayVariant());
-        tag.putInt("Mushrooms", getMushroomVariant());
-        tag.putInt("HornType", getHornVariant());
+        tag.putInt("Breed", this.getBreed());
+        tag.putInt("Variant", this.getVariant());
+        tag.putInt("Overlay", this.getOverlayVariant());
+        tag.putInt("Mushrooms", this.getMushroomVariant());
+        tag.putInt("HornType", this.getHornVariant());
         tag.putInt("Gender", this.getGender());
         tag.putBoolean("Milked", this.wasMilked());
         tag.putInt("MilkedTime", this.replenishMilkCounter);
@@ -194,8 +196,6 @@ public class OMooshroom extends OCow implements GeoEntity {
         this.setMushroomVariant(random.nextInt(OMooshroomMushroomLayer.MushroomOverlay.values().length));
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
-
-    public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OMooshroom.class, EntityDataSerializers.INT);
 
     @Override
     public void defineSynchedData(SynchedEntityData.Builder builder) {

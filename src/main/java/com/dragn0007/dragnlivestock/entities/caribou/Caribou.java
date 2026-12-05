@@ -7,6 +7,7 @@ import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
 import com.dragn0007.dragnlivestock.entities.ai.OAvoidEntityGoal;
 import com.dragn0007.dragnlivestock.entities.ai.ORunAroundLikeCrazyGoal;
+import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
@@ -525,6 +526,10 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 		super.getAngrySound();
 		return SoundEvents.CAMEL_HURT;
 	}
+
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(Caribou.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
 	
 	public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Caribou.class, EntityDataSerializers.INT);
 	public int getVariant() {return this.entityData.get(VARIANT);}
@@ -551,9 +556,7 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 	public void setEyeVariant(int eyeVariant) {this.entityData.set(EYES, eyeVariant);}
 
 	public enum Feathering {
-		NONE,
-		HALF,
-		FULL;
+		NONE, HALF, FULL;
 		public OHorse.Feathering next() {return OHorse.Feathering.values()[(this.ordinal() + 1) % OHorse.Feathering.values().length];}
 	}
 	public static final EntityDataAccessor<Integer> FEATHERING = SynchedEntityData.defineId(Caribou.class, EntityDataSerializers.INT);

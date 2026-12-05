@@ -34,9 +34,7 @@ public class OCowBodyLayer extends GeoRenderLayer<OCow> {
             getRenderer().reRender(
                     getDefaultBakedModel(animatable), poseStack, bufferSource,
                     animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
-                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1
-            );
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (!animatable.isTagged() || !LivestockOverhaulClientConfig.RENDER_BRAND_TAGS.get())
@@ -51,9 +49,7 @@ public class OCowBodyLayer extends GeoRenderLayer<OCow> {
             getRenderer().reRender(
                     getDefaultBakedModel(animatable), poseStack, bufferSource,
                     animatable, renderType1, bufferSource.getBuffer(renderType1),
-                    partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                    1
-            );
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }
 

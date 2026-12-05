@@ -27,12 +27,8 @@ public class OMooshroomMushroomLayer extends GeoRenderLayer<OMooshroom> {
         if (atCullDistance) return;
         RenderType renderMarkingType = RenderType.entityCutout(animatable.getMushroomLocation());
         getRenderer().reRender(getDefaultBakedModel(animatable),
-                poseStack,
-                bufferSource,
-                animatable,
-                renderMarkingType,
-                bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY,
-                1);
+                poseStack, bufferSource, animatable, renderMarkingType,
+                bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
     }
 
     public enum MushroomOverlay {

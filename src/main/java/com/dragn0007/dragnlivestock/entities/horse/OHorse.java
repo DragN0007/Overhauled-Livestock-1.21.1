@@ -758,8 +758,12 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		return SoundEvents.HORSE_ANGRY;
 	}
 
+	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(OHorse.class, EntityDataSerializers.INT);
+	public int getGender() {return this.entityData.get(GENDER);}
+	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
+
 	public static final EntityDataAccessor<Integer> BREED = SynchedEntityData.defineId(OHorse.class, EntityDataSerializers.INT);
-	public ResourceLocation getModelResource() {return HorseBreeds.breedFromOrdinal(getBreed()).resourceLocation;}
+	public ResourceLocation getModelResource() {return HorseBreeds.breedFromOrdinal(this.getBreed()).resourceLocation;}
 	public int getBreed() {return this.entityData.get(BREED);}
 	public void setBreed(int breed) {this.entityData.set(BREED, breed);}
 
@@ -770,9 +774,7 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		this.entityData.set(VARIANT_TEXTURE, OHorseModel.Variant.variantFromOrdinal(variant).resourceLocation.toString());
 	}
 	public static final EntityDataAccessor<String> VARIANT_TEXTURE = SynchedEntityData.defineId(OHorse.class, EntityDataSerializers.STRING);
-	public String getTextureResource() {
-		return this.entityData.get(VARIANT_TEXTURE);
-	}
+	public String getTextureResource() {return this.entityData.get(VARIANT_TEXTURE);}
 	public void setVariantTexture(String variant) {this.entityData.set(VARIANT_TEXTURE, variant);}
 
 	public static final EntityDataAccessor<Integer> OVERLAY = SynchedEntityData.defineId(OHorse.class, EntityDataSerializers.INT);
