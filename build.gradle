@@ -9,7 +9,7 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-version = '1.21.1-4.0-PLAYTEST'
+version = '1.21.1-4.0-BETA-0.1'
 group = mod_group_id
 
 base {
@@ -99,8 +99,8 @@ dependencies {
     implementation "curse.maven:geckolib-388172:8350073"
     implementation "curse.maven:patchouli-306770:7730942"
     implementation "curse.maven:jade-324717:7545219"
-//    implementation "curse.maven:jei-238222:9393327"
-//    implementation "curse.maven:xaeros-minimap-263420:9067173"
+    implementation "curse.maven:jei-238222:9393327"
+    implementation "curse.maven:xaeros-minimap-263420:9067173"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

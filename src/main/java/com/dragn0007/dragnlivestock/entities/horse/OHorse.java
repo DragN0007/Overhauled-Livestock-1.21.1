@@ -245,22 +245,14 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 	}
 
 	@Override
-	public int getInventoryColumns() {
-		return this.hasChest() ? 5 : 0;
-	}
-
-	@Override
 	public void positionRider(Entity entity, MoveFunction moveFunction) {
 		if (this.hasPassenger(entity)) {
-
 			LocalDate date = LocalDate.now();
 			Month month = date.getMonth();
 			int day = date.getDayOfMonth();
-
 			double offsetX = 0;
 			double offsetY = 1.0;
 			double offsetZ = -0.055;
-
 			int passengers = this.getPassengers().indexOf(entity);
 
 			if (getBreed() == 0) offsetY = 1.03;
@@ -284,73 +276,43 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 
 			if (getBreed() == 1) {
 				switch (passengers) {
-					case 0:
-						offsetY = 1.05;
-						break;
-					case 1:
-						offsetY = 1.05;
-						offsetZ = -0.7;
-						break;
+					case 0: offsetY = 1.05; break;
+					case 1: offsetY = 1.05; offsetZ = -0.7; break;
 				}
 			}
 
 			if (getBreed() == 5) {
 				switch (passengers) {
-					case 0:
-						offsetY = 1.25;
-						break;
-					case 1:
-						offsetY = 1.2;
-						offsetZ = -0.7;
-						break;
+					case 0: offsetY = 1.25; break;
+					case 1: offsetY = 1.2; offsetZ = -0.7; break;
 				}
 			}
 
 			if (getBreed() == 6) {
 				switch (passengers) {
-					case 0:
-						offsetY = 0.97;
-						break;
-					case 1:
-						offsetY = 0.97;
-						offsetZ = -0.7;
-						break;
+					case 0: offsetY = 0.97; break;
+					case 1: offsetY = 0.97; offsetZ = -0.7; break;
 				}
 			}
 
 			if (getBreed() == 8) {
 				switch (passengers) {
-					case 0:
-						offsetY = 1.4;
-						break;
-					case 1:
-						offsetY = 1.4;
-						offsetZ = -0.7;
-						break;
+					case 0: offsetY = 1.4; break;
+					case 1: offsetY = 1.4; offsetZ = -0.7; break;
 				}
 			}
 
 			if (getBreed() == 12) {
 				switch (passengers) {
-					case 0:
-						offsetY = 1.45;
-						break;
-					case 1:
-						offsetY = 1.45;
-						offsetZ = -0.7;
-						break;
+					case 0: offsetY = 1.45; break;
+					case 1: offsetY = 1.45; offsetZ = -0.7; break;
 				}
 			}
 
 			if (getBreed() == 14) {
 				switch (passengers) {
-					case 0:
-						offsetY = 1.33;
-						break;
-					case 1:
-						offsetY = 1.33;
-						offsetZ = -0.7;
-						break;
+					case 0: offsetY = 1.33; break;
+					case 1: offsetY = 1.33; offsetZ = -0.7; break;
 				}
 			}
 
@@ -366,16 +328,19 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 			double x = this.getX() + offsetXRotated;
 			double y = this.getY() + offsetYRotated;
 			double z = this.getZ() + offsetZRotated;
-
 			entity.setPos(x, y, z);
 		}
 	}
 
 	@Override
 	public void openInventory(Player player) {
-		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {serverPlayer.openMenu(new SimpleMenuProvider(
-						(containerId, inventory, p) -> new OHorseMenu(containerId, inventory, this.inventory, this), this.getDisplayName()),
-				data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
+		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {
+			serverPlayer.openMenu(new SimpleMenuProvider(
+					(containerId, inventory, p) -> new OHorseMenu(containerId, inventory, this.inventory, this),
+					this.getDisplayName()), (data) -> {data.writeInt(this.getInventorySlots());
+				data.writeInt(this.getId());
+			});
+		}
 	}
 
 	@Override
@@ -847,16 +812,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		if (tag.contains("TailGrowthTime")) {this.tailGrowthTick = tag.getInt("TailGrowthTime");}
 		if (tag.contains("Undead")) {this.setUndead(tag.getBoolean("Undead"));}
 		if (tag.contains("Flower_Type")) {this.setFlowerType(tag.getInt("Flower_Type"));}
-		if (this.hasChest()) {
-			ListTag listtag = tag.getList("Items", 10);
-			for(int i = 0; i < listtag.size(); ++i) {
-				CompoundTag compoundtag = listtag.getCompound(i);
-				int j = compoundtag.getByte("Slot") & 255;
-				if (j < this.inventory.getContainerSize() - 1) {
-					this.inventory.setItem(j + 1, ItemStack.parse(this.registryAccess(), compoundtag).orElse(ItemStack.EMPTY));
-				}
-			}
-		}
 		if (tag.contains("Flower_Type")) {this.setFlowerType(tag.getInt("Flower_Type"));}
 		if (tag.contains("FlowerItem", 10)) {
 			ItemStack itemstack = ItemStack.parse(this.registryAccess(), tag.getCompound("FlowerItem")).orElse(ItemStack.EMPTY);

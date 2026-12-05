@@ -9,7 +9,7 @@ displayName="DragN's Livestock Overhail!"
 logoFile="livestock_overhaul_logo.png"
 authors="DragN0007"
 description='''
-An overhaul for livestock & farm animals!
+[INDEV: DO NOT DISTRIBUTE] An overhaul for livestock & farm animals!
 '''
 [[dependencies.dragnlivestock]]
 modId="neoforge"

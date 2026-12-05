@@ -3,9 +3,9 @@ package com.dragn0007.dragnlivestock.entities.donkey;
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.client.event.LivestockOverhaulClientEvent;
 import com.dragn0007.dragnlivestock.common.gui.ODonkeyMenu;
+import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
-import com.dragn0007.dragnlivestock.entities.cow.OCow;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.horse.OHorseModel;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
@@ -76,10 +76,15 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 	@Override
 	public boolean hurt(DamageSource pSource, float pAmount) {return super.hurt(pSource, pAmount);}
 
+	@Override
 	public void openInventory(Player player) {
-		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {serverPlayer.openMenu(new SimpleMenuProvider(
-						(containerId, inventory, p) -> new ODonkeyMenu(containerId, inventory, this.inventory, this), this.getDisplayName()),
-				data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
+		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {
+			serverPlayer.openMenu(new SimpleMenuProvider(
+					(containerId, inventory, p) -> new ODonkeyMenu(containerId, inventory, this.inventory, this),
+					this.getDisplayName()), (data) -> {data.writeInt(this.getInventorySlots());
+				data.writeInt(this.getId());
+			});
+		}
 	}
 
 	@Override

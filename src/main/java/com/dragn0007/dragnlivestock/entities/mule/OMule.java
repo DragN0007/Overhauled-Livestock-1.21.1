@@ -2,9 +2,9 @@ package com.dragn0007.dragnlivestock.entities.mule;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.client.event.LivestockOverhaulClientEvent;
+import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.common.gui.OMuleMenu;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
-import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.horse.OHorseModel;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
@@ -85,19 +85,19 @@ public class OMule extends AbstractOMount implements GeoEntity {
 		else return super.getTypeName();
 	}
 
+	@Override
 	public void openInventory(Player player) {
-		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {serverPlayer.openMenu(new SimpleMenuProvider(
-						(containerId, inventory, p) -> new OMuleMenu(containerId, inventory, this.inventory, this), this.getDisplayName()),
-				data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
+		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {
+			serverPlayer.openMenu(new SimpleMenuProvider(
+					(containerId, inventory, p) -> new OMuleMenu(containerId, inventory, this.inventory, this),
+					this.getDisplayName()), (data) -> {data.writeInt(this.getInventorySlots());
+				data.writeInt(this.getId());
+			});
+		}
 	}
 
 	@Override
 	public boolean hurt(DamageSource pSource, float pAmount) {return super.hurt(pSource, pAmount);}
-
-	@Override
-	public int getInventoryColumns() {
-		return this.hasChest() ? 5 : 0;
-	}
 
 	public static AttributeSupplier.Builder createBaseHorseAttributes() {
 		return Mob.createMobAttributes()

@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AnimalArmorItem;
@@ -54,31 +55,14 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
             // make sure to put your saddle in the dragnlivestock:saddle tag so you can actually put it in the slot
             // this works for all equines and caribou too, no extra steps required
             if (saddleStack.getItem() instanceof SaddleItem saddleItem && !animatable.isWearingHarness()) {
-                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + saddleItem + ".png");
+                String item = BuiltInRegistries.ITEM.getKey(saddleItem).getPath();
+                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + item + ".png");
                 if (resourceLocation != null) {
                     RenderType renderType1 = RenderType.entityCutout(resourceLocation);
                     getRenderer().reRender(getDefaultBakedModel(animatable),
                             poseStack, bufferSource, animatable, renderType1,
                             bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 }
-            }
-        }
-
-        if (!decorStack.isEmpty()) {
-            // if youre another modder looking to add new caparisons, use this pathway v
-            // it'll find the name for you so long as your registry item is named the same as your texture AND it's a CaparisonItem
-            // instead of making a  dragnlivestock > textures > ... , youd make a  medievalembroidery > textures > ...  instead for this pathway
-            if ((decorStack.getItem() instanceof CaparisonItem caparisonItem)) {
-                resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", "textures/entity/horse/caparison/" + caparisonItem + ".png");
-            } else if ((decorStack.getItem() instanceof RumpStrapItem rumpStrapItem)) {
-                resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", "textures/entity/horse/caparison/" + rumpStrapItem + ".png");
-            }
-
-            if(resourceLocation != null) {
-                RenderType renderType1 = RenderType.entityCutout(resourceLocation);
-                getRenderer().reRender(getDefaultBakedModel(animatable),
-                        poseStack, bufferSource, animatable, renderType1,
-                        bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
             }
         }
 
@@ -97,17 +81,16 @@ public class OHorseTackLayer extends GeoRenderLayer<OHorse> {
                     // it'll find the name for you so long as your registry item is named the same as your texture AND it's a HorseAmorItem or LightHorseArmorItem
                     // this works for all equines and caribou too, no extra steps required
                 } else if (armorItemStack.getItem() instanceof AnimalArmorItem horseArmorItem) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + horseArmorItem + ".png");
+                    String item = BuiltInRegistries.ITEM.getKey(horseArmorItem.asItem()).getPath();
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + item + ".png");
                 } else if (armorItemStack.getItem() instanceof LightHorseArmorItem horseArmorItem) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + horseArmorItem + ".png");
-                } else if ((armorItemStack.getItem() instanceof RumpStrapItem rumpStrapItem) && !armorItemStack.isEmpty()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", "textures/entity/horse/caparison/" + rumpStrapItem + ".png");
-                } else if ((armorItemStack.getItem() instanceof CaparisonItem caparisonItem) && !armorItemStack.isEmpty()) {
-                    resourceLocation = ResourceLocation.fromNamespaceAndPath("medievalembroidery", "textures/entity/horse/caparison/" + caparisonItem + ".png");
+                    String item = BuiltInRegistries.ITEM.getKey(horseArmorItem.asItem()).getPath();
+                    resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, armorpath + item + ".png");
                 } else if (armorItemStack.is(LOTags.Items.COSMETICS)) {
-                    String item = armorItemStack.getItem().toString();
+                    String item = BuiltInRegistries.ITEM.getKey(armorItemStack.getItem().asItem()).getPath();
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + item + ".png");
-                } else if (armorItemStack.getItem() instanceof HarnessItem item) {
+                } else if (armorItemStack.getItem() instanceof HarnessItem harnessItem) {
+                    String item = BuiltInRegistries.ITEM.getKey(harnessItem.asItem()).getPath();
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/tack/" + item + ".png");
                 } else {
                     return;

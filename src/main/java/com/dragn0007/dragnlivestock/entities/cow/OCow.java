@@ -1,6 +1,7 @@
 package com.dragn0007.dragnlivestock.entities.cow;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.common.gui.OxMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.BullAroundLikeCrazyGoal;
@@ -1192,10 +1193,15 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		return this.hasChest() ? 6 : 0;
 	}
 
+	@Override
 	public void openInventory(Player player) {
-		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {serverPlayer.openMenu(new SimpleMenuProvider(
-						(containerId, inventory, p) -> new OxMenu(containerId, inventory, this.inventory, this), this.getDisplayName()),
-				data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
+		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {
+			serverPlayer.openMenu(new SimpleMenuProvider(
+					(containerId, inventory, p) -> new OxMenu(containerId, inventory, this.inventory, this),
+					this.getDisplayName()), (data) -> {data.writeInt(this.getInventorySlots());
+				data.writeInt(this.getId());
+			});
+		}
 	}
 
 	@Override

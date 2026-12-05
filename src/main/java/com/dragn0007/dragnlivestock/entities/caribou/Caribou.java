@@ -3,11 +3,11 @@ package com.dragn0007.dragnlivestock.entities.caribou;
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.client.event.LivestockOverhaulClientEvent;
 import com.dragn0007.dragnlivestock.common.gui.CaribouMenu;
+import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
 import com.dragn0007.dragnlivestock.entities.ai.OAvoidEntityGoal;
 import com.dragn0007.dragnlivestock.entities.ai.ORunAroundLikeCrazyGoal;
-import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
@@ -160,11 +160,6 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 	}
 
 	@Override
-	public int getInventoryColumns() {
-		return this.hasChest() ? 5 : 0;
-	}
-
-	@Override
 	public void positionRider(Entity entity, MoveFunction moveFunction) {
 		if (this.hasPassenger(entity)) {
 			double offsetX = 0;
@@ -182,10 +177,15 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 		}
 	}
 
+	@Override
 	public void openInventory(Player player) {
-		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {serverPlayer.openMenu(new SimpleMenuProvider(
-						(containerId, inventory, p) -> new CaribouMenu(containerId, inventory, this.inventory, this), this.getDisplayName()),
-				data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
+		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {
+			serverPlayer.openMenu(new SimpleMenuProvider(
+					(containerId, inventory, p) -> new CaribouMenu(containerId, inventory, this.inventory, this),
+					this.getDisplayName()), (data) -> {data.writeInt(this.getInventorySlots());
+				data.writeInt(this.getId());
+			});
+		}
 	}
 
 	@Override

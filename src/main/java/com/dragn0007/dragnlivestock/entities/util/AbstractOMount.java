@@ -183,9 +183,23 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                 data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
     }
 
+    public int getInventorySlots() {
+        if (this.hasChest()) return 18;
+        else return 3;
+    }
+
+    public void updateContainerEquipment() {
+        if(!this.level().isClientSide) {
+            this.setSaddleItem(this.inventory.getItem(this.saddleSlot()));
+            this.setArmorEquipment(this.inventory.getItem(this.armorSlot()));
+            this.setDropChance(EquipmentSlot.CHEST, 0f);
+            this.setDecorItem(this.inventory.getItem(this.decorSlot()));
+        }
+    }
+
     public void createInventory() {
         SimpleContainer simplecontainer = this.inventory;
-        this.inventory = new SimpleContainer(this.getInventorySize());
+        this.inventory = new SimpleContainer(this.getInventorySlots());
         if (simplecontainer != null) {
             simplecontainer.removeListener(this);
             int i = Math.min(simplecontainer.getContainerSize(), this.inventory.getContainerSize());
@@ -199,7 +213,7 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         }
 
         this.inventory.addListener(this);
-//        this.updateContainerEquipment();
+        this.updateContainerEquipment();
     }
 
     @Override
@@ -618,22 +632,7 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         if(!this.getDecorItem().isEmpty()) {compoundTag.put("DecorItem", this.getDecorItem().save(this.registryAccess()));}
         compoundTag.putBoolean("Locked", this.isLocked());
         compoundTag.putBoolean("IsSnipped", this.isSnipped());
-
-        if (this.hasChest()) {
-            ListTag listtag = new ListTag();
-
-            for(int i = 2; i < this.inventory.getContainerSize(); i++) {
-                ItemStack itemstack = this.inventory.getItem(i);
-                if (!itemstack.isEmpty()) {
-                    CompoundTag compoundtag = new CompoundTag();
-                    compoundtag.putByte("Slot", (byte)i);
-                    itemstack.save(this.registryAccess());
-                    listtag.add(compoundtag);
-                }
-            }
-
-            compoundTag.put("Items", listtag);
-        }
+        this.createInventory();
     }
 
     @Override
@@ -658,19 +657,7 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
 
         if (compoundTag.contains("Locked")) {this.setLocked(compoundTag.getBoolean("Locked"));}
         if (compoundTag.contains("IsSnipped")) {this.setSnipped(compoundTag.getBoolean("IsSnipped"));}
-
-        if (this.hasChest()) {
-            ListTag listtag = compoundTag.getList("Items", 10);
-            for(int i = 0; i < listtag.size(); ++i) {
-                CompoundTag compoundtag = listtag.getCompound(i);
-                int j = compoundtag.getByte("Slot") & 255;
-                if (j < this.inventory.getContainerSize() - 1) {
-                    this.inventory.setItem(j + 1, ItemStack.parse(this.registryAccess(), compoundtag).orElse(ItemStack.EMPTY));
-                }
-            }
-        }
-
-//        this.updateContainerEquipment();
+        this.updateContainerEquipment();
     }
 
     @Override
@@ -719,6 +706,7 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
     public void containerChanged(Container container) {
         ItemStack prevArmor = this.getArmor();
         super.containerChanged(container);
+        this.updateContainerEquipment();
         ItemStack newArmor = this.getArmor();
         if(this.tickCount > 20 && this.isBodyArmorItem(newArmor) && prevArmor != newArmor) {this.playSound(SoundEvents.HORSE_ARMOR, 0.5f, 1f);}
     }

@@ -22,15 +22,6 @@ import java.util.List;
 public class ForgeClientEvents {
 
     @SubscribeEvent
-    public static void onItemTooltip(ItemTooltipEvent event) {
-        List<Component> tooltip = event.getToolTip();
-        if (event.getItemStack().getItem() instanceof AnimalArmorItem item)
-            tooltip.add(Component.translatable("Protection: " + item.getDefense()).withStyle(ChatFormatting.GOLD));
-        if (event.getItemStack().getItem() instanceof LightHorseArmorItem item)
-            tooltip.add(Component.translatable("Protection: " + item.getDefense()).withStyle(ChatFormatting.GOLD));
-    }
-
-    @SubscribeEvent
     public static void onKeyPressEvent(InputEvent.Key event) {
         Player player = Minecraft.getInstance().player;
         if (player == null) return;

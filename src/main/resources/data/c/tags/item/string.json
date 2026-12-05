@@ -3,6 +3,7 @@
   "values": [
     "minecraft:string",
     {"id": "tfc:jute_fiber", "required": false},
-    {"id": "htm:plant_string", "required": false}
+    {"id": "htm:plant_string", "required": false},
+    {"id": "#c:strings", "required": false}
   ]
 }

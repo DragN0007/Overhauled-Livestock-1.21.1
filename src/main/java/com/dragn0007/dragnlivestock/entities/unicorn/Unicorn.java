@@ -1,10 +1,10 @@
 package com.dragn0007.dragnlivestock.entities.unicorn;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.common.gui.UnicornMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.GroundTieGoal;
-import com.dragn0007.dragnlivestock.entities.donkey.ODonkey;
 import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.horse.OHorseModel;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
@@ -121,10 +121,15 @@ public class Unicorn extends OHorse implements GeoEntity {
 	@Override
 	public boolean hasGrowableHair() {return true;}
 
+	@Override
 	public void openInventory(Player player) {
-		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {serverPlayer.openMenu(new SimpleMenuProvider(
-						(containerId, inventory, p) -> new UnicornMenu(containerId, inventory, this.inventory, this), this.getDisplayName()),
-				data -> {data.writeInt(this.getInventorySize());data.writeInt(this.getId());});}
+		if (player instanceof ServerPlayer serverPlayer && this.isTamed()) {
+			serverPlayer.openMenu(new SimpleMenuProvider(
+					(containerId, inventory, p) -> new UnicornMenu(containerId, inventory, this.inventory, this),
+					this.getDisplayName()), (data) -> {data.writeInt(this.getInventorySlots());
+				data.writeInt(this.getId());
+			});
+		}
 	}
 
 	@Override
@@ -296,23 +301,12 @@ public class Unicorn extends OHorse implements GeoEntity {
 		if (tag.contains("Horn")) {this.setHornVariant(tag.getInt("Horn"));}
 		if (tag.contains("SprintTime")) {this.sprintTick = tag.getInt("SprintTime");}
 		if (tag.contains("ManeGrowthTime")) {this.maneGrowthTick = tag.getInt("ManeGrowthTime");}
-		this.createInventory();
-		if (this.hasChest()) {
-			ListTag listtag = tag.getList("Items", 10);
-			for(int i = 0; i < listtag.size(); ++i) {
-				CompoundTag compoundtag = listtag.getCompound(i);
-				int j = compoundtag.getByte("Slot") & 255;
-				if (j < this.inventory.getContainerSize() - 1) {
-					this.inventory.setItem(j + 1, ItemStack.parse(this.registryAccess(), compoundtag).orElse(ItemStack.EMPTY));
-				}
-			}
-		}
 		if (tag.contains("Flower_Type")) {this.setFlowerType(tag.getInt("Flower_Type"));}
 		if (tag.contains("FlowerItem", 10)) {
 			ItemStack itemstack = ItemStack.parse(this.registryAccess(), tag.getCompound("FlowerItem")).orElse(ItemStack.EMPTY);
 			this.inventory.setItem(this.saddleSlot(), itemstack);
 		}
-//		this.updateContainerEquipment();
+		this.updateContainerEquipment();
 	}
 
 	@Override
@@ -332,22 +326,6 @@ public class Unicorn extends OHorse implements GeoEntity {
 		tag.putInt("ManeGrowthTime", this.maneGrowthTick);
 		tag.putInt("Flower_Type", this.getFlowerType());
 		if(!this.getFlowerItem().isEmpty()) {tag.put("FlowerItem", this.getFlowerItem().save(this.registryAccess()));}
-
-		if (this.hasChest()) {
-			ListTag listtag = new ListTag();
-
-			for(int i = 2; i < this.inventory.getContainerSize(); ++i) {
-				ItemStack itemstack = this.inventory.getItem(i);
-				if (!itemstack.isEmpty()) {
-					CompoundTag compoundtag = new CompoundTag();
-					compoundtag.putByte("Slot", (byte)i);
-					itemstack.save(this.registryAccess());
-					listtag.add(compoundtag);
-				}
-			}
-
-			tag.put("Items", listtag);
-		}
 	}
 
 	@Override
