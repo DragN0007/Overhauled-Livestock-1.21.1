@@ -39,9 +39,6 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
     public int genderLabelY;
     public int decompStateLabelX;
     public int decompStateLabelY;
-    private float xMouse;
-    private float yMouse;
-
     public OHorseScreen(OHorseMenu oHorseMenu, Inventory inventory, Component component) {
         super(oHorseMenu, inventory, component);
         this.oHorse = oHorseMenu.oHorse;
@@ -78,7 +75,7 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
         decompStateLabelY = topPos + 220;
     }
 
-    public void renderBg(GuiGraphics graphics, float f, int i, int j) {
+    public void renderBg(GuiGraphics graphics, float f, int mouseX, int mouseY) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
         RenderSystem.setShaderTexture(0, HORSE_INVENTORY_LOCATION);
@@ -86,27 +83,20 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
         int y = (this.height - this.imageHeight) / 2;
         graphics.blit(HORSE_INVENTORY_LOCATION, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
-
-        if (this.oHorse.hasChest() && (this.oHorse.isStockBreed() || this.oHorse.isWarmbloodedBreed())) { //stock or warmblood
+        if (this.oHorse.hasChest() && (this.oHorse.isStockBreed() || this.oHorse.isWarmbloodedBreed())) //stock or warmblood
             graphics.blit(HORSE_INVENTORY_LOCATION, x + 79, y + 17, 0, this.imageHeight, 54, 54);
-        }
 
-        if (this.oHorse.hasChest() && this.oHorse.isDraftBreed()) { //draft or coldblood
+        if (this.oHorse.hasChest() && this.oHorse.isDraftBreed()) //draft or coldblood
             graphics.blit(HORSE_INVENTORY_LOCATION, x + 79, y + 17, 0, this.imageHeight, 90, 54);
-        }
 
-        if (this.oHorse.hasChest() && this.oHorse.isPonyBreed()) { //pony
+        if (this.oHorse.hasChest() && this.oHorse.isPonyBreed()) //pony
             graphics.blit(HORSE_INVENTORY_LOCATION, x + 79, y + 17, 0, this.imageHeight, 72, 54);
-        }
 
-        if (this.oHorse.hasChest() && this.oHorse.isRacingBreed()) { //racer
+        if (this.oHorse.hasChest() && this.oHorse.isRacingBreed()) //racer
             graphics.blit(HORSE_INVENTORY_LOCATION, x + 79, y + 17, 0, this.imageHeight, 18, 54);
-        }
 
-
-        if (this.oHorse.isSaddleable()) {
+        if (this.oHorse.isSaddleable())
             graphics.blit(HORSE_INVENTORY_LOCATION, x + 7, y + 17, 18, this.imageHeight + 54, 18, 18);
-        }
 
         if (this.oHorse.canWearArmor()) {
             graphics.blit(HORSE_INVENTORY_LOCATION, x + 7, y + 35, 0, this.imageHeight + 54, 18, 18);
@@ -114,22 +104,20 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
         }
 
         if (this.oHorse.isFemale()) {
-            if (this.oHorse.isSnipped()) {
+            if (this.oHorse.isSnipped())
                 graphics.blit(HORSE_INVENTORY_LOCATION, x + 161, y + 9, 106, this.imageHeight + 54, 8, 8);
-            } else {
+            else
                 graphics.blit(HORSE_INVENTORY_LOCATION, x + 161, y + 9, 90, this.imageHeight + 54, 8, 8);
-            }
         }
 
         if (this.oHorse.isMale()) {
-            if (this.oHorse.isSnipped()) {
+            if (this.oHorse.isSnipped())
                 graphics.blit(HORSE_INVENTORY_LOCATION, x + 161, y + 9, 114, this.imageHeight + 54, 8, 8);
-            } else {
+            else
                 graphics.blit(HORSE_INVENTORY_LOCATION, x + 161, y + 9, 98, this.imageHeight + 54, 8, 8);
-            }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.oHorse);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 26, y + 18, x + 78, y + 70, 17, 0.0625F, (float) mouseX, (float) mouseY, this.oHorse);
 
         if (LivestockOverhaulClientConfig.HORSE_COAT_GUI.get()) {
             renderBreedLabel(graphics);
@@ -144,8 +132,6 @@ public class OHorseScreen extends AbstractContainerScreen<OHorseMenu> {
     }
 
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.xMouse = (float)mouseX;
-        this.yMouse = (float)mouseY;
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
         this.renderBreedLabel(graphics);

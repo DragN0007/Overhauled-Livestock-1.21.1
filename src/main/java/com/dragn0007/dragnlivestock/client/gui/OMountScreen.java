@@ -17,8 +17,6 @@ public class OMountScreen extends AbstractContainerScreen<OMountMenu> {
 
     public static final ResourceLocation MOUNT_INVENTORY_LOCATION = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/gui/o_mount.png");
     public final AbstractOMount oMount;
-    private float xMouse;
-    private float yMouse;
 
     public OMountScreen(OMountMenu oMountMenu, Inventory inventory, Component component) {
         super(oMountMenu, inventory, component);
@@ -31,7 +29,7 @@ public class OMountScreen extends AbstractContainerScreen<OMountMenu> {
         this.topPos = (this.height - this.imageHeight) / 2;
     }
 
-    public void renderBg(GuiGraphics graphics, float f, int i, int j) {
+    public void renderBg(GuiGraphics graphics, float f, int mouseX, int mouseY) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
         RenderSystem.setShaderTexture(0, MOUNT_INVENTORY_LOCATION);
@@ -75,12 +73,10 @@ public class OMountScreen extends AbstractContainerScreen<OMountMenu> {
             }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.oMount);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 26, y + 18, x + 78, y + 70, 17, 0.0625F, (float) mouseX, (float) mouseY, this.oMount);
     }
 
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.xMouse = (float)mouseX;
-        this.yMouse = (float)mouseY;
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
     }

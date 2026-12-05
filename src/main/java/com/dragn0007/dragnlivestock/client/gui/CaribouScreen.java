@@ -33,8 +33,6 @@ public class CaribouScreen extends AbstractContainerScreen<CaribouMenu> {
     public int genderFLabelX;
     public int genderMLabelX;
     public int genderLabelY;
-    private float xMouse;
-    private float yMouse;
 
     public CaribouScreen(CaribouMenu caribouMenu, Inventory inventory, Component component) {
         super(caribouMenu, inventory, component);
@@ -66,7 +64,7 @@ public class CaribouScreen extends AbstractContainerScreen<CaribouMenu> {
         healthLabelY = topPos + 210;
     }
 
-    public void renderBg(GuiGraphics graphics, float f, int i, int j) {
+    public void renderBg(GuiGraphics graphics, float f, int mouseX, int mouseY) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
         RenderSystem.setShaderTexture(0, CARIBOU_INVENTORY_LOCATION);
@@ -104,7 +102,7 @@ public class CaribouScreen extends AbstractContainerScreen<CaribouMenu> {
             }
         }
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, i + 26, j + 18, i + 78, j + 70, 17, 0.25F, this.xMouse, this.yMouse, this.caribou);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 26, y + 18, x + 78, y + 70, 17, 0.0625F, (float) mouseX, (float) mouseY, this.caribou);
 
         if (LivestockOverhaulClientConfig.HORSE_COAT_GUI.get()) {
             renderBaseCoatLabel(graphics);
@@ -120,8 +118,6 @@ public class CaribouScreen extends AbstractContainerScreen<CaribouMenu> {
     }
 
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.xMouse = (float)mouseX;
-        this.yMouse = (float)mouseY;
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
     }
