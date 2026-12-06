@@ -66,9 +66,7 @@ public class AnimalCrateItem extends ItemNameBlockItem {
    public static final String ANIMAL = "Animal"; //changed name from CAPTURED_ENTITY_TAG
    public static final String ENTITY_TYPE = "Entity_Type"; //changed name from ENTITY_TYPE_TAG
 
-   public AnimalCrateItem() {
-      super(LOBlocks.ANIMAL_CRATE.get(), new Properties().stacksTo(1));
-   }
+   public AnimalCrateItem() {super(LOBlocks.ANIMAL_CRATE.get(), new Properties().stacksTo(1));}
 
    @Override
    public InteractionResult place(BlockPlaceContext context) {
@@ -158,12 +156,14 @@ public class AnimalCrateItem extends ItemNameBlockItem {
       if (entityType == null)
          return false;
       final var entity = entityType.create(level);
-      if (entity != null) {
+      var tag = stack.get(LODataComponents.ANIMAL.get());
+      if (entity != null && tag != null) {
          BlockPos blockPos = pos.relative(facing);
          entity.absMoveTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, 0, 0);
+         entity.load(tag);
+         level.addFreshEntity(entity);
          stack.remove(LODataComponents.ANIMAL.get());
          stack.remove(LODataComponents.ENTITY_TYPE.get());
-         level.addFreshEntity(entity);
          CustomData.update(DataComponents.CUSTOM_DATA, stack, compoundTag -> compoundTag.putBoolean(LivestockOverhaul.MODID + ":captured", false));
          return true;
       }
