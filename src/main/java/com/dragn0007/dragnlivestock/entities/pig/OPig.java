@@ -88,6 +88,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.SCALE, 1.0D)
 				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.MAX_HEALTH, 10.0D)
 				.add(Attributes.MOVEMENT_SPEED, 0.18D);
@@ -174,6 +175,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 			if (player.isShiftKeyDown()) {
 				if (this.getBreed() > 0) {
 					this.setBreed(this.getBreed() - 1);
+					this.scaleByBreed();
 					this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
 					return InteractionResult.SUCCESS;
 				}
@@ -181,6 +183,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 			PigBreeds currentBreed = PigBreeds.values()[this.getBreed()];
 			PigBreeds nextBreed = currentBreed.next();
 			this.setBreed(nextBreed.ordinal());
+			this.scaleByBreed();
 			this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
 			return InteractionResult.SUCCESS;
 		}
@@ -291,10 +294,11 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
 		if (spawnGroupData == null) {spawnGroupData = new AgeableMobGroupData(0.2F);}
 		Random random = new Random();
-		setVariant(random.nextInt(OPigModel.Variant.values().length));
-		setOverlayVariant(random.nextInt(OPigRenderLayer.Overlay.values().length));
-		setBreed(random.nextInt(PigBreeds.values().length));
-		setGender(random.nextInt(Gender.values().length));
+		this.setVariant(random.nextInt(OPigModel.Variant.values().length));
+		this.setOverlayVariant(random.nextInt(OPigRenderLayer.Overlay.values().length));
+		this.setBreed(random.nextInt(PigBreeds.values().length));
+		this.setGender(random.nextInt(Gender.values().length));
+		this.scaleByBreed();
 		if (LivestockOverhaulCommonConfig.QUALITY.get()) this.setQuality(random.nextInt(30));
 		return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
 	}
@@ -563,6 +567,13 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 				this.setOverlayVariant(0);
 			}
 		}
+	}
+
+	public void scaleByBreed() {
+		if (this.getBreed() == 2) this.getAttribute(Attributes.SCALE).setBaseValue(0.9F);
+		if (this.getBreed() == 3) this.getAttribute(Attributes.SCALE).setBaseValue(1.0F);
+		if (this.getBreed() == 4) this.getAttribute(Attributes.SCALE).setBaseValue(1.2F);
+		if (this.getBreed() == 5) this.getAttribute(Attributes.SCALE).setBaseValue(1.0F);
 	}
 
 	public boolean isFineQuality() {return this.getQuality() <= 25;}

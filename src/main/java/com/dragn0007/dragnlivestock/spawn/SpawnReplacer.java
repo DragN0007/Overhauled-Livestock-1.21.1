@@ -371,6 +371,7 @@ public class SpawnReplacer {
                                 moobloom.setBreed(0);
                                 moobloom.setGender(0);
                                 moobloom.setQuality(100);
+                                moobloom.scaleByBreed();
                                 if (level.isClientSide) animal.remove(Entity.RemovalReason.DISCARDED);
                                 level.addFreshEntity(moobloom);
                                 animal.remove(Entity.RemovalReason.DISCARDED);
@@ -423,6 +424,7 @@ public class SpawnReplacer {
                             oCow.setHornVariant(random.nextInt(OCow.BreedHorns.values().length));
                         }
 
+                        oCow.scaleByBreed();
                         if (level.isClientSide) animal.remove(Entity.RemovalReason.DISCARDED);
                         level.addFreshEntity(oCow);
                         animal.remove(Entity.RemovalReason.DISCARDED);
@@ -740,6 +742,7 @@ public class SpawnReplacer {
                             oPig.setOverlayVariant(random.nextInt(OPigRenderLayer.Overlay.values().length));
                         }
 
+                        oPig.scaleByBreed();
                         oPig.setBreed(random.nextInt(PigBreeds.values().length));
                         oPig.setGender(random.nextInt(OPig.Gender.values().length));
                         if (LivestockOverhaulCommonConfig.QUALITY.get()) oPig.setQuality(random.nextInt(30));

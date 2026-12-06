@@ -179,8 +179,8 @@ public class OMooshroom extends OCow implements GeoEntity {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
         if (spawnGroupData == null) {spawnGroupData = new AgeableMobGroupData(0.2F);}
         Random random = new Random();
-        setBreed(random.nextInt(CowBreeds.values().length));
-        setGender(random.nextInt(Gender.values().length));
+        this.setBreed(random.nextInt(CowBreeds.values().length));
+        this.setGender(random.nextInt(Gender.values().length));
 
         if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
             this.setColorByBreed();
@@ -192,6 +192,7 @@ public class OMooshroom extends OCow implements GeoEntity {
             this.setHornVariant(random.nextInt(BreedHorns.values().length));
         }
 
+        this.scaleByBreed();
         this.setMushroomVariant(random.nextInt(OMooshroomMushroomLayer.MushroomOverlay.values().length));
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }

@@ -21,22 +21,25 @@ public class OSheepRenderLayer extends GeoRenderLayer<OSheep> {
         if (!animatable.isDyed()) {
             if (!animatable.isBaby() && animatable.isSheared() || animatable.getBreed() == 6 || animatable.isBaby()) return;
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getWoolLocation());
-            getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
+            getRenderer().reRender(
+                    bakedModel, poseStack, bufferSource,
+                    animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         } else {
             if (animatable.getBreed() == 6) return;
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getWoolDyeLocation());
-            getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
+            getRenderer().reRender(
+                    bakedModel, poseStack, bufferSource,
+                    animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (animatable.getOverlayVariant() != 0 && ((!animatable.isDyed() && animatable.getOverlayVariant() != 3) && !animatable.isBaby())) {
             RenderType renderMarkingType = RenderType.entityCutout(animatable.getOverlayLocation());
-            getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack, bufferSource, animatable, renderMarkingType,
-                    bufferSource.getBuffer(renderMarkingType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
+            getRenderer().reRender(
+                    bakedModel, poseStack, bufferSource,
+                    animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
         if (!LivestockOverhaulClientConfig.RENDER_BRAND_TAGS.get()) return;
@@ -47,9 +50,10 @@ public class OSheepRenderLayer extends GeoRenderLayer<OSheep> {
                 resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/tag/" + dyeColor + ".png");
             }
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
-            getRenderer().reRender(getDefaultBakedModel(animatable),
-                    poseStack, bufferSource, animatable, renderType1,
-                    bufferSource.getBuffer(renderType1), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
+            getRenderer().reRender(
+                    bakedModel, poseStack, bufferSource,
+                    animatable, renderType1, bufferSource.getBuffer(renderType1),
+                    partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
     }
 

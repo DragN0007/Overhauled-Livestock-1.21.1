@@ -32,7 +32,7 @@ public class OCowBodyLayer extends GeoRenderLayer<OCow> {
             BovineMarkingOverlay overlay = BovineMarkingOverlay.overlayFromOrdinal(animatable.getOverlayVariant());
             RenderType renderMarkingType = RenderType.entityCutout(overlay.resourceLocation);
             getRenderer().reRender(
-                    getDefaultBakedModel(animatable), poseStack, bufferSource,
+                    bakedModel, poseStack, bufferSource,
                     animatable, renderMarkingType, bufferSource.getBuffer(renderMarkingType),
                     partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
@@ -42,12 +42,11 @@ public class OCowBodyLayer extends GeoRenderLayer<OCow> {
         if (animatable.isTagged()) {
             DyeColor dyeColor = animatable.getBrandTagColor();
             ResourceLocation resourceLocation = null;
-            if (dyeColor != null) {
+            if (dyeColor != null)
                 resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/tag/" + dyeColor + ".png");
-            }
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(
-                    getDefaultBakedModel(animatable), poseStack, bufferSource,
+                    bakedModel, poseStack, bufferSource,
                     animatable, renderType1, bufferSource.getBuffer(renderType1),
                     partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
         }

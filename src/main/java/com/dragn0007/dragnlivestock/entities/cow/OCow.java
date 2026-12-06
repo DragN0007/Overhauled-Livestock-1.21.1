@@ -127,6 +127,7 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
+				.add(Attributes.SCALE, 1.0D)
 				.add(Attributes.STEP_HEIGHT, 1.0D)
 				.add(Attributes.MAX_HEALTH, 18.0D)
 				.add(Attributes.ATTACK_DAMAGE, 1.5D)
@@ -418,21 +419,21 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		ItemStack itemStack = player.getItemInHand(hand);
 		Item item = itemStack.getItem();
 
-		if (itemStack.is(LOItems.BREED_OSCILLATOR.get()) && player.getAbilities().instabuild && this.getBreed() >= 0 && this.getBreed() < 10) {
+		if (itemStack.is(LOItems.BREED_OSCILLATOR.get()) && player.getAbilities().instabuild && this.getBreed() >= 0) {
 			if (player.isShiftKeyDown()) {
 				if (this.getBreed() > 0) {
 					this.setBreed(this.getBreed() - 1);
+					this.scaleByBreed();
 					this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
 					return InteractionResult.SUCCESS;
 				}
 			}
-			if (this.getBreed() < 9) {
-				CowBreeds currentBreed = CowBreeds.values()[this.getBreed()];
-				CowBreeds nextBreed = currentBreed.next();
-				this.setBreed(nextBreed.ordinal());
-				this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
-				return InteractionResult.SUCCESS;
-			}
+			CowBreeds currentBreed = CowBreeds.values()[this.getBreed()];
+			CowBreeds nextBreed = currentBreed.next();
+			this.setBreed(nextBreed.ordinal());
+			this.scaleByBreed();
+			this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
+			return InteractionResult.SUCCESS;
 		}
 
 		if (this.isFood(itemStack)) {
@@ -674,6 +675,7 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 			}
 
 			if (LivestockOverhaulCommonConfig.QUALITY.get()) setQuality(random.nextInt(30));
+			this.scaleByBreed();
 			this.setAttackDamage();
 		}
 		return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
@@ -1172,7 +1174,14 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 				this.setHornVariant(8);
 			}
 		}
+	}
 
+	public void scaleByBreed() {
+		if (this.isNormalBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(1.0F);
+		if (this.isMeatBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(1.05F);
+		if (this.isDairyBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(0.98F);
+		if (this.isMiniBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(0.7F);
+		if (this.getBreed() == 10) this.getAttribute(Attributes.SCALE).setBaseValue(1.1F);
 	}
 
 	public enum BreedHorns {
