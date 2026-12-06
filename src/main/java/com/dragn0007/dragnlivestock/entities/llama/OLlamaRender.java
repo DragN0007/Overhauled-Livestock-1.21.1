@@ -42,29 +42,17 @@ public class OLlamaRender extends GeoEntityRenderer<OLlama> {
         }
         if (atCullDistance) return;
 
-        if (animatable.hasChest()) {
-            saddlebags.ifPresent(b -> b.setHidden(false));
-        } else {
-            saddlebags.ifPresent(b -> b.setHidden(true));
-        }
+        if (animatable.hasChest()) saddlebags.ifPresent(b -> b.setHidden(false));
+        else saddlebags.ifPresent(b -> b.setHidden(true));
 
-        if (animatable.getSwag() != null) {
-            blanket.ifPresent(b -> b.setHidden(false));
-        } else {
-            blanket.ifPresent(b -> b.setHidden(true));
-        }
+        if (animatable.getSwag() != null) blanket.ifPresent(b -> b.setHidden(false));
+        else blanket.ifPresent(b -> b.setHidden(true));
 
-        if(animatable.isBaby()) {
-            poseStack.scale(0.5F, 0.5F, 0.5F);
-        } else {
-            poseStack.scale(1F, 1F, 1F);
-        }
+        if(animatable.isBaby()) poseStack.scale(0.5F, 0.5F, 0.5F);
+        else poseStack.scale(1F, 1F, 1F);
 
-        if(animatable.getWooly() == 0 || animatable.isSheared()) {
-            wool_body.ifPresent(b -> b.setHidden(true));
-        } else {
-            wool_body.ifPresent(b -> b.setHidden(false));
-        }
+        if(animatable.getWooly() == 0 || animatable.isSheared()) wool_body.ifPresent(b -> b.setHidden(true));
+        else wool_body.ifPresent(b -> b.setHidden(false));
 
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
     }
