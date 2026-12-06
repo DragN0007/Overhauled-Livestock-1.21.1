@@ -72,11 +72,8 @@ public class OSheepRender extends GeoEntityRenderer<OSheep> {
             tail.ifPresent(b -> b.setScaleZ(1.0F));
         }
 
-        if (entity.getBreed() == 8) {
-            tail_double.ifPresent(b -> b.setHidden(false));
-        } else {
-            tail_double.ifPresent(b -> b.setHidden(true));
-        }
+        if (entity.getBreed() == 8) tail_double.ifPresent(b -> b.setHidden(false));
+        else tail_double.ifPresent(b -> b.setHidden(true));
 
         if (entity.isBaby()) {
             poseStack.scale(0.5F, 0.5F, 0.5F);
@@ -178,12 +175,10 @@ public class OSheepRender extends GeoEntityRenderer<OSheep> {
                 tail.ifPresent(b -> b.setScaleX(1.0F));
                 tail.ifPresent(b -> b.setScaleZ(1.0F));
             }
-
         }
 
         super.preRender(poseStack, this.animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
     }
-
 }
 
 
