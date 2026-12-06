@@ -191,8 +191,10 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 				this.setSheared(true);
 				this.dropWoolByColorAndMarking();
 				regrowWoolCounter = 0;
-				itemstack.setDamageValue(itemstack.getDamageValue() + 1);
-				if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
+				if (!player.isCreative()) {
+					itemstack.setDamageValue(itemstack.getDamageValue() + 1);
+					if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
+				}
 				return InteractionResult.sidedSuccess(this.level().isClientSide);
 			}
 		}

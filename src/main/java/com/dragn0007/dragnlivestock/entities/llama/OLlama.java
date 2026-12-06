@@ -259,8 +259,10 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 			this.setSheared(true);
 			this.dropWoolByColorAndMarking();
 			regrowWoolCounter = 0;
-			itemstack.setDamageValue(itemstack.getDamageValue() + 1);
-			if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
+			if (!player.isCreative()) {
+				itemstack.setDamageValue(itemstack.getDamageValue() + 1);
+				if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
+			}
 			return InteractionResult.sidedSuccess(this.level().isClientSide);
 		}
 

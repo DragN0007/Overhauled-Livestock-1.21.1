@@ -240,11 +240,6 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         return (itemStack.getItem() instanceof AnimalArmorItem armor && armor.getBodyType() == AnimalArmorItem.BodyType.EQUESTRIAN) || itemStack.is(LOTags.Items.ARMOR_SLOT_OTHER) || itemStack.getItem() instanceof LightHorseArmorItem;
     }
 
-//    @Override
-//    public Vec3 getPassengerRidingPosition(Entity entity) {
-//        return super.getPassengerRidingPosition(this) - 0.25D;;
-//    }
-
     public enum Gender {FEMALE, MALE}
     public boolean isFemale() {return this.getGender() == 0;}
     public boolean isMale() {return this.getGender() == 1;}
@@ -336,8 +331,10 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                 oHorse.setTailType(nextTail.ordinal());
             }
             this.playSound(SoundEvents.SHEEP_SHEAR, 0.5f, 1f);
-            itemStack.setDamageValue(itemStack.getDamageValue() + 1);
-            if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+            if (!player.isCreative()) {
+                itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+                if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+            }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 

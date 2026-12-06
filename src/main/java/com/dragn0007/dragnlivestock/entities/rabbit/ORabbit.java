@@ -227,8 +227,10 @@ public class ORabbit extends TamableAnimal implements GeoEntity {
 				this.spawnAtLocation(new ItemStack(LOItems.WOOL_DYE.get(DyeColor.WHITE).get(), 1), 0F);
 			}
 			regrowWoolCounter = 0;
-			itemstack.setDamageValue(itemstack.getDamageValue() + 1);
-			if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
+			if (!player.isCreative()) {
+				itemstack.setDamageValue(itemstack.getDamageValue() + 1);
+				if (itemstack.getDamageValue() > itemstack.getMaxDamage() - 1) itemstack.shrink(1);
+			}
 			return InteractionResult.sidedSuccess(this.level().isClientSide);
 		}
 
