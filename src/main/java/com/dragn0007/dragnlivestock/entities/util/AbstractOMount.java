@@ -310,8 +310,10 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                 oHorse.setManeType(nextMane.ordinal());
             }
             this.playSound(SoundEvents.SHEEP_SHEAR, 0.5f, 1f);
-            itemStack.setDamageValue(itemStack.getDamageValue() + 1);
-            if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+            if (!player.isCreative()) {
+                itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+                if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+            }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
@@ -357,8 +359,10 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
                     if (!this.isSnipped()) {
                         this.setSnipped(true);
                         this.playSound(SoundEvents.BEEHIVE_EXIT, 0.5f, 1f);
-                        itemStack.setDamageValue(itemStack.getDamageValue() + 1);
-                        if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+                        if (!player.isCreative()) {
+                            itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+                            if (itemStack.getDamageValue() > itemStack.getMaxDamage() - 1) itemStack.shrink(1);
+                        }
                         return InteractionResult.sidedSuccess(this.level().isClientSide);
                     }
                 }
