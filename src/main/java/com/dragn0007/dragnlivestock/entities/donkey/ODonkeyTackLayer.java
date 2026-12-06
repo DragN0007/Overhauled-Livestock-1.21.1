@@ -109,9 +109,9 @@ public class ODonkeyTackLayer extends GeoRenderLayer<ODonkey> {
                                 resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/leather/" + color + "_minimal.png");
                         } else if (decorStack.is(LOTags.Items.CARPET_BLANKETS) || decorStack.is(LOTags.Items.MEDIEVAL_BLANKETS) || decorStack.is(LOTags.Items.MODERN_BLANKETS) || decorStack.is(LOTags.Items.RACING_BLANKETS) || decorStack.is(LOTags.Items.WESTERN_BLANKETS)) {
                             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/carpet/" + color + ".png");
-                        } else if (decorStack.getItem() instanceof BlanketItem blanketItem) {
-                            String name = blanketItem.toString();
-                            String noSuffix = name.replaceAll("_.+", "");
+                        } else if (decorStack.getItem() instanceof BlanketItem) {
+                            String item = BuiltInRegistries.ITEM.getKey(decorStack.getItem().asItem()).getPath();
+                            String noSuffix = item.replaceAll("_.+", "");
                             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/horse/armor/carpet/special/" + noSuffix + "_armor_blanket.png");
                         }
                     }

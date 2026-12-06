@@ -158,12 +158,12 @@ public class AnimalCrateItem extends ItemNameBlockItem {
       final var entity = entityType.create(level);
       var tag = stack.get(LODataComponents.ANIMAL.get());
       if (entity != null && tag != null) {
+         entity.load(tag);
          BlockPos blockPos = pos.relative(facing);
          entity.absMoveTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, 0, 0);
-         entity.load(tag);
-         level.addFreshEntity(entity);
          stack.remove(LODataComponents.ANIMAL.get());
          stack.remove(LODataComponents.ENTITY_TYPE.get());
+         level.addFreshEntity(entity);
          CustomData.update(DataComponents.CUSTOM_DATA, stack, compoundTag -> compoundTag.putBoolean(LivestockOverhaul.MODID + ":captured", false));
          return true;
       }
