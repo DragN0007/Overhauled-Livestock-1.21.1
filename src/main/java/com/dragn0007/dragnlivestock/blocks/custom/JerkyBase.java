@@ -1,11 +1,9 @@
 package com.dragn0007.dragnlivestock.blocks.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -16,38 +14,34 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class JerkyBase extends HorizontalDirectionalBlock {
+public abstract class JerkyBase extends HorizontalDirectionalBlock {
     public static final IntegerProperty DRY_TIME = IntegerProperty.create("dry_time", 0, 33);
+
     public IntegerProperty getDryTimeProperty() {return DRY_TIME;}
     public int getMaxDryTime() {return 32;}
     public int getDryTime(BlockState state) {return state.getValue(this.getDryTimeProperty());}
-    public BlockState getStateForDryTime(int i) {return this.defaultBlockState().setValue(this.getDryTimeProperty(), Integer.valueOf(i));}
+    public BlockState getStateForDryTime(int i) {return this.defaultBlockState().setValue(this.getDryTimeProperty(), i);}
     public boolean isRandomlyTicking(BlockState state) {return true;}
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(DRY_TIME).add(HorizontalDirectionalBlock.FACING);
-    }
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(FACING, DRY_TIME);}
 
     public VoxelShape NORTH;
     public VoxelShape EAST;
     public VoxelShape SOUTH;
     public VoxelShape WEST;
 
-    public JerkyBase(VoxelShape north, VoxelShape east, VoxelShape south, VoxelShape west, Properties properties) {
-        super (properties);
-        NORTH = north;
-        EAST = east;
-        SOUTH = south;
-        WEST = west;
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+    protected JerkyBase(VoxelShape north, VoxelShape east, VoxelShape south, VoxelShape west, Properties properties) {
+        super(properties);
+        this.NORTH = north;
+        this.EAST = east;
+        this.SOUTH = south;
+        this.WEST = west;
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(DRY_TIME, 0));
     }
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction face = context.getClickedFace();
-        Level level = context.getLevel();
-        BlockPos clickedPos = context.getClickedPos();
-        BlockState state = level.getBlockState(clickedPos);
         if (face == Direction.UP || face == Direction.DOWN) {return null;}
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
@@ -62,16 +56,11 @@ public class JerkyBase extends HorizontalDirectionalBlock {
 
     public VoxelShape getShape(BlockState state, BlockGetter blockReader, BlockPos pos, CollisionContext context) {
         switch(state.getValue(FACING)) {
-            case NORTH:
-                return NORTH;
-            case EAST:
-                return EAST;
-            case SOUTH:
-                return SOUTH;
-            case WEST:
-                return WEST;
-            default:
-                return NORTH;
+            case NORTH: return NORTH;
+            case EAST: return EAST;
+            case SOUTH: return SOUTH;
+            case WEST: return WEST;
+            default: return NORTH;
         }
     }
 
@@ -82,7 +71,4 @@ public class JerkyBase extends HorizontalDirectionalBlock {
 
     @Override
     public boolean isCollisionShapeFullBlock(BlockState pState, BlockGetter pLevel, BlockPos pPos) {return false;}
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {return null;}
 }

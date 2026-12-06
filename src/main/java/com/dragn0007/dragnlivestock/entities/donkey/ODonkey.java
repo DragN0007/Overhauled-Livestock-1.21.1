@@ -119,11 +119,6 @@ public class ODonkey extends AbstractOMount implements GeoEntity {
 	}
 
 	@Override
-	public int getInventoryColumns() {
-		return this.hasChest() ? 5 : 0;
-	}
-
-	@Override
 	public void registerGoals() {
 		super.registerGoals();
 		this.goalSelector.addGoal(0, new GroundTieGoal(this));

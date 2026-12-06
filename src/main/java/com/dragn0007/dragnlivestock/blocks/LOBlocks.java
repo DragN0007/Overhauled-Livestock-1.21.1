@@ -6,6 +6,9 @@ import com.dragn0007.dragnlivestock.items.LOItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,9 +17,6 @@ import java.util.function.Supplier;
 
 public class LOBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LivestockOverhaul.MODID);
-
-//    public static final DeferredBlock<Block> FISH_TRAP = registerBlock("fish_trap",
-//            () -> new FishTrapBlock());
 
     public static final DeferredBlock<Block> ANIMAL_CRATE = registerBlockWithoutItem("animal_crate", AnimalCrate::new);
 
@@ -29,20 +29,40 @@ public class LOBlocks {
     public static final DeferredBlock<Block> RAW_GOAT_CHEESE = registerBlockWithoutItem("raw_goat_cheese", RawGoatCheese::new);
     public static final DeferredBlock<Block> GOAT_CHEESE = registerBlockWithoutItem("goat_cheese", AgedCheese::new);
 
-    public static final DeferredBlock<Block> RAW_BEEF_JERKY_HANGING = registerBlockWithoutItem("raw_beef_jerky_hanging", RawBeefJerky::new);
-    public static final DeferredBlock<Block> BEEF_JERKY_HANGING = registerBlockWithoutItem("beef_jerky_hanging", DriedJerky::new);
-    public static final DeferredBlock<Block> RAW_CHICKEN_JERKY_HANGING = registerBlockWithoutItem("raw_chicken_jerky_hanging", RawChickenJerky::new);
-    public static final DeferredBlock<Block> CHICKEN_JERKY_HANGING = registerBlockWithoutItem("chicken_jerky_hanging", DriedJerky::new);
-    public static final DeferredBlock<Block> RAW_PORK_JERKY_HANGING = registerBlockWithoutItem("raw_pork_jerky_hanging", RawPorkJerky::new);
-    public static final DeferredBlock<Block> PORK_JERKY_HANGING = registerBlockWithoutItem("pork_jerky_hanging", DriedJerky::new);
-    public static final DeferredBlock<Block> RAW_MUTTON_JERKY_HANGING = registerBlockWithoutItem("raw_mutton_jerky_hanging", RawMuttonJerky::new);
-    public static final DeferredBlock<Block> MUTTON_JERKY_HANGING = registerBlockWithoutItem("mutton_jerky_hanging", DriedJerky::new);
-    public static final DeferredBlock<Block> RAW_FISH_JERKY_HANGING = registerBlockWithoutItem("raw_fish_jerky_hanging", RawFishJerky::new);
-    public static final DeferredBlock<Block> FISH_JERKY_HANGING = registerBlockWithoutItem("fish_jerky_hanging", DriedJerky::new);
-    public static final DeferredBlock<Block> RAW_GAME_JERKY_HANGING = registerBlockWithoutItem("raw_game_jerky_hanging", RawGameJerky::new);
-    public static final DeferredBlock<Block> GAME_JERKY_HANGING = registerBlockWithoutItem("game_jerky_hanging", DriedJerky::new);
-    public static final DeferredBlock<Block> RAW_GENERIC_JERKY_HANGING = registerBlockWithoutItem("raw_generic_jerky_hanging", RawGenericJerky::new);
-    public static final DeferredBlock<Block> GENERIC_JERKY_HANGING = registerBlockWithoutItem("generic_jerky_hanging", DriedJerky::new);
+    public static final DeferredBlock<Block> RAW_BEEF_JERKY_HANGING = registerBlockWithoutItem("raw_beef_jerky_hanging",
+            () -> new RawBeefJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> BEEF_JERKY_HANGING = registerBlockWithoutItem("beef_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
+
+    public static final DeferredBlock<Block> RAW_CHICKEN_JERKY_HANGING = registerBlockWithoutItem("raw_chicken_jerky_hanging",
+            () -> new RawChickenJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> CHICKEN_JERKY_HANGING = registerBlockWithoutItem("chicken_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
+
+    public static final DeferredBlock<Block> RAW_PORK_JERKY_HANGING = registerBlockWithoutItem("raw_pork_jerky_hanging",
+            () -> new RawPorkJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> PORK_JERKY_HANGING = registerBlockWithoutItem("pork_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
+
+    public static final DeferredBlock<Block> RAW_MUTTON_JERKY_HANGING = registerBlockWithoutItem("raw_mutton_jerky_hanging",
+            () -> new RawMuttonJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> MUTTON_JERKY_HANGING = registerBlockWithoutItem("mutton_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
+
+    public static final DeferredBlock<Block> RAW_FISH_JERKY_HANGING = registerBlockWithoutItem("raw_fish_jerky_hanging",
+            () -> new RawFishJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> FISH_JERKY_HANGING = registerBlockWithoutItem("fish_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
+
+    public static final DeferredBlock<Block> RAW_GAME_JERKY_HANGING = registerBlockWithoutItem("raw_game_jerky_hanging",
+            () -> new RawGameJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> GAME_JERKY_HANGING = registerBlockWithoutItem("game_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
+
+    public static final DeferredBlock<Block> RAW_GENERIC_JERKY_HANGING = registerBlockWithoutItem("raw_generic_jerky_hanging",
+            () -> new RawGenericJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks()));
+    public static final DeferredBlock<Block> GENERIC_JERKY_HANGING = registerBlockWithoutItem("generic_jerky_hanging",
+            () -> new DriedJerky(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY).noOcclusion().noCollission().randomTicks().instabreak()));
 
     public static <T extends Block>DeferredBlock<T> registerBlockWithoutItem(String name, Supplier<T> block){
         return BLOCKS.register(name, block);

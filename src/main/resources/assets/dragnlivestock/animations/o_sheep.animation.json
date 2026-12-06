@@ -230,6 +230,11 @@
 							"lerp_mode": "catmullrom"
 						}
 					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 0, "math.cos(query.anim_time * 140) * 7"]
+					}
 				}
 			}
 		},
@@ -1106,6 +1111,28 @@
 								"vector": [10, 0, 0]
 							},
 							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": ["5+math.sin(query.anim_time * -527) * 4", 0, 0]
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.4167": {
+							"vector": [0, 0, -0.3]
+						},
+						"0.7083": {
+							"vector": [0, 0, 0.2]
+						},
+						"1.0": {
+							"vector": [0, 0, -0.3]
+						},
+						"1.375": {
+							"vector": [0, 0, 0]
 						}
 					}
 				}

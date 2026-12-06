@@ -71,22 +71,18 @@ public class ODonkeyScreen extends AbstractContainerScreen<ODonkeyMenu> {
         int y = (this.height - this.imageHeight) / 2;
         graphics.blit(MULE_INVENTORY_LOCATION, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
-
         if (this.oDonkey.isSaddleable()) {
             graphics.blit(MULE_INVENTORY_LOCATION, x + 7, y + 17, 18, this.imageHeight + 54, 18, 18);
         }
 
         if (this.oDonkey.canWearArmor()) {
             graphics.blit(MULE_INVENTORY_LOCATION, x + 7, y + 35, 0, this.imageHeight + 54, 18, 18);
+            graphics.blit(MULE_INVENTORY_LOCATION, x + 7, y + 53, 36, this.imageHeight + 54, 18, 18);
         }
 
         if (this.oDonkey.hasChest()) {
             graphics.blit(MULE_INVENTORY_LOCATION, x + 79, y + 17, 0, this.imageHeight, 90, 54);
         }
-
-//        if (this.oDonkey.canWearShoes()) {
-//            graphics.blit(MULE_INVENTORY_LOCATION, x + 7, y + 53, 54, this.imageHeight + 54, 18, 18);
-//        }
 
         if (this.oDonkey.isFemale()) {
             if (this.oDonkey.isSnipped()) {
