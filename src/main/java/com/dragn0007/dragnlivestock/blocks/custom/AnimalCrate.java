@@ -15,9 +15,7 @@ public class AnimalCrate extends BaseEntityBlock {
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
-        return new AnimalCrateBlockEntity(pPos, pState);
-    }
+    public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {return new AnimalCrateBlockEntity(pPos, pState);}
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {return null;}

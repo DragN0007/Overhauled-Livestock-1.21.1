@@ -1,5 +1,6 @@
 package com.dragn0007.dragnlivestock;
 
+import com.dragn0007.dragnlivestock.blocks.LOBlockEntities;
 import com.dragn0007.dragnlivestock.blocks.LOBlocks;
 import com.dragn0007.dragnlivestock.common.event.NeoForgeEvent;
 import com.dragn0007.dragnlivestock.common.gui.LOMenuTypes;
@@ -44,6 +45,7 @@ public class LivestockOverhaul {
         LOItems.register(eventBus);
         LOItemGroup.register(eventBus);
         LOBlocks.register(eventBus);
+        LOBlockEntities.register(eventBus);
         EntityTypes.ENTITY_TYPES.register(eventBus);
         LOMenuTypes.register(eventBus);
         LOSoundEvents.register(eventBus);
