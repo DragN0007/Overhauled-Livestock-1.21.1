@@ -1,8 +1,10 @@
 package com.dragn0007.dragnlivestock.entities.ai;
 
+import com.dragn0007.dragnlivestock.entities.cow.OCow;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
@@ -28,62 +30,49 @@ public class OAvoidEntityGoal<T extends LivingEntity> extends Goal {
    public final Predicate<LivingEntity> predicateOnAvoidEntity;
    protected final TargetingConditions avoidEntityTargeting;
 
-   public OAvoidEntityGoal(PathfinderMob mob, Class<T> avoid, Predicate<LivingEntity> livingEntityPredicate, float maxDist, double walkSpeed, double sprintSpeed, Predicate<LivingEntity> entityPredicate) {
+   public OAvoidEntityGoal(PathfinderMob mob, Class<T> entityClassToAvoid, Predicate<LivingEntity> avoidPredicate, float maxDistance, double walkSpeedModifier, double sprintSpeedModifier, Predicate<LivingEntity> predicateOnAvoidEntity) {
       this.mob = mob;
-      this.avoidClass = avoid;
-      this.avoidPredicate = livingEntityPredicate;
-      this.maxDist = maxDist;
-      this.walkSpeedModifier = walkSpeed;
-      this.sprintSpeedModifier = sprintSpeed;
-      this.predicateOnAvoidEntity = entityPredicate;
+      this.avoidClass = entityClassToAvoid;
+      this.avoidPredicate = avoidPredicate;
+      this.maxDist = maxDistance;
+      this.walkSpeedModifier = walkSpeedModifier;
+      this.sprintSpeedModifier = sprintSpeedModifier;
+      this.predicateOnAvoidEntity = predicateOnAvoidEntity;
       this.pathNav = mob.getNavigation();
       this.setFlags(EnumSet.of(Flag.MOVE));
-      this.avoidEntityTargeting = TargetingConditions.forCombat().range((double)maxDist).selector(entityPredicate.and(livingEntityPredicate));
+      this.avoidEntityTargeting = TargetingConditions.forCombat().range(maxDistance).selector(predicateOnAvoidEntity.and(avoidPredicate));
    }
 
-   public OAvoidEntityGoal(PathfinderMob mob, Class<T> avoid, float maxDist, double walkSpeed, double sprintSpeed, Predicate<LivingEntity> predicate) {
-      this(mob, avoid, (p_25049_) -> {
-         return true;
-      }, maxDist, walkSpeed, sprintSpeed, predicate);
+   public OAvoidEntityGoal(PathfinderMob mob, Class<T> entityClassToAvoid, float maxDistance, double walkSpeedModifier, double sprintSpeedModifier, Predicate<LivingEntity> predicateOnAvoidEntity) {
+      this(mob, entityClassToAvoid, (p_25049_) -> true, maxDistance, walkSpeedModifier, sprintSpeedModifier, predicateOnAvoidEntity);
    }
 
    public boolean canUse() {
-      this.toAvoid = this.mob.level().getNearestEntity(this.mob.level().getEntitiesOfClass(this.avoidClass, this.mob.getBoundingBox().inflate((double)this.maxDist, 3.0D, (double)this.maxDist), (p_148078_) -> {
-         return true;
-      }), this.avoidEntityTargeting, this.mob, this.mob.getX(), this.mob.getY(), this.mob.getZ());
+      this.toAvoid = this.mob.level().getNearestEntity(this.mob.level().getEntitiesOfClass(this.avoidClass, this.mob.getBoundingBox().inflate(this.maxDist, 3.0, this.maxDist), (p_148078_) -> true), this.avoidEntityTargeting, this.mob, this.mob.getX(), this.mob.getY(), this.mob.getZ());
       if (this.toAvoid == null) {
          return false;
       } else {
-         Vec3 vec3 = DefaultRandomPos.getPosAway(this.mob, 8, 0, this.toAvoid.position());
+         Vec3 vec3 = DefaultRandomPos.getPosAway(this.mob, 16, 7, this.toAvoid.position());
          if (vec3 == null) {
             return false;
          } else if (this.toAvoid.distanceToSqr(vec3.x, vec3.y, vec3.z) < this.toAvoid.distanceToSqr(this.mob)) {
             return false;
          } else {
-            this.path = this.pathNav.createPath(vec3.x, vec3.y, vec3.z, 0);
+            this.path = this.pathNav.createPath(vec3.x, vec3.y, vec3.z, 10);
             return this.path != null;
          }
       }
    }
 
-   public boolean canContinueToUse() {
-      return !this.pathNav.isDone();
-   }
-
-   public void start() {
-      this.pathNav.moveTo(this.path, this.walkSpeedModifier);
-   }
-
-   public void stop() {
-      this.toAvoid = null;
-   }
+   public boolean canContinueToUse() {return canUse();}
+   public void start() {this.pathNav.moveTo(this.path, this.walkSpeedModifier);}
+   public void stop() {this.toAvoid = null;}
 
    public void tick() {
-      if (this.mob.distanceToSqr(this.toAvoid) < 49.0D) {
+      if (this.mob.distanceToSqr(this.toAvoid) < 49.0)
          this.mob.getNavigation().setSpeedModifier(this.sprintSpeedModifier);
-      } else {
+      else
          this.mob.getNavigation().setSpeedModifier(this.walkSpeedModifier);
-      }
 
       double dx = mob.getX() - this.toAvoid.getX();
       double dz = mob.getZ() - this.toAvoid.getZ();
