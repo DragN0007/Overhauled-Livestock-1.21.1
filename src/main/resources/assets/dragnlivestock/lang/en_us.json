@@ -902,6 +902,7 @@
   "config.jade.plugin_dragnlivestock.rabbit_breed": "Display Animal Info: Rabbit Breed",
   "config.jade.plugin_dragnlivestock.sheep_breed": "Display Animal Info: Sheep Breed",
   "config.jade.plugin_dragnlivestock.unicorn_breed": "Display Animal Info: Unicorn Species",
+  "config.jade.plugin_dragnlivestock.mooshroom_breed": "Display Animal Info: Mooshroom Breed",
   "config.jade.plugin_dragnlivestock.mount_gender": "Display Animal Info: Mount Gender",
   "config.jade.plugin_dragnlivestock.chicken_gender": "Display Animal Info: Chicken Gender",
   "config.jade.plugin_dragnlivestock.llama_gender": "Display Animal Info: Llama Gender",
