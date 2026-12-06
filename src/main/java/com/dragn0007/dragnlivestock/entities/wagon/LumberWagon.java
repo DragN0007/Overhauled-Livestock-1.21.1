@@ -65,10 +65,8 @@ public class LumberWagon extends AbstractInventoryWagon {
         return new LumberWagonMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.LUMBER_WAGON.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.LUMBER_WAGON.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

@@ -62,10 +62,8 @@ public class MiningCart extends AbstractInventoryWagon {
         return new MiningCartMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.MINING_CART.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.MINING_CART.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

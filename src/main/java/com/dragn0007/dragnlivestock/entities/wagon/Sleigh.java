@@ -69,10 +69,8 @@ public class Sleigh extends AbstractInventoryWagon {
         return new SmallWagonMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.SLEIGH.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.SLEIGH.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

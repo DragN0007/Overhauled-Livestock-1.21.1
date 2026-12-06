@@ -69,10 +69,8 @@ public class LivestockWagon extends AbstractInventoryWagon {
         return new TinyWagonMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.LIVESTOCK_WAGON.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.LIVESTOCK_WAGON.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

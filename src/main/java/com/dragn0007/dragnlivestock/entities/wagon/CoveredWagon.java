@@ -65,10 +65,8 @@ public class CoveredWagon extends AbstractInventoryWagon {
         return new DefaultWagonMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.COVERED_WAGON.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.COVERED_WAGON.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

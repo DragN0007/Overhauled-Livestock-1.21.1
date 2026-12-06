@@ -3,9 +3,11 @@ package com.dragn0007.dragnlivestock.entities.wagon.base;
 import com.dragn0007.dragnlivestock.client.ClientProxy;
 import com.dragn0007.dragnlivestock.entities.cow.OCow;
 import com.dragn0007.dragnlivestock.util.LOTags;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -13,6 +15,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -204,43 +207,43 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
             if (stack.is(Items.OAK_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.OAK);
+                this.setWoodType(Type.OAK.ordinal());
             } else if (stack.is(Items.ACACIA_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.ACACIA);
+                this.setWoodType(Type.ACACIA.ordinal());
             } else if (stack.is(Items.BIRCH_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.BIRCH);
+                this.setWoodType(Type.BIRCH.ordinal());
             } else if (stack.is(Items.CHERRY_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.CHERRY);
+                this.setWoodType(Type.CHERRY.ordinal());
             } else if (stack.is(Items.CRIMSON_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.CRIMSON);
+                this.setWoodType(Type.CRIMSON.ordinal());
             } else if (stack.is(Items.DARK_OAK_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.DARK_OAK);
+                this.setWoodType(Type.DARK_OAK.ordinal());
             } else if (stack.is(Items.JUNGLE_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.JUNGLE);
+                this.setWoodType(Type.JUNGLE.ordinal());
             } else if (stack.is(Items.MANGROVE_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.MANGROVE);
+                this.setWoodType(Type.MANGROVE.ordinal());
             } else if (stack.is(Items.SPRUCE_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.SPRUCE);
+                this.setWoodType(Type.SPRUCE.ordinal());
             } else if (stack.is(Items.WARPED_PLANKS)) {
                 if (isClientSide)
                     return InteractionResult.SUCCESS;
-                this.setWoodType(Type.WARPED);
+                this.setWoodType(Type.WARPED.ordinal());
             }
 
             if (!player.getAbilities().instabuild) {
@@ -497,11 +500,11 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
 
         if(dropItem) {
             ItemStack pickResult = getPickResult();
-            if(pickResult != null)
-                spawnAtLocation(pickResult);
+            if(pickResult != null) spawnAtLocation(pickResult);
         }
         else {
-            spawnAtLocation(new ItemStack(getWoodType().planks.asItem(), RANDOM.nextInt(7)));
+            String planks = Type.values()[this.getWoodType()].name().toLowerCase();
+            spawnAtLocation(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("minecraft", planks)), random.nextInt(7)), 0F);
             spawnAtLocation(new ItemStack(Items.IRON_INGOT, RANDOM.nextInt(3)));
         }
     }
@@ -520,7 +523,7 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
         }
 
         tag.put("animals", animals);
-        tag.putInt("woodType", getWoodType().ordinal());
+        if (tag.contains("woodType")) {this.setWoodType(tag.getInt("woodType"));}
     }
 
     @Override
@@ -529,15 +532,14 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
         for(int i = 0; i < animals.size(); i++)
             animalUuids[i] = NbtUtils.loadUUID(animals.get(i));
 
-        if(tag.contains("owner"))
-            owner = tag.getUUID("owner");
-        setWoodType(Type.values()[tag.getInt("woodType")]);
+        if(tag.contains("owner")) owner = tag.getUUID("owner");
+        tag.putInt("woodType", this.getWoodType());
     }
 
     public float getHealth() {return entityData.get(DATA_HEALTH);}
     protected void setHealth(float health) {entityData.set(DATA_HEALTH, Mth.clamp(health, 0, maxHealth));}
-    public Type getWoodType() {return Type.values()[entityData.get(DATA_TYPE)];}
-    public void setWoodType(Type type) {entityData.set(DATA_TYPE, type.ordinal());}
+    public int getWoodType() {return this.entityData.get(DATA_TYPE);}
+    public void setWoodType(int type) {this.entityData.set(DATA_TYPE, type);}
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -556,18 +558,18 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
     public double getMaxSpeed() {return maxSpeed;}
 
     public enum Type {
-        OAK(Blocks.OAK_PLANKS),
-        SPRUCE(Blocks.SPRUCE_PLANKS),
-        BIRCH(Blocks.BIRCH_PLANKS),
-        JUNGLE(Blocks.JUNGLE_PLANKS),
-        ACACIA(Blocks.ACACIA_PLANKS),
-        CHERRY(Blocks.CHERRY_PLANKS),
-        CRIMSON(Blocks.CRIMSON_PLANKS),
-        DARK_OAK(Blocks.DARK_OAK_PLANKS),
-        WARPED(Blocks.WARPED_PLANKS),
-        MANGROVE(Blocks.MANGROVE_PLANKS);
-        protected final Block planks;
-        Type(Block planks) {this.planks = planks;}
-        public Block getPlanks() {return this.planks;}
+        OAK("oak"),
+        SPRUCE("spruce"),
+        BIRCH("birch"),
+        JUNGLE("jungle"),
+        ACACIA("acacia"),
+        CHERRY("cherry"),
+        CRIMSON("crimson"),
+        DARK_OAK("dark_oak"),
+        WARPED("warped"),
+        MANGROVE("mangrove");
+        public final String name;
+        public String getName() {return this.name;}
+        Type(String name) {this.name = name;}
     }
 }

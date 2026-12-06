@@ -18,7 +18,8 @@ public class WagonModel<T extends AbstractWagon> extends DefaultedEntityGeoModel
 
     @Override
     public ResourceLocation getTextureResource(T wagon) {
-        return LivestockOverhaul.id("textures/entity/wagon/" + wagon.getWoodType().toString().toLowerCase() + "_" + subpath + ".png");
+        String planks = AbstractWagon.Type.values()[wagon.getWoodType()].name().toLowerCase();
+        return LivestockOverhaul.id("textures/entity/wagon/" + planks + "_" + subpath + ".png");
     }
 
     @Override

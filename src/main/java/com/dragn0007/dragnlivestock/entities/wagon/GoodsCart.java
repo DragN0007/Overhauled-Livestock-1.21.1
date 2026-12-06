@@ -62,10 +62,8 @@ public class GoodsCart extends AbstractInventoryWagon {
         return new DefaultWagonMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.GOODS_CART.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.GOODS_CART.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

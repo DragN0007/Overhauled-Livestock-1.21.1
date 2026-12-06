@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -20,8 +21,8 @@ public class LODataComponents {
             register("entity_type", builder -> builder.persistent(ResourceLocation.CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> MOUNT =
             register("mount", builder -> builder.persistent(CompoundTag.CODEC));
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> WOOD_TYPE =
-            register("wood_type", builder -> builder.persistent(CompoundTag.CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WOOD_TYPE =
+            register("wood_type", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> BEE_DATA =
             register("bee_data", builder -> builder.persistent(CompoundTag.CODEC));
 

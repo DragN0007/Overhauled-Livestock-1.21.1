@@ -68,10 +68,8 @@ public class DogSled extends AbstractInventoryWagon {
         return new DefaultWagonMenu(id, inventory, this);
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.DOG_SLED.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.DOG_SLED.get().getDefaultInstance();}
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
 }

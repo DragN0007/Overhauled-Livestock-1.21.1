@@ -211,6 +211,7 @@ public class Mower extends AbstractWagon {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
         builder.define(MODE, 0);
         builder.define(DATA_TYPE, 0);
         builder.define(DATA_HEALTH, (float)maxHealth);
