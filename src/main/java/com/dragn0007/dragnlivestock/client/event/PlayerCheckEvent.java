@@ -23,7 +23,9 @@ public class PlayerCheckEvent {
             Component.literal("9e917517-7adc-42cd-b0bd-afacfb43b743"),
             Component.literal("fa17f5f5-fd40-4873-80ea-4b18a2f8598f"),
             Component.literal("73c10696-87e2-4215-87b0-5c6c6b664579"),
-            Component.literal("0a0b5360-cd88-4322-8f98-5f4cfcdde50c")
+            Component.literal("0a0b5360-cd88-4322-8f98-5f4cfcdde50c"),
+            Component.literal("e7ce2e8a-03dc-4df9-915a-aca465214d2c"),
+            Component.literal("3ee74d71-3f0f-4268-aa1f-6d5d5679004f")
     );
 
     @SubscribeEvent
