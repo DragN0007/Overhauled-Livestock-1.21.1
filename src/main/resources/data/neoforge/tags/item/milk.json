@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#c:eggs",
+    "#c:milk",
     "minecraft:milk_bucket",
     "dragnlivestock:sheep_milk_bucket",
     "dragnlivestock:llama_milk_bucket",

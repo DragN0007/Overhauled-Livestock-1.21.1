@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#neoforge:eggs"
+    "#neoforge:eggs",
+    "#c:eggs"
   ]
 }
