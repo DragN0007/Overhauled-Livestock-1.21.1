@@ -52,7 +52,7 @@ public class OAvoidEntityGoal<T extends LivingEntity> extends Goal {
       if (this.toAvoid == null) {
          return false;
       } else {
-         Vec3 vec3 = DefaultRandomPos.getPosAway(this.mob, 16, 7, this.toAvoid.position());
+         Vec3 vec3 = DefaultRandomPos.getPosAway(this.mob, 32, 7, this.toAvoid.position());
          if (vec3 == null) {
             return false;
          } else if (this.toAvoid.distanceToSqr(vec3.x, vec3.y, vec3.z) < this.toAvoid.distanceToSqr(this.mob)) {
@@ -64,18 +64,13 @@ public class OAvoidEntityGoal<T extends LivingEntity> extends Goal {
       }
    }
 
-   public boolean canContinueToUse() {return this.path != null;}
+   public boolean canContinueToUse() {return !this.pathNav.isDone();}
    public void start() {this.pathNav.moveTo(this.path, this.walkSpeedModifier);}
    public void stop() {this.toAvoid = null;}
 
    public void tick() {
       if (this.mob.distanceToSqr(this.toAvoid) < 49.0) this.mob.getNavigation().setSpeedModifier(this.sprintSpeedModifier);
       else this.mob.getNavigation().setSpeedModifier(this.walkSpeedModifier);
-
-      if (this.toAvoid != null) {
-         Vec3 vec3 = DefaultRandomPos.getPosAway(this.mob, 16, 7, this.toAvoid.position());
-         if (vec3 != null) this.path = this.pathNav.createPath(vec3.x, vec3.y, vec3.z, 10);
-      }
 
       double dx = mob.getX() - this.toAvoid.getX();
       double dz = mob.getZ() - this.toAvoid.getZ();
