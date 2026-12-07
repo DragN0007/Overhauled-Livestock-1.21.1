@@ -11,11 +11,6 @@
     {
       "type": "patchouli:crafting",
       "recipe": "dragnlivestock:cheesecake"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dragnlivestock:salmon_fillet",
-      "recipe2": "dragnlivestock:cod_fillet"
     }
   ]
 }
