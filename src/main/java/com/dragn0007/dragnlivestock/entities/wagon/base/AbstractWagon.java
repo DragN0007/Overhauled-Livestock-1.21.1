@@ -81,12 +81,8 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
 
     @Override
     public void tick() {
-        if(firstTick && level().isClientSide)
-            ClientProxy.createWagonSound(this);
-
-        if(!level().isClientSide)
-            validateDraughtAnimals();
-
+        if(firstTick && level().isClientSide) ClientProxy.createWagonSound(this);
+        if(!level().isClientSide) validateDraughtAnimals();
         super.tick();
     }
 

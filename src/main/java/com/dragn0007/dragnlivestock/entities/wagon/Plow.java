@@ -78,9 +78,7 @@ public class Plow extends AbstractInventoryWagon {
         return animal != null;
     }
 
-    public ItemStack getPickResult() {
-        return LOItems.PLOW.get().getDefaultInstance();
-    }
+    public ItemStack getPickResult() {return LOItems.PLOW.get().getDefaultInstance();}
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
@@ -96,25 +94,13 @@ public class Plow extends AbstractInventoryWagon {
         NO(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/gui/nomode.png")),
         TILL(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/gui/tillmode.png")),
         HARVEST(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/gui/harvestmode.png"));
-
         public final ResourceLocation texture;
-
-        Mode(ResourceLocation texture) {
-            this.texture = texture;
-        }
-
-        public Mode next() {
-            return Mode.values()[(this.ordinal() + 1) % Mode.values().length];
-        }
+        Mode(ResourceLocation texture) {this.texture = texture;}
+        public Mode next() {return Mode.values()[(this.ordinal() + 1) % Mode.values().length];}
     }
 
-    public int mode() {
-        return this.entityData.get(MODE);
-    }
-
-    public void cycleMode() {
-        this.entityData.set(MODE, (this.entityData.get(MODE) +1) % 3);
-    }
+    public int mode() {return this.entityData.get(MODE);}
+    public void cycleMode() {this.entityData.set(MODE, (this.entityData.get(MODE) +1) % 3);}
 
     protected Vec3 calcOffset(double x, double y, double z) {
         double rad = this.getYRot() * Math.PI / 180;

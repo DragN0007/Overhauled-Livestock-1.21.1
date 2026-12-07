@@ -47,7 +47,7 @@ public class UnicornTackLayer extends GeoRenderLayer<Unicorn> {
         ItemStack armorItemStack = armorSlots.get(2);
 
         ResourceLocation resourceLocation = null;
-        if (saddleStack.isEmpty() && armorItemStack.isEmpty() && decorStack.isEmpty()) return;
+        if (saddleStack.isEmpty() && armorItemStack.isEmpty() && decorStack.isEmpty() && animatable.getFlowerItem() == null) return;
 
         if(!saddleStack.isEmpty()) {
             if (saddleStack.getItem() instanceof SaddleItem saddleItem && !animatable.isWearingHarness()) {
@@ -143,7 +143,7 @@ public class UnicornTackLayer extends GeoRenderLayer<Unicorn> {
             }
         }
 
-        if (animatable.getFlowerItem() != null && !(animatable.getDecompVariant() == 4) && !(animatable.getDecompVariant() == 5) && !(animatable.getDecompVariant() == 6)) {
+        if (animatable.getFlowerItem() != null) {
             if (animatable.getFlowerItem().is(LOTags.Items.HAIR_FLOWERS)) {
                 String item = BuiltInRegistries.ITEM.getKey(animatable.getFlowerItem().getItem().asItem()).getPath();
 

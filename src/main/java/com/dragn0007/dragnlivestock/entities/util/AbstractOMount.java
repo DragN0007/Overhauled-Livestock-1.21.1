@@ -451,13 +451,9 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         if (this.isEquine(this) && this.isOwnedBy(player)) {
             AbstractOMount mount = this;
             if (this.isEquine(this) && itemStack.is(LOTags.Items.HAIR_FLOWERS)) {
-                if (mount.getFlowerType() == 0) {
-                    mount.setFlowerType(1);
-                } else if (mount.getFlowerType() == 1) {
-                    mount.setFlowerType(2);
-                } else if (mount.getFlowerType() == 2) {
-                    mount.setFlowerType(0);
-                }
+                if (mount.getFlowerType() == 0) {mount.setFlowerType(1);
+                } else if (mount.getFlowerType() == 1) {mount.setFlowerType(2);
+                } else if (mount.getFlowerType() == 2) {mount.setFlowerType(0);}
                 if (!player.getAbilities().instabuild) {itemStack.shrink(1);}
                 mount.setFlowerItem(itemStack);
                 this.playSound(SoundEvents.FLOWERING_AZALEA_PLACE, 0.5f, 1f);
@@ -633,6 +629,8 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
         if(!this.getDecorItem().isEmpty()) {compoundTag.put("DecorItem", this.getDecorItem().save(this.registryAccess()));}
         compoundTag.putBoolean("Locked", this.isLocked());
         compoundTag.putBoolean("IsSnipped", this.isSnipped());
+        compoundTag.putInt("Flower_Type", this.getFlowerType());
+        if(!this.getFlowerItem().isEmpty()) {compoundTag.put("FlowerItem", this.getFlowerItem().save(this.registryAccess()));}
         this.createInventory();
     }
 
@@ -658,6 +656,11 @@ public abstract class AbstractOMount extends AbstractChestedHorse {
 
         if (compoundTag.contains("Locked")) {this.setLocked(compoundTag.getBoolean("Locked"));}
         if (compoundTag.contains("IsSnipped")) {this.setSnipped(compoundTag.getBoolean("IsSnipped"));}
+        if (compoundTag.contains("Flower_Type")) {this.setFlowerType(compoundTag.getInt("Flower_Type"));}
+        if (compoundTag.contains("FlowerItem", 10)) {
+            ItemStack decorItem = ItemStack.parse(this.registryAccess(), compoundTag.getCompound("FlowerItem")).orElse(ItemStack.EMPTY);
+            this.setFlowerItem(decorItem);
+        }
         this.updateContainerEquipment();
     }
 

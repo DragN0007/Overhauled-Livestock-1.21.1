@@ -509,11 +509,7 @@ public class Unicorn extends OHorse implements GeoEntity {
 	}
 
 	public enum Mane {
-		BUTTONS,
-		LONG,
-		ROACHED,
-		SHORT,
-		NONE;
+		BUTTONS, LONG, ROACHED, SHORT, NONE;
 		public Mane next() {return Mane.values()[(this.ordinal() + 1) % Mane.values().length];}
 	}
 
