@@ -17,11 +17,12 @@
               }
             },
             {
-              "function": "minecraft:looting_enchant",
+              "function": "minecraft:enchanted_count_increase",
               "count": {
                 "min": 0,
                 "max": 2
-              }
+              },
+              "enchantment": "minecraft:looting"
             }
           ]
         }
@@ -57,11 +58,12 @@
               ]
             },
             {
-              "function": "minecraft:looting_enchant",
+              "function": "minecraft:enchanted_count_increase",
               "count": {
                 "min": 0,
                 "max": 2
-              }
+              },
+              "enchantment": "minecraft:looting"
             }
           ]
         }
@@ -76,7 +78,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"ponder_goat_horn\"}"
             }
           ]
@@ -87,7 +89,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"dream_goat_horn\"}"
             }
           ]
@@ -98,7 +100,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"admire_goat_horn\"}"
             }
           ]
@@ -109,7 +111,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"seek_goat_horn\"}"
             }
           ]
@@ -120,7 +122,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"sing_goat_horn\"}"
             }
           ]
@@ -131,7 +133,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"call_goat_horn\"}"
             }
           ]
@@ -142,7 +144,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"yearn_goat_horn\"}"
             }
           ]
@@ -153,7 +155,7 @@
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{instrument:\"feel_goat_horn\"}"
             }
           ]
