@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.DyeColor;
@@ -57,7 +58,8 @@ public class OCamelTackLayer extends GeoRenderLayer<OCamel> {
                     resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/camel/carpet/" + color + ".png");
                 }
             } else if (itemStack.is(LOTags.Items.CAMEL_ARMOR) && itemStack.getItem() instanceof AnimalArmorItem horseArmorItem) {
-                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/camel/armor/" + horseArmorItem + ".png");
+                String item = BuiltInRegistries.ITEM.getKey(horseArmorItem).getPath();
+                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/camel/armor/" + item + ".png");
             }
 
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
