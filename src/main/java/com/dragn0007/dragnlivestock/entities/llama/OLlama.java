@@ -5,6 +5,7 @@ import com.dragn0007.dragnlivestock.entities.Chestable;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.LlamaFollowHerdLeaderGoal;
 import com.dragn0007.dragnlivestock.entities.ai.OLlamaFollowCaravanGoal;
+import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.util.LOTags;
@@ -69,7 +70,6 @@ import java.util.Random;
 import java.util.stream.Stream;
 
 public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable, ContainerListener, RangedAttackMob {
-
 	public static final Ingredient FOOD_ITEMS = Ingredient.of(LOTags.Items.O_LLAMA_EATS);
 	public static final EntityDataAccessor<Integer> DATA_STRENGTH_ID = SynchedEntityData.defineId(OLlama.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_SWAG_ID = SynchedEntityData.defineId(OLlama.class, EntityDataSerializers.INT);
@@ -142,7 +142,6 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 		double z = this.getZ() - this.zo;
 		double currentSpeed = this.getDeltaMovement().lengthSqr();
 		double speedThreshold = 0.015;
-
 		boolean isMoving = (x * x + z * z) > 0.0001;
 
 		AnimationController<T> controller = tAnimationState.getController();
@@ -156,7 +155,7 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 				controller.setAnimationSpeed(Math.max(0.1, 0.82 * controller.getAnimationSpeed() + animationSpeed));
 			}
 		} else {
-				controller.setAnimation(LOAnims.IDLE);
+			controller.setAnimation(LOAnims.IDLE);
 			controller.setAnimationSpeed(1.0);
 		}
 		return PlayState.CONTINUE;
@@ -203,12 +202,9 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.hasFollowers() && this.level().random.nextInt(200) == 1) {
 			List<? extends OLlama> list = this.level().getEntitiesOfClass(this.getClass(), this.getBoundingBox().inflate(8.0D, 8.0D, 8.0D));
-			if (list.size() <= 1) {
-				this.herdSize = 1;
-			}
+			if (list.size() <= 1) this.herdSize = 1;
 		}
 
 		regrowWoolCounter++;
@@ -363,12 +359,7 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 		if (tag.contains("MilkedTime")) {this.replenishMilkCounter = tag.getInt("MilkedTime");}
 		if (tag.contains("Sheared")) {this.setSheared(tag.getBoolean("Sheared"));}
 		if (tag.contains("ShearedTime")) {this.regrowWoolCounter = tag.getInt("ShearedTime");}
-		this.updateContainerEquipment();
 		super.readAdditionalSaveData(tag);
-		if (tag.contains("DecorItem", Tag.TAG_COMPOUND)) {
-			ItemStack stack = ItemStack.parseOptional(this.registryAccess(), tag.getCompound("DecorItem"));
-			this.inventory.setItem(1, stack);
-		}
 	}
 
 	@Override
@@ -384,7 +375,7 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 		tag.putInt("MilkedTime", this.replenishMilkCounter);
 		tag.putBoolean("Sheared", this.isSheared());
 		tag.putInt("ShearedTime", this.regrowWoolCounter);
-		if (!this.inventory.getItem(1).isEmpty()) {tag.put("DecorItem", this.inventory.getItem(1).save(this.registryAccess()));}
+		this.createInventory();
 	}
 
 	@Override
@@ -505,8 +496,7 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
 		super.dropCustomDeathLoot(level, damageSource, recentlyHit);
-		Random random = new Random();
-		if (!this.isSheared()) this.dropWoolByColorAndMarking();
+        if (!this.isSheared()) this.dropWoolByColorAndMarking();
 	}
 
 	public void dropWoolByColorAndMarking() {
@@ -594,7 +584,6 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 	}
 
 	public int getStrength() {return this.entityData.get(DATA_STRENGTH_ID);}
-	public double getPassengersRidingOffset() {return (double)this.getBbHeight() * 0.6D;}
 	public boolean isFood(ItemStack p_30832_) {return FOOD_ITEMS.test(p_30832_);}
 
 	@Override
@@ -662,39 +651,12 @@ public class OLlama extends AbstractChestedHorse implements GeoEntity, Chestable
 		SoundEvent soundevent = this.getAngrySound();
 		if (soundevent != null) this.playSound(soundevent, this.getSoundVolume(), this.getVoicePitch());
 	}
-	public int getInventoryColumns() {return this.getStrength();}
+	public int getInventoryColumns() {return this.hasChest() ? this.getStrength() : 0;}
 	public boolean canWearArmor() {return true;}
-	public boolean isWearingArmor() {return !this.inventory.getItem(1).isEmpty();}
-	public boolean isArmor(ItemStack p_30834_) {return p_30834_.is(ItemTags.WOOL_CARPETS);}
+	public boolean isWearingBodyArmor() {return !this.inventory.getItem(1).isEmpty();}
+	public boolean isBodyArmorItem(ItemStack stack) {return stack.is(ItemTags.WOOL_CARPETS);}
+	public boolean canUseSlot(EquipmentSlot slot) {return true;}
 	public boolean isSaddleable() {return false;}
-
-	public void containerChanged(Container p_30760_) {
-		DyeColor dyecolor = this.getSwag();
-		super.containerChanged(p_30760_);
-		DyeColor dyecolor1 = this.getSwag();
-		if (this.tickCount > 20 && dyecolor1 != null && dyecolor1 != dyecolor) {
-			this.playSound(SoundEvents.LLAMA_SWAG.value(), 0.5F, 1.0F);
-		}
-	}
-
-	public void updateContainerEquipment() {
-		if (!this.level().isClientSide) {
-			this.setSwag(getDyeColor(this.inventory.getItem(1)));
-		}
-	}
-
-	public void setSwag(@Nullable DyeColor p_30772_) {this.entityData.set(DATA_SWAG_ID, p_30772_ == null ? -1 : p_30772_.getId());}
-	@Nullable
-	public static DyeColor getDyeColor(ItemStack p_30836_) {
-		Block block = Block.byItem(p_30836_.getItem());
-		return block instanceof WoolCarpetBlock ? ((WoolCarpetBlock)block).getColor() : null;
-	}
-
-	@Nullable
-	public DyeColor getSwag() {
-		int i = this.entityData.get(DATA_SWAG_ID);
-		return i == -1 ? null : DyeColor.byId(i);
-	}
 
 	public int getMaxTemper() {return 30;}
 

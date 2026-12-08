@@ -96,5 +96,4 @@ public class OLlamaMarkingLayer extends GeoRenderLayer<OLlama> {
         Overlay(ResourceLocation resourceLocation) {this.resourceLocation = resourceLocation;}
         public static Overlay overlayFromOrdinal(int overlay) { return Overlay.values()[overlay % Overlay.values().length];}
     }
-
 }

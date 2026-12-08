@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
@@ -45,7 +46,7 @@ public class OLlamaRender extends GeoEntityRenderer<OLlama> {
         if (animatable.hasChest()) saddlebags.ifPresent(b -> b.setHidden(false));
         else saddlebags.ifPresent(b -> b.setHidden(true));
 
-        if (animatable.getSwag() != null) blanket.ifPresent(b -> b.setHidden(false));
+        if (animatable.getBodyArmorItem() != Items.AIR.getDefaultInstance()) blanket.ifPresent(b -> b.setHidden(false));
         else blanket.ifPresent(b -> b.setHidden(true));
 
         if(animatable.isBaby()) poseStack.scale(0.5F, 0.5F, 0.5F);

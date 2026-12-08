@@ -42,18 +42,15 @@ public class OLlamaSpit extends Projectile {
       double d1 = this.getY() + vec3.y;
       double d2 = this.getZ() + vec3.z;
       this.updateRotation();
-      float f = 0.99F;
-      float f1 = 0.06F;
       if (this.level().getBlockStates(this.getBoundingBox()).noneMatch(BlockBehaviour.BlockStateBase::isAir)) {
          this.discard();
       } else if (this.isInWaterOrBubble()) {
          this.discard();
       } else {
-         this.setDeltaMovement(vec3.scale((double)0.99F));
+         this.setDeltaMovement(vec3.scale(0.99F));
          if (!this.isNoGravity()) {
             this.setDeltaMovement(this.getDeltaMovement().add(0.0D, (double)-0.06F, 0.0D));
          }
-
          this.setPos(d0, d1, d2);
       }
    }
@@ -64,7 +61,6 @@ public class OLlamaSpit extends Projectile {
       if (entity instanceof LivingEntity livingentity) {
          p_37241_.getEntity().hurt(this.damageSources().mobProjectile(this, livingentity), 1.0F);
       }
-
    }
 
    public void onHitBlock(BlockHitResult p_37239_) {
@@ -72,7 +68,6 @@ public class OLlamaSpit extends Projectile {
       if (!this.level().isClientSide) {
          this.discard();
       }
-
    }
 
    public void recreateFromPacket(ClientboundAddEntityPacket p_150162_) {
@@ -85,7 +80,6 @@ public class OLlamaSpit extends Projectile {
          double d3 = 0.4D + 0.1D * (double)i;
          this.level().addParticle(ParticleTypes.SPIT, this.getX(), this.getY(), this.getZ(), d0 * d3, d1, d2 * d3);
       }
-
       this.setDeltaMovement(d0, d1, d2);
    }
 }
