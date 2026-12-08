@@ -11,7 +11,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 public abstract class AbstractInventoryWagon extends AbstractWagon implements MenuProvider {
-
     protected final NonNullList<ItemStack> inventory;
     protected final ItemStackHandler itemHandler;
 
@@ -25,8 +24,7 @@ public abstract class AbstractInventoryWagon extends AbstractWagon implements Me
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         InteractionResult superResult = super.interact(player, hand);
-        if(superResult != InteractionResult.PASS)
-            return superResult;
+        if(superResult != InteractionResult.PASS) return superResult;
 
         if(isAlive() && !level().isClientSide && player.isSecondaryUseActive()) {
             player.openMenu(this, buf -> buf.writeInt(getId()));

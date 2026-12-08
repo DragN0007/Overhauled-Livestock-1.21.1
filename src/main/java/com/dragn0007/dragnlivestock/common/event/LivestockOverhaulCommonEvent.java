@@ -1,6 +1,7 @@
 package com.dragn0007.dragnlivestock.common.event;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.client.entities.wagon.WagonRenderer;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.bee.OBee;
 import com.dragn0007.dragnlivestock.entities.camel.OCamel;
@@ -24,11 +25,15 @@ import com.dragn0007.dragnlivestock.entities.rabbit.ORabbit;
 import com.dragn0007.dragnlivestock.entities.salmon.OSalmon;
 import com.dragn0007.dragnlivestock.entities.sheep.OSheep;
 import com.dragn0007.dragnlivestock.entities.unicorn.Unicorn;
+import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractInventoryWagon;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 
@@ -68,5 +73,20 @@ public class LivestockOverhaulCommonEvent {
         event.register(EntityTypes.CARIBOU_ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(EntityTypes.GRUB_ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(EntityTypes.FARM_GOAT_ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+
+    @SubscribeEvent
+    public static void registerCapabilitiesEvent(RegisterCapabilitiesEvent event) {
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.COVERED_WAGON.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.LIVESTOCK_WAGON.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.LUMBER_WAGON.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.GOODS_CART.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.DOG_SLED.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.MINING_CART.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.TRANSPORT_CART.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.PLOW.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.COUPE.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.CABRIOLET.get(), AbstractInventoryWagon::getItemCapability);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, EntityTypes.SLEIGH.get(), AbstractInventoryWagon::getItemCapability);
     }
 }

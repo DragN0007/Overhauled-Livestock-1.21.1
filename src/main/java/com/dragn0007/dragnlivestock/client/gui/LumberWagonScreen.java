@@ -14,5 +14,4 @@ public class LumberWagonScreen extends AbstractWagonScreen<LumberWagonMenu> {
         this.inventoryLabelX = 8;
         this.inventoryLabelY = 126;
     }
-
 }
