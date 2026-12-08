@@ -60,29 +60,17 @@ public class OGoatRender extends GeoEntityRenderer<OGoat> {
         } else {
             poseStack.scale(1F, 1F, 1F);
 
-            if (animatable.hasChest()) {
-                saddlebags.ifPresent(b -> b.setHidden(false));
-            } else {
-                saddlebags.ifPresent(b -> b.setHidden(true));
-            }
+            if (animatable.hasChest()) saddlebags.ifPresent(b -> b.setHidden(false));
+            else saddlebags.ifPresent(b -> b.setHidden(true));
 
-            if (!animatable.getDecorItem().isEmpty()) {
-                carpet.ifPresent(b -> b.setHidden(false));
-            } else {
-                carpet.ifPresent(b -> b.setHidden(true));
-            }
+            if (!animatable.getDecorItem().isEmpty()) carpet.ifPresent(b -> b.setHidden(false));
+            else carpet.ifPresent(b -> b.setHidden(true));
 
-            if(animatable.isMale()) {
-                male_horns.ifPresent(b -> b.setHidden(false));
-            } else {
-                male_horns.ifPresent(b -> b.setHidden(true));
-            }
+            if(animatable.isMale()) male_horns.ifPresent(b -> b.setHidden(false));
+            else male_horns.ifPresent(b -> b.setHidden(true));
 
-            if(animatable.isFemale()) {
-                female_horns.ifPresent(b -> b.setHidden(false));
-            } else {
-                female_horns.ifPresent(b -> b.setHidden(true));
-            }
+            if(animatable.isFemale()) female_horns.ifPresent(b -> b.setHidden(false));
+            else female_horns.ifPresent(b -> b.setHidden(true));
 
             if (animatable.isSheared()) {
                 wool_body.ifPresent(b -> b.setHidden(true));

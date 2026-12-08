@@ -70,16 +70,9 @@ public class OGoatBodyLayer extends GeoRenderLayer<OGoat> {
         FANCY_SOCKS_FRONT(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/sheep/overlay/fancy_socks_front.png")),
         ROAN(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/sheep/overlay/roan.png")),
         ;
-
-        //Add new entries to bottom when mod is public, else goats will change textures during update.
-
         public final ResourceLocation resourceLocation;
-        Overlay(ResourceLocation resourceLocation) {
-            this.resourceLocation = resourceLocation;
-        }
-
-        public static Overlay overlayFromOrdinal(int overlay) { return Overlay.values()[overlay % Overlay.values().length];
-        }
+        Overlay(ResourceLocation resourceLocation) {this.resourceLocation = resourceLocation;}
+        public static Overlay overlayFromOrdinal(int overlay) { return Overlay.values()[overlay % Overlay.values().length];}
     }
 
 }

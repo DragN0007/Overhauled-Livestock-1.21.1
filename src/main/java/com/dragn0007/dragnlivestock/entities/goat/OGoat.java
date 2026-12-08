@@ -1,6 +1,7 @@
 package com.dragn0007.dragnlivestock.entities.goat;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.common.gui.ODonkeyMenu;
 import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.common.gui.OxMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
@@ -30,6 +31,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -71,7 +73,6 @@ import javax.annotation.Nullable;
 import java.util.Random;
 
 public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
-
 	public static final EntityDimensions LONG_JUMPING_DIMENSIONS = EntityDimensions.scalable(0.9F, 1.3F).scale(0.7F);
 	public static final ImmutableList<SensorType<? extends Sensor<? super OGoat>>> SENSOR_TYPES = ImmutableList.of(SensorType.NEAREST_LIVING_ENTITIES, SensorType.NEAREST_PLAYERS, SensorType.NEAREST_ITEMS, SensorType.NEAREST_ADULT, SensorType.HURT_BY, SensorType.GOAT_TEMPTATIONS);
 	public static final ImmutableList<MemoryModuleType<?>> MEMORY_TYPES = ImmutableList.of(MemoryModuleType.LOOK_TARGET, MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES, MemoryModuleType.WALK_TARGET, MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE, MemoryModuleType.PATH, MemoryModuleType.ATE_RECENTLY, MemoryModuleType.BREED_TARGET, MemoryModuleType.LONG_JUMP_COOLDOWN_TICKS, MemoryModuleType.LONG_JUMP_MID_JUMP, MemoryModuleType.TEMPTING_PLAYER, MemoryModuleType.NEAREST_VISIBLE_ADULT, MemoryModuleType.TEMPTATION_COOLDOWN_TICKS, MemoryModuleType.IS_TEMPTED, MemoryModuleType.RAM_COOLDOWN_TICKS, MemoryModuleType.RAM_TARGET, MemoryModuleType.IS_PANICKING);
@@ -238,9 +239,7 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 		}
 
 		if (!this.isTamed() && this.isFood(itemstack)) {
-			if (!player.getAbilities().instabuild) {
-				itemstack.shrink(1);
-			}
+			if (!player.getAbilities().instabuild) {itemstack.shrink(1);}
 
 			if (!this.level().isClientSide) {
 				if (this.random.nextInt(5) == 0 && !EventHooks.onAnimalTame(this, player)) {
@@ -452,9 +451,6 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 	public void setQuality(int i) {this.entityData.set(QUALITY, i);}
 
 	@Override
-	public int decorSlot() {return 1;}
-
-	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
 		super.readAdditionalSaveData(tag);
 		if(tag.contains("Quality")) {this.setQuality(tag.getInt("Quality"));}
@@ -585,9 +581,8 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 			}
 		}
 
-		if (kid.getQuality() > 100) {
-			kid.setQuality(100);
-		}
+		if (kid.getQuality() > 100) kid.setQuality(100);
+
 
 		babiesBirthed++;
 		if (babiesBirthed < maxBabyAmount && this.isInLove()) {
@@ -624,10 +619,11 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 	@Override
 	public boolean isSaddleable() {return false;}
 
-	public int getInventorySlots() {
-		if (this.hasChest()) return 26;
-		else return 0;
-	}
+	@Override
+	public int decorSlot() {return 1;}
+
+	@Override
+	public int getInventorySlots() {return 26;}
 
 	@Override
 	public void openInventory(Player player) {
@@ -664,11 +660,6 @@ public class OGoat extends AbstractOMount implements GeoEntity, Taggable {
 
 	@Override
 	public boolean canPerformRearing() {return false;}
-
-	@Override
-	public int getInventoryColumns() {
-		return this.hasChest() ? 6 : 0;
-	}
 
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {

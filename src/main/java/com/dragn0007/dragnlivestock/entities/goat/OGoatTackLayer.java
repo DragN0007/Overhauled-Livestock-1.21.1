@@ -25,7 +25,7 @@ public class OGoatTackLayer extends GeoRenderLayer<OGoat> {
 
     @Override
     public void render(PoseStack poseStack, OGoat animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-        ResourceLocation resourceLocation = null;
+        ResourceLocation resourceLocation;
 
         if (animatable.hasChest()) {
             resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/goat/tack/saddlebags.png");
@@ -36,14 +36,9 @@ public class OGoatTackLayer extends GeoRenderLayer<OGoat> {
         }
 
         ItemStack itemStack = animatable.getDecorItem();
-        if(!itemStack.isEmpty()) {
-            if(itemStack.is(LOTags.Items.CARPET_BLANKETS)) {
-                String color = ((WoolCarpetBlock) Block.byItem(itemStack.getItem())).getColor().toString();
-                resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/goat/carpet/" + color + ".png");
-            } else {
-                return;
-            }
-
+        if (itemStack.is(LOTags.Items.CARPET_BLANKETS)) {
+            String color = ((WoolCarpetBlock) Block.byItem(itemStack.getItem())).getColor().toString();
+            resourceLocation = ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "textures/entity/goat/carpet/" + color + ".png");
             RenderType renderType1 = RenderType.entityCutout(resourceLocation);
             getRenderer().reRender(getDefaultBakedModel(animatable),
                     poseStack, bufferSource, animatable, renderType1,

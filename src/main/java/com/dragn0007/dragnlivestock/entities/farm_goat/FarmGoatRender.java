@@ -65,11 +65,8 @@ public class FarmGoatRender extends GeoEntityRenderer<FarmGoat> {
         } else {
             poseStack.scale(1F, 1F, 1F);
 
-            if (entity.hasChest()) {
-                saddlebags.ifPresent(b -> b.setHidden(false));
-            } else {
-                saddlebags.ifPresent(b -> b.setHidden(true));
-            }
+            if (entity.hasChest()) saddlebags.ifPresent(b -> b.setHidden(false));
+            else saddlebags.ifPresent(b -> b.setHidden(true));
 
             if (entity.isSheared() || !(entity.getBreed() == 4)) {
                 wool_body.ifPresent(b -> b.setHidden(true));

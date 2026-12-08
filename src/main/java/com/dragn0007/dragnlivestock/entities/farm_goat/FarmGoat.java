@@ -1,7 +1,6 @@
 package com.dragn0007.dragnlivestock.entities.farm_goat;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
-import com.dragn0007.dragnlivestock.common.gui.OHorseMenu;
 import com.dragn0007.dragnlivestock.common.gui.OxMenu;
 import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.FarmGoatFollowCaravanGoal;
@@ -30,6 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -39,7 +39,6 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -70,11 +69,9 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-import java.util.Objects;
 import java.util.Random;
 
 public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
-
 	public static final EntityDimensions LONG_JUMPING_DIMENSIONS = EntityDimensions.scalable(0.9F, 1.3F).scale(0.7F);
 	public static final ImmutableList<SensorType<? extends Sensor<? super FarmGoat>>> SENSOR_TYPES = ImmutableList.of(SensorType.NEAREST_LIVING_ENTITIES, SensorType.NEAREST_PLAYERS, SensorType.NEAREST_ITEMS, SensorType.NEAREST_ADULT, SensorType.HURT_BY, SensorType.GOAT_TEMPTATIONS);
 	public static final ImmutableList<MemoryModuleType<?>> MEMORY_TYPES = ImmutableList.of(MemoryModuleType.LOOK_TARGET, MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES, MemoryModuleType.WALK_TARGET, MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE, MemoryModuleType.PATH, MemoryModuleType.ATE_RECENTLY, MemoryModuleType.BREED_TARGET, MemoryModuleType.LONG_JUMP_COOLDOWN_TICKS, MemoryModuleType.LONG_JUMP_MID_JUMP, MemoryModuleType.TEMPTING_PLAYER, MemoryModuleType.NEAREST_VISIBLE_ADULT, MemoryModuleType.TEMPTATION_COOLDOWN_TICKS, MemoryModuleType.IS_TEMPTED, MemoryModuleType.RAM_COOLDOWN_TICKS, MemoryModuleType.RAM_TARGET, MemoryModuleType.IS_PANICKING);
@@ -294,9 +291,6 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 		}
 	}
 
-	@Override
-	public boolean canWearArmor() {return false;}
-
 	public int replenishMilkCounter = 0;
 	public int regrowWoolCounter = 0;
 
@@ -447,6 +441,8 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 		DebugPackets.sendEntityBrain(this);
 	}
 
+	public EntityDimensions getDefaultDimensions(Pose pose) {return pose == Pose.LONG_JUMPING ? LONG_JUMPING_DIMENSIONS.scale(this.getAgeScale()) : super.getDefaultDimensions(pose);}
+
 	public static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(FarmGoat.class, EntityDataSerializers.INT);
 	public int getGender() {return this.entityData.get(GENDER);}
 	public void setGender(int gender) {this.entityData.set(GENDER, gender);}
@@ -512,9 +508,6 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 	public static final EntityDataAccessor<Integer> QUALITY = SynchedEntityData.defineId(FarmGoat.class, EntityDataSerializers.INT);
 	public int getQuality() {return this.entityData.get(QUALITY);}
 	public void setQuality(int i) {this.entityData.set(QUALITY, i);}
-
-	@Override
-	public int decorSlot() {return 1;}
 
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
@@ -733,12 +726,8 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 			}
 		}
 
-		if (kid.getQuality() > 100) {
-			kid.setQuality(100);
-		}
-
+		if (kid.getQuality() > 100) kid.setQuality(100);
 		kid.setGender(random.nextInt(Gender.values().length));
-
 		return kid;
 	}
 
@@ -930,11 +919,8 @@ public class FarmGoat extends AbstractOMount implements GeoEntity, Taggable {
 
 	@Override
 	public boolean canPerformRearing() {return false;}
-
-	@Override
-	public int getInventoryColumns() {
-		return this.hasChest() ? 6 : 0;
-	}
+	public boolean canWearArmor() {return false;}
+	public boolean canUseSlot(EquipmentSlot slot) {return false;}
 
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
