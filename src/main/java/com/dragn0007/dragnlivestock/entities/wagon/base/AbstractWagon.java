@@ -507,8 +507,7 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
-        if(owner != null)
-            tag.putUUID("owner", owner);
+        if(owner != null) tag.putUUID("owner", owner);
 
         ListTag animals = new ListTag();
 
@@ -519,7 +518,7 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
         }
 
         tag.put("animals", animals);
-        if (tag.contains("woodType")) {this.setWoodType(tag.getInt("woodType"));}
+        tag.putInt("woodType", this.getWoodType());
     }
 
     @Override
@@ -529,7 +528,7 @@ public abstract class AbstractWagon extends AbstractGeckolibVehicle {
             animalUuids[i] = NbtUtils.loadUUID(animals.get(i));
 
         if(tag.contains("owner")) owner = tag.getUUID("owner");
-        tag.putInt("woodType", this.getWoodType());
+        if (tag.contains("woodType")) {this.setWoodType(tag.getInt("woodType"));}
     }
 
     public float getHealth() {return entityData.get(DATA_HEALTH);}

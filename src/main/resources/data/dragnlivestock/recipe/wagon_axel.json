@@ -7,7 +7,8 @@
     "item": "dragnlivestock:wagon_wheel"
   },
   "result": {
-    "item": "dragnlivestock:wagon_axel"
+    "count": 1,
+    "id": "dragnlivestock:wagon_axel"
   },
   "template": {
     "tag": "dragnlivestock:crafting_metals"
