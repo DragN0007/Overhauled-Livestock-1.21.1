@@ -20,13 +20,20 @@ public class LOBlocks {
 
     public static final DeferredBlock<Block> ANIMAL_CRATE = registerBlockWithoutItem("animal_crate", AnimalCrate::new);
 
-    public static final DeferredBlock<Block> RAW_CHEESE = registerBlockWithoutItem("raw_cheese", RawCheese::new);
+    public static final DeferredBlock<Block> RAW_CHEESE = registerBlockWithoutItem("raw_cheese",
+            () -> new RawCheese(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().randomTicks()));
     public static final DeferredBlock<Block> CHEESE = registerBlockWithoutItem("cheese", AgedCheese::new);
-    public static final DeferredBlock<Block> RAW_SHEEP_CHEESE = registerBlockWithoutItem("raw_sheep_cheese", RawSheepCheese::new);
+
+    public static final DeferredBlock<Block> RAW_SHEEP_CHEESE = registerBlockWithoutItem("raw_sheep_cheese",
+            () -> new RawSheepCheese(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().randomTicks()));
     public static final DeferredBlock<Block> SHEEP_CHEESE = registerBlockWithoutItem("sheep_cheese", AgedCheese::new);
-    public static final DeferredBlock<Block> RAW_LLAMA_CHEESE = registerBlockWithoutItem("raw_llama_cheese", RawLlamaCheese::new);
+
+    public static final DeferredBlock<Block> RAW_LLAMA_CHEESE = registerBlockWithoutItem("raw_llama_cheese",
+            () -> new RawLlamaCheese(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().randomTicks()));
     public static final DeferredBlock<Block> LLAMA_CHEESE = registerBlockWithoutItem("llama_cheese", AgedCheese::new);
-    public static final DeferredBlock<Block> RAW_GOAT_CHEESE = registerBlockWithoutItem("raw_goat_cheese", RawGoatCheese::new);
+
+    public static final DeferredBlock<Block> RAW_GOAT_CHEESE = registerBlockWithoutItem("raw_goat_cheese",
+            () -> new RawGoatCheese(BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(0.2F).pushReaction(PushReaction.DESTROY).noOcclusion().randomTicks()));
     public static final DeferredBlock<Block> GOAT_CHEESE = registerBlockWithoutItem("goat_cheese", AgedCheese::new);
 
     public static final DeferredBlock<Block> RAW_BEEF_JERKY_HANGING = registerBlockWithoutItem("raw_beef_jerky_hanging",

@@ -1,5 +1,6 @@
 package com.dragn0007.dragnlivestock.blocks.custom;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -10,6 +11,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class AgedCheese extends Block {
+    public AgedCheese() {super(Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(0.1F).noOcclusion().pushReaction(PushReaction.IGNORE));}
+
     public VoxelShape getShape(BlockState state, BlockGetter blockReader, BlockPos pos, CollisionContext context) {
         return Block.box(2, 0, 2, 14, 6, 14);
     }
@@ -18,6 +21,4 @@ public class AgedCheese extends Block {
     public VoxelShape getCollisionShape(BlockState p_60572_, BlockGetter p_60573_, BlockPos p_60574_, CollisionContext p_60575_) {
         return super.getCollisionShape(p_60572_, p_60573_, p_60574_, p_60575_);
     }
-
-    public AgedCheese() {super(Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(0.1F).noOcclusion().pushReaction(PushReaction.IGNORE));}
 }

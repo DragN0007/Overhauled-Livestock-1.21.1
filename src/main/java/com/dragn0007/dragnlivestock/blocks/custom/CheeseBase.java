@@ -15,15 +15,18 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class CheeseBase extends HorizontalDirectionalBlock {
-    public static final IntegerProperty AGE_TIME = IntegerProperty.create("age_time", 0, 33);
+public abstract class CheeseBase extends HorizontalDirectionalBlock {
+    public static final IntegerProperty AGE_TIME = IntegerProperty.create("age_time", 0, 100);
     public IntegerProperty getAgeTimeProperty() {return AGE_TIME;}
-    public int getMaxAgeTime() {return 32;}
+    public int getMaxAgeTime() {return 101;}
     public int getAgeTime(BlockState state) {return state.getValue(this.getAgeTimeProperty());}
     public BlockState getStateForAgeTime(int i) {return this.defaultBlockState().setValue(this.getAgeTimeProperty(), Integer.valueOf(i));}
     public boolean isRandomlyTicking(BlockState state) {return true;}
     public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(AGE_TIME);}
+
     public CheeseBase() {super (Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(0.3F).noOcclusion().pushReaction(PushReaction.IGNORE));}
+
+    protected abstract MapCodec<? extends CheeseBase> codec();
 
     public VoxelShape getShape(BlockState state, BlockGetter blockReader, BlockPos pos, CollisionContext context) {
         return Block.box(2, 0, 2, 14, 6, 14);
@@ -42,7 +45,4 @@ public class CheeseBase extends HorizontalDirectionalBlock {
     public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
         return Block.canSupportCenter(pLevel, pPos.below(), Direction.UP);
     }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {return null;}
 }

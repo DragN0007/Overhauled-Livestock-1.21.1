@@ -1,5 +1,6 @@
 package com.dragn0007.dragnlivestock.blocks.custom;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -15,10 +16,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public abstract class JerkyBase extends HorizontalDirectionalBlock {
-    public static final IntegerProperty DRY_TIME = IntegerProperty.create("dry_time", 0, 33);
-
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final IntegerProperty DRY_TIME = IntegerProperty.create("dry_time", 0, 100);
     public IntegerProperty getDryTimeProperty() {return DRY_TIME;}
-    public int getMaxDryTime() {return 32;}
+    public int getMaxDryTime() {return 101;}
     public int getDryTime(BlockState state) {return state.getValue(this.getDryTimeProperty());}
     public BlockState getStateForDryTime(int i) {return this.defaultBlockState().setValue(this.getDryTimeProperty(), i);}
     public boolean isRandomlyTicking(BlockState state) {return true;}
@@ -38,7 +39,7 @@ public abstract class JerkyBase extends HorizontalDirectionalBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(DRY_TIME, 0));
     }
 
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    protected abstract MapCodec<? extends JerkyBase> codec();
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction face = context.getClickedFace();

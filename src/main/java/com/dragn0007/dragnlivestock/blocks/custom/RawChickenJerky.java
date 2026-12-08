@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -22,7 +23,7 @@ public class RawChickenJerky extends JerkyBase {
     public RawChickenJerky(Properties properties) {super(NORTH, EAST, SOUTH, WEST, properties);}
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {return CODEC;}
+    protected MapCodec<? extends JerkyBase> codec() {return CODEC;}
 
     public static final VoxelShape NORTH = Stream.of(Block.box(3, 0, 14, 13, 14, 16)).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
     public static final VoxelShape EAST = Stream.of(Block.box(0, 0, 3, 2, 14, 13)).reduce((v1, v2) -> Shapes.join(v1, v2,BooleanOp.OR)).get();
@@ -30,7 +31,7 @@ public class RawChickenJerky extends JerkyBase {
     public static final VoxelShape WEST = Stream.of(Block.box(14, 0, 3, 16, 14, 13)).reduce((v1, v2) -> Shapes.join(v1, v2,BooleanOp.OR)).get();
 
     @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource source) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource source) {
         if (!level.isAreaLoaded(pos, 1)) return;
         int i = this.getDryTime(state);
 
@@ -50,5 +51,4 @@ public class RawChickenJerky extends JerkyBase {
             level.setBlockAndUpdate(pos, state1);
         }
     }
-
 }

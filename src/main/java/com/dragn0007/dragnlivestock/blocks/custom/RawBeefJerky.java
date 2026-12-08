@@ -29,7 +29,7 @@ public class RawBeefJerky extends JerkyBase {
     public static final VoxelShape WEST = Stream.of(Block.box(14, 0, 3, 16, 14, 13)).reduce((v1, v2) -> Shapes.join(v1, v2,BooleanOp.OR)).get();
 
     @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource source) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource source) {
         if (!level.isAreaLoaded(pos, 1)) return;
         int i = this.getDryTime(state);
 
