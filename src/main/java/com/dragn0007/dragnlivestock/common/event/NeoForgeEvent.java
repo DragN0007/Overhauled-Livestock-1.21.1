@@ -65,9 +65,11 @@ public class NeoForgeEvent {
         BlockEntity blockEntity = event.getLevel().getBlockEntity(pos);
         if (blockEntity instanceof AnimalCrateBlockEntity crateBlockEntity) {
             ItemStack crateStack = new ItemStack(LOItems.ANIMAL_CRATE.get());
-            final var nbt = crateBlockEntity.getPersistentData();
+            final var nbt = crateBlockEntity.getAnimalNBT();
+            final var type = crateBlockEntity.getTypeNBT();
             if (crateBlockEntity.getAnimalNBT() != null && !crateBlockEntity.getAnimalNBT().toString().equalsIgnoreCase("") && !crateBlockEntity.getAnimalNBT().toString().isEmpty() && !crateBlockEntity.getAnimalNBT().toString().isBlank()) {
                 crateStack.set(LODataComponents.ANIMAL.get(), nbt);
+                crateStack.set(LODataComponents.ENTITY_TYPE.get(), type);
                 CustomData.update(DataComponents.CUSTOM_DATA, crateStack, compoundTag -> compoundTag.putBoolean(LivestockOverhaul.MODID + ":captured", true));
             }
             event.getLevel().addFreshEntity(new ItemEntity(event.getPlayer().level(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, crateStack));

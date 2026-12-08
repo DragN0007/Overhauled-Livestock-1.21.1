@@ -75,11 +75,13 @@ public class AnimalCrateItem extends ItemNameBlockItem {
          Level level = context.getLevel();
          ItemStack stack = context.getItemInHand();
          final var tag = stack.get(LODataComponents.ANIMAL);
+         final var type = stack.get(LODataComponents.ENTITY_TYPE);
          if (context.getPlayer().isCrouching())
             level.setBlock(blockpos, LOBlocks.ANIMAL_CRATE.get().defaultBlockState(), 2);
          if (context.getLevel().getBlockEntity(blockpos) instanceof AnimalCrateBlockEntity crateBlockEntity) {
             if (stack.getItem() instanceof AnimalCrateItem) {
                if (tag != null) crateBlockEntity.animal = tag;
+               if (type != null) crateBlockEntity.type = type;
                crateBlockEntity.setChanged();
             }
          }
@@ -150,11 +152,9 @@ public class AnimalCrateItem extends ItemNameBlockItem {
    }
 
    public static boolean release(BlockPos pos, Direction facing, Level level, ItemStack stack) { //modified; ported to 1.21.1 from 1.20.1
-      if (level.isClientSide)
-         return false;
+      if (level.isClientSide) return false;
       final var entityType = getType(stack);
-      if (entityType == null)
-         return false;
+      if (entityType == null) return false;
       final var entity = entityType.create(level);
       var tag = stack.get(LODataComponents.ANIMAL.get());
       if (entity != null && tag != null) {

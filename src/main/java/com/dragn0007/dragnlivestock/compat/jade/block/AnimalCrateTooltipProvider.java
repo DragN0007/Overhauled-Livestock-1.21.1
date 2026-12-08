@@ -16,7 +16,7 @@ public class AnimalCrateTooltipProvider implements IBlockComponentProvider {
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         if (accessor.getBlockEntity() instanceof AnimalCrateBlockEntity entity) {
             if (entity.getAnimalNBT() != null && !entity.getAnimalNBT().toString().equalsIgnoreCase("")) {
-                tooltip.add(Component.literal("Occupied. (" + ((CompoundTag) entity.getAnimalNBT()).get("Entity_Type") + ")"));
+                tooltip.add(Component.literal("Occupied. (" + entity.getTypeNBT() + ")"));
             } else {
                 tooltip.add(Component.literal("Empty."));
             }
