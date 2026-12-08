@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#neoforge:milk",
     "minecraft:milk_bucket",
     "dragnlivestock:sheep_milk_bucket",
     "dragnlivestock:llama_milk_bucket",
