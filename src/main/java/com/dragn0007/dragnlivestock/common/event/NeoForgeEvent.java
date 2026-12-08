@@ -144,25 +144,21 @@ public class NeoForgeEvent {
         Item item = stack.getItem();
         if (item instanceof MountRegistryItem && event.getTarget() instanceof AbstractOMount entity) {
             Player player = event.getEntity();
-            CompoundTag tag = stack.get(LODataComponents.MOUNT);
-            if (entity.getOwnerUUID() != player.getUUID()) {
-                String ownerUUID = tag.getString("ownerUUID");
-                if (!ownerUUID.isEmpty()) {
-                    String name = tag.getString("mount_name");
-                    tag.putString("mount_name", entity.getName().getString());
-                    tag.putBoolean("has_mount", true);
-                    tag.putString("ownerUUID", player.getUUID().toString());
-                    tag.putString("owner_name", player.getName().getString());
+            if (entity.getOwnerUUID() != player.getUUID() && MountRegistryItem.hasMount(stack)) {
+                final var ownerUUID = stack.get(LODataComponents.OWNER_UUID.get());
+                if (!ownerUUID.isEmpty() && entity.getUUID().toString() == stack.get(LODataComponents.MOUNT_UUID.get())) {
+                    final var name = stack.get(LODataComponents.MOUNT_NAME.get());
+                    stack.set(LODataComponents.MOUNT_NAME.get(), entity.getName().getString());
+                    stack.set(LODataComponents.MOUNT_UUID.get(), entity.getUUID().toString());
+                    stack.set(LODataComponents.OWNER_NAME.get(), player.getName().getString());
+                    stack.set(LODataComponents.OWNER_UUID.get(), player.getUUID().toString());
+                    CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(LivestockOverhaul.MODID + ":has_mount", true));
+
                     entity.setOwnerUUID(player.getUUID());
                     player.displayClientMessage(Component.translatable(name + " has been transferred to you!").withStyle(ChatFormatting.GOLD), true);
                     if (entity.getOwner() instanceof Player ownerPlayer)
                         ownerPlayer.displayClientMessage(Component.translatable(name + " has been transferred!").withStyle(ChatFormatting.GOLD), true);
                 }
-            } else {
-                tag.putString("mount_name", entity.getName().getString());
-                tag.putBoolean("has_mount", true);
-                tag.putString("ownerUUID", player.getUUID().toString());
-                tag.putString("owner_name", player.getName().getString());
             }
         }
     }

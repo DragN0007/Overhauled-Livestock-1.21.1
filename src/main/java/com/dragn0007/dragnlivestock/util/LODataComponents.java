@@ -19,10 +19,16 @@ public class LODataComponents {
             register("animal", builder -> builder.persistent(CompoundTag.CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> ENTITY_TYPE =
             register("entity_type", builder -> builder.persistent(ResourceLocation.CODEC));
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> MOUNT =
-            register("mount", builder -> builder.persistent(CompoundTag.CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WOOD_TYPE =
             register("wood_type", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> MOUNT_NAME =
+            register("mount_name", builder -> builder.persistent(ExtraCodecs.NON_EMPTY_STRING));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> MOUNT_UUID =
+            register("mount_uuid", builder -> builder.persistent(ExtraCodecs.NON_EMPTY_STRING));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> OWNER_NAME =
+            register("owner_name", builder -> builder.persistent(ExtraCodecs.NON_EMPTY_STRING));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> OWNER_UUID =
+            register("owner_uuid", builder -> builder.persistent(ExtraCodecs.NON_EMPTY_STRING));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return DATA_COMPONENT_TYPES.register(name, () -> builderOperator.apply(DataComponentType.builder()).build());

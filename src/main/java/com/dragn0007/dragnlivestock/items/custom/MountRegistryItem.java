@@ -1,8 +1,10 @@
 package com.dragn0007.dragnlivestock.items.custom;
 
+import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.util.LODataComponents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -13,44 +15,39 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 
 import java.util.List;
 
 public class MountRegistryItem extends Item {
    public MountRegistryItem() {super(new Properties().stacksTo(1).rarity(Rarity.RARE));}
 
+   public static boolean hasMount(ItemStack stack) {
+      return stack.get(LODataComponents.MOUNT_NAME.get()) != null && stack.get(LODataComponents.OWNER_NAME.get()) != null && stack.get(LODataComponents.OWNER_UUID.get()) != null;
+   }
+
    @Override
    public InteractionResult interactLivingEntity(ItemStack pStack, Player pPlayer, LivingEntity pInteractionTarget, InteractionHand pUsedHand) {
       ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-      CompoundTag tag = stack.get(LODataComponents.MOUNT);
-      String name = tag.getString("mount_name");
-      tag.putString("mount_name", name);
-      boolean hasMount = tag.getBoolean("has_mount");
-      tag.putBoolean("has_mount", hasMount);
-      String ownerUUID = tag.getString("ownerUUID");
-      tag.putString("ownerUUID", ownerUUID);
-      String owner_name = tag.getString("owner_name");
-      tag.putString("owner_name", owner_name);
-
-      if (pInteractionTarget instanceof AbstractOMount entity && entity.getOwner() == pPlayer && !hasMount) {
-         tag.putString("mount_name", entity.getName().getString());
-         tag.putBoolean("has_mount", true);
-         tag.putString("ownerUUID", pPlayer.getUUID().toString());
-         tag.putString("owner_name", pPlayer.getName().getString());
+      if (pInteractionTarget instanceof AbstractOMount entity && entity.getOwner() == pPlayer) {
+         final var name = stack.get(LODataComponents.MOUNT_NAME.get());
+         stack.set(LODataComponents.MOUNT_NAME.get(), entity.getName().getString());
+         stack.set(LODataComponents.MOUNT_UUID.get(), entity.getUUID().toString());
+         stack.set(LODataComponents.OWNER_NAME.get(), pPlayer.getName().getString());
+         stack.set(LODataComponents.OWNER_UUID.get(), pPlayer.getUUID().toString());
+         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(LivestockOverhaul.MODID + ":has_mount", true));
          pPlayer.displayClientMessage(Component.translatable(name + " has been registered in your name!").withStyle(ChatFormatting.GOLD), true);
       }
-
       return super.interactLivingEntity(pStack, pPlayer, pInteractionTarget, pUsedHand);
    }
 
    @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag tooltipFlag) {
-      CompoundTag tag = stack.get(LODataComponents.MOUNT);
-      if (tag != null && tag.contains("mount_name") && tag.contains("owner_name")) {
-         String name = tag.getString("mount_name");
-         String owner_name = tag.getString("owner_name");
+       if (hasMount(stack)) {
+         final var name = stack.get(LODataComponents.MOUNT_NAME.get());
+         final var ownerName = stack.get(LODataComponents.OWNER_NAME.get());
          pTooltipComponents.add(Component.translatable(name).withStyle(ChatFormatting.GOLD));
-         pTooltipComponents.add(Component.translatable(owner_name).withStyle(ChatFormatting.GRAY));
+         pTooltipComponents.add(Component.translatable(ownerName).withStyle(ChatFormatting.GRAY));
       } else {
          pTooltipComponents.add(Component.literal("No mount registered.").withStyle(ChatFormatting.GRAY));
       }
