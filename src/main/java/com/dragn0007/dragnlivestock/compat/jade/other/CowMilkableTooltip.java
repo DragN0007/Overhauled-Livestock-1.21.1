@@ -2,6 +2,7 @@ package com.dragn0007.dragnlivestock.compat.jade.other;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
 import com.dragn0007.dragnlivestock.entities.cow.OCow;
+import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,7 @@ public class CowMilkableTooltip implements IEntityComponentProvider {
     @Override
     public void appendTooltip(ITooltip tooltip, EntityAccessor entityAccessor, IPluginConfig iPluginConfig) {
         if (LivestockOverhaulCommonConfig.QUALITY.get()) {
-            if (entityAccessor.getEntity() instanceof OCow animal) {
+            if (entityAccessor.getEntity() instanceof OCow animal && entityAccessor.getEntity().getClass() == OCow.class) {
                 if (!animal.wasMilked() && !animal.isMale() && !animal.isBaby()) {
                     tooltip.add(Component.translatable("tooltip.dragnlivestock.milk_ready.tooltip").withStyle(ChatFormatting.GREEN));
                 }
