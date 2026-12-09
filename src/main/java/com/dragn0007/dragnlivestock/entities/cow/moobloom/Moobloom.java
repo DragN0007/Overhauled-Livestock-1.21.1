@@ -105,8 +105,7 @@ public class Moobloom extends OCow implements GeoEntity {
 
         if (itemStack.is(Items.BOWL) && !this.isBaby()) {
             if (!wasMilked() || replenishMilkCounter >= LivestockOverhaulCommonConfig.DAIRY_MILKING_COOLDOWN.get() && this.isDairyBreed() &&
-                    (!LivestockOverhaulCommonConfig.GENDERS_AFFECT_BIPRODUCTS.get() ||
-                            (LivestockOverhaulCommonConfig.GENDERS_AFFECT_BIPRODUCTS.get() && this.isFemale()))) {
+                    (!LivestockOverhaulCommonConfig.GENDERS_AFFECT_BIPRODUCTS.get() || (LivestockOverhaulCommonConfig.GENDERS_AFFECT_BIPRODUCTS.get() && this.isFemale()))) {
                 if (this.getPlantType() > 12) {
                     player.playSound(SoundEvents.MOOSHROOM_MILK, 1.0F, 1.0F);
                     ItemStack milkStack = ItemUtils.createFilledResult(itemStack, player, this.getMilkItem().getDefaultInstance());

@@ -917,6 +917,7 @@
   "config.jade.plugin_dragnlivestock.rabbit_quality": "Display Animal Info: Rabbit Quality",
   "config.jade.plugin_dragnlivestock.sheep_quality": "Display Animal Info: Sheep Quality",
   "config.jade.plugin_dragnlivestock.cow_milkable": "Display Animal Info: Cow Milkable",
+  "config.jade.plugin_dragnlivestock.moobloom_milkable": "Display Animal Info: Moobloom Milkable",
   "config.jade.plugin_dragnlivestock.goat_milkable": "Display Animal Info: Goat Milkable",
   "config.jade.plugin_dragnlivestock.farm_goat_milkable": "Display Animal Info: Farm Goat Milkable",
   "config.jade.plugin_dragnlivestock.llama_milkable": "Display Animal Info: Llama Milkable",
