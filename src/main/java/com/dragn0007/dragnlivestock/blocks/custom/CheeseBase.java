@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public abstract class CheeseBase extends HorizontalDirectionalBlock {
     public static final IntegerProperty AGE_TIME = IntegerProperty.create("age_time", 0, 100);
     public IntegerProperty getAgeTimeProperty() {return AGE_TIME;}
-    public int getMaxAgeTime() {return 101;}
+    public int getMaxAgeTime() {return 100;}
     public int getAgeTime(BlockState state) {return state.getValue(this.getAgeTimeProperty());}
     public BlockState getStateForAgeTime(int i) {return this.defaultBlockState().setValue(this.getAgeTimeProperty(), Integer.valueOf(i));}
     public boolean isRandomlyTicking(BlockState state) {return true;}

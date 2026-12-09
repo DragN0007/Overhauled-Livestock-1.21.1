@@ -19,7 +19,7 @@ public abstract class JerkyBase extends HorizontalDirectionalBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty DRY_TIME = IntegerProperty.create("dry_time", 0, 100);
     public IntegerProperty getDryTimeProperty() {return DRY_TIME;}
-    public int getMaxDryTime() {return 101;}
+    public int getMaxDryTime() {return 100;}
     public int getDryTime(BlockState state) {return state.getValue(this.getDryTimeProperty());}
     public BlockState getStateForDryTime(int i) {return this.defaultBlockState().setValue(this.getDryTimeProperty(), i);}
     public boolean isRandomlyTicking(BlockState state) {return true;}
