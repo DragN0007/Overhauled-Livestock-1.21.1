@@ -1180,7 +1180,7 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		if (this.isNormalBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(1.0F);
 		if (this.isMeatBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(1.05F);
 		if (this.isDairyBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(0.98F);
-		if (this.isMiniBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(0.7F);
+		if (this.isMiniBreed()) this.getAttribute(Attributes.SCALE).setBaseValue(0.75F);
 		if (this.getBreed() == 10) this.getAttribute(Attributes.SCALE).setBaseValue(1.1F);
 	}
 

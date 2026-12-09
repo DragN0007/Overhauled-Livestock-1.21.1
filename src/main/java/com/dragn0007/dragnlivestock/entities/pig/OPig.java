@@ -572,7 +572,7 @@ public class OPig extends Animal implements GeoEntity, Taggable {
 	public void scaleByBreed() {
 		if (this.getBreed() == 2) this.getAttribute(Attributes.SCALE).setBaseValue(0.9F);
 		if (this.getBreed() == 3) this.getAttribute(Attributes.SCALE).setBaseValue(1.0F);
-		if (this.getBreed() == 4) this.getAttribute(Attributes.SCALE).setBaseValue(1.2F);
+		if (this.getBreed() == 4) this.getAttribute(Attributes.SCALE).setBaseValue(1.1F);
 		if (this.getBreed() == 5) this.getAttribute(Attributes.SCALE).setBaseValue(1.0F);
 	}
 
