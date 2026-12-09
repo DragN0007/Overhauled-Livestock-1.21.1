@@ -55,9 +55,7 @@ import com.dragn0007.dragnlivestock.entities.util.marking_layer.BovineMarkingOve
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineEyeColorOverlay;
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineMarkingOverlay;
 import com.dragn0007.dragnlivestock.items.LOItems;
-import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;

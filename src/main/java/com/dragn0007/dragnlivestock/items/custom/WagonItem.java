@@ -2,11 +2,9 @@ package com.dragn0007.dragnlivestock.items.custom;
 
 import com.dragn0007.dragnlivestock.client.WagonItemRenderer;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon;
-import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon.Type;
 import com.dragn0007.dragnlivestock.util.LODataComponents;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;

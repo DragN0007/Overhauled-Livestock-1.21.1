@@ -1,17 +1,12 @@
 package com.dragn0007.dragnlivestock.blocks.custom;
 
 import com.dragn0007.dragnlivestock.blocks.LOBlockEntities;
-import com.dragn0007.dragnlivestock.util.LODataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
 public class AnimalCrateBlockEntity extends BlockEntity {
     public CompoundTag animal;

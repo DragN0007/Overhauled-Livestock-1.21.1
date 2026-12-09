@@ -1,8 +1,6 @@
 package com.dragn0007.dragnlivestock.client.event;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;

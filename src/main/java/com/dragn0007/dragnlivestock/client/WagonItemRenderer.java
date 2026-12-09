@@ -1,13 +1,11 @@
 package com.dragn0007.dragnlivestock.client;
 
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon;
-import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractWagon.Type;
 import com.dragn0007.dragnlivestock.util.LODataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;

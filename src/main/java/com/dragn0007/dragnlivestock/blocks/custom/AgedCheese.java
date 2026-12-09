@@ -1,6 +1,5 @@
 package com.dragn0007.dragnlivestock.blocks.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
