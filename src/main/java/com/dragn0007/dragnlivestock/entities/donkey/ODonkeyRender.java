@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
@@ -53,25 +54,17 @@ public class ODonkeyRender extends GeoEntityRenderer<ODonkey> {
         if (atCullDistance) return;
 
         if (!animatable.isBaby()) {
-            if (animatable.hasChest()) {
-                saddlebags.ifPresent(b -> b.setHidden(false));
-            } else {
-                saddlebags.ifPresent(b -> b.setHidden(true));
-            }
+            if (animatable.hasChest()) saddlebags.ifPresent(b -> b.setHidden(false));
+            else saddlebags.ifPresent(b -> b.setHidden(true));
 
             if (animatable.isSaddled()) {
                 saddle.ifPresent(b -> b.setHidden(false));
-                reins.ifPresent(b -> b.setHidden(false));
             } else {
                 saddle.ifPresent(b -> b.setHidden(true));
-                reins.ifPresent(b -> b.setHidden(true));
             }
 
-            if (animatable.isWearingPullingHarness()) {
-                wagon_harness.ifPresent(b -> b.setHidden(false));
-            } else {
-                wagon_harness.ifPresent(b -> b.setHidden(true));
-            }
+            if (animatable.isWearingPullingHarness()) wagon_harness.ifPresent(b -> b.setHidden(false));
+            else wagon_harness.ifPresent(b -> b.setHidden(true));
 
             if (!animatable.getArmor().isEmpty() || !animatable.getDecorItem().isEmpty()) {
                 body_armor.ifPresent(b -> b.setHidden(false));
@@ -80,6 +73,11 @@ public class ODonkeyRender extends GeoEntityRenderer<ODonkey> {
                 body_armor.ifPresent(b -> b.setHidden(true));
                 neck_armor.ifPresent(b -> b.setHidden(true));
             }
+
+            if (animatable.isSaddled() || !animatable.getDecorItem().isEmpty() || animatable.getBodyArmorItem().getItem() != Items.AIR)
+                reins.ifPresent(b -> b.setHidden(false));
+            else
+                reins.ifPresent(b -> b.setHidden(true));
         } else {
             saddlebags.ifPresent(b -> b.setHidden(true));
             saddle.ifPresent(b -> b.setHidden(true));
