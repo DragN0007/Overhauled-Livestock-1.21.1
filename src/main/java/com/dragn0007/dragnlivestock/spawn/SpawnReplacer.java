@@ -50,6 +50,8 @@ import com.dragn0007.dragnlivestock.entities.sheep.OSheep;
 import com.dragn0007.dragnlivestock.entities.sheep.OSheepModel;
 import com.dragn0007.dragnlivestock.entities.sheep.OSheepRenderLayer;
 import com.dragn0007.dragnlivestock.entities.sheep.SheepBreeds;
+import com.dragn0007.dragnlivestock.entities.unicorn.Unicorn;
+import com.dragn0007.dragnlivestock.entities.unicorn.UnicornBodyLayer;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.BovineMarkingOverlay;
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineEyeColorOverlay;
@@ -60,6 +62,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -69,6 +72,8 @@ import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.animal.horse.*;
+import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -223,29 +228,6 @@ public class SpawnReplacer {
                             do oHorse.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
                             while (oHorse.getEyeVariant() == 10);
                         }
-
-//                        if (LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWNS.get() && random.nextDouble() <= LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWN_PERCENT.get()) {
-//                            if (!(oHorse.level().getServer()).isSingleplayer()) {
-//                                int id = oHorse.getId();
-//                                String folderName = "base_colors/horse";
-//                                boolean useServerCoats = false;
-//                                if (oHorse.level().getServer() instanceof DedicatedServer dedicatedServer) {
-//                                    MinecraftServer.ServerResourcePackInfo serverResourcePackInfo = dedicatedServer.getProperties().serverResourcePackInfo.orElse(null);
-//                                    if (serverResourcePackInfo != null) {
-//                                        useServerCoats = !serverResourcePackInfo.url().isEmpty();
-//                                    }
-//                                }
-//                                LONetwork.INSTANCE.send(PacketDistributor.TRACKING_ENTITY.with(() -> oHorse), new LONetwork.TextureRequest(id, folderName, useServerCoats));
-//                            } else {
-//                                oHorse.setVariantTexture(String.valueOf(LOUtils.getRandomClientCoat("base_colors/horse")));
-//                                oHorse.setOverlayVariantTexture(String.valueOf(LOUtils.getRandomClientPattern("pattern_overlays/horse")));
-//                            }
-//
-//                            if (oHorse.getTextureResource().contains("missingno"))
-//                                oHorse.setVariantTexture(OHorseModel.Variant.variantFromOrdinal(oHorse.getVariant()).resourceLocation.toString());
-//                            if (oHorse.getOverlayLocation().contains("missingno"))
-//                                oHorse.setOverlayVariantTexture(EquineMarkingOverlay.overlayFromOrdinal(oHorse.getOverlayVariant()).resourceLocation.toString());
-//                        }
 
                         //discard vanilla horse once it's been successfully replaced on client and server
                         if (level.isClientSide) animal.remove(Entity.RemovalReason.DISCARDED);
@@ -959,107 +941,107 @@ public class SpawnReplacer {
             }
 
             //Unicorn
-//        Unicorn unicorn = EntityTypes.UNICORN_ENTITY.get().create(level);
-//        if (LivestockOverhaulCommonConfig.SPAWN_UNICORNS.get()) {
-//            if (eventEntity.getClass() == Rabbit.class && random.nextDouble() < 0.0012 && level.isDay() && level.getBiome(eventEntity.blockPosition()).is(Tags.Biomes.IS_PLAINS)) {
-//                Rabbit animal = (Rabbit) eventEntity;
-//                if (unicorn != null) {
-//                    unicorn.copyPosition(animal);
-//                    unicorn.setGender(random.nextInt(Unicorn.Gender.values().length));
-//                    unicorn.setSpecies(0);
-//                    unicorn.randomizeUnicornAttributes();
-//
-//                    if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
-//                        unicorn.setColorByBreed();
-//                        unicorn.setMarkingByBreed();
-//                        unicorn.setHornByBreed();
-//                    } else {
-//                        unicorn.setVariant(random.nextInt(OHorseModel.Variant.values().length));
-//                        unicorn.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
-//                        unicorn.setHornVariant(random.nextInt(UnicornBodyLayer.HornType.values().length));
-//                    }
-//
-//                    if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
-//                        unicorn.setEyeColorByChance();
-//                    } else {
-//                        unicorn.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
-//                    }
-//
-//                    unicorn.setManeType(1 + random.nextInt(4));
-//                    level.addFreshEntity(unicorn);
-//                    animal.remove(Entity.RemovalReason.DISCARDED);
-//                    if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
-//                        LivestockOverhaul.LOGGER.debug("Added a unicorn at: " + unicorn.getOnPos());
-//                    event.setCanceled(true);
-//                }
-//            }
-//
-//            if (eventEntity.getClass() == PiglinBrute.class && random.nextDouble() < 0.007) {
-//                PiglinBrute animal = (PiglinBrute) eventEntity;
-//                if (unicorn != null) {
-//                    unicorn.copyPosition(animal);
-//                    unicorn.setGender(random.nextInt(Unicorn.Gender.values().length));
-//                    unicorn.setSpecies(1);
-//                    unicorn.randomizeUnicornAttributes();
-//
-//                    if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
-//                        unicorn.setColorByBreed();
-//                        unicorn.setMarkingByBreed();
-//                        unicorn.setHornByBreed();
-//                    } else {
-//                        unicorn.setVariant(random.nextInt(OHorseModel.Variant.values().length));
-//                        unicorn.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
-//                        unicorn.setHornVariant(random.nextInt(UnicornBodyLayer.HornType.values().length));
-//                    }
-//
-//                    if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
-//                        unicorn.setEyeColorByChance();
-//                    } else {
-//                        unicorn.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
-//                    }
-//
-//                    unicorn.setManeType(1 + random.nextInt(4));
-//                    level.addFreshEntity(unicorn);
-//                    animal.remove(Entity.RemovalReason.DISCARDED);
-//                    if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
-//                        LivestockOverhaul.LOGGER.debug("Added a unicorn at: " + unicorn.getOnPos());
-//                    event.setCanceled(true);
-//                }
-//            }
-//
-//            if (eventEntity.getClass() == EnderMan.class && random.nextDouble() < 0.002 && level.getBiome(eventEntity.blockPosition()).is(BiomeTags.IS_END)) {
-//                EnderMan animal = (EnderMan) eventEntity;
-//                if (unicorn != null) {
-//                    unicorn.copyPosition(animal);
-//                    unicorn.setGender(random.nextInt(Unicorn.Gender.values().length));
-//                    unicorn.setSpecies(2);
-//                    unicorn.randomizeUnicornAttributes();
-//
-//                    if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
-//                        unicorn.setColorByBreed();
-//                        unicorn.setMarkingByBreed();
-//                        unicorn.setHornByBreed();
-//                    } else {
-//                        unicorn.setVariant(random.nextInt(OHorseModel.Variant.values().length));
-//                        unicorn.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
-//                        unicorn.setHornVariant(random.nextInt(UnicornBodyLayer.HornType.values().length));
-//                    }
-//
-//                    if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
-//                        unicorn.setEyeColorByChance();
-//                    } else {
-//                        unicorn.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
-//                    }
-//
-//                    unicorn.setManeType(1 + random.nextInt(4));
-//                    level.addFreshEntity(unicorn);
-//                    animal.remove(Entity.RemovalReason.DISCARDED);
-//                    if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
-//                        LivestockOverhaul.LOGGER.debug("Added a unicorn at: " + unicorn.getOnPos());
-//                    event.setCanceled(true);
-//                }
-//            }
-//        }
+        Unicorn unicorn = EntityTypes.UNICORN_ENTITY.get().create(level);
+        if (LivestockOverhaulCommonConfig.SPAWN_UNICORNS.get()) {
+            if (eventEntity.getClass() == Rabbit.class && random.nextDouble() < 0.0012 && level.isDay() && level.getBiome(eventEntity.blockPosition()).is(Tags.Biomes.IS_PLAINS)) {
+                Rabbit animal = (Rabbit) eventEntity;
+                if (unicorn != null) {
+                    unicorn.copyPosition(animal);
+                    unicorn.setGender(random.nextInt(Unicorn.Gender.values().length));
+                    unicorn.setSpecies(0);
+                    unicorn.randomizeUnicornAttributes();
+
+                    if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
+                        unicorn.setColorByBreed();
+                        unicorn.setMarkingByBreed();
+                        unicorn.setHornByBreed();
+                    } else {
+                        unicorn.setVariant(random.nextInt(OHorseModel.Variant.values().length));
+                        unicorn.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
+                        unicorn.setHornVariant(random.nextInt(UnicornBodyLayer.HornType.values().length));
+                    }
+
+                    if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
+                        unicorn.setEyeColorByChance();
+                    } else {
+                        unicorn.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
+                    }
+
+                    unicorn.setManeType(1 + random.nextInt(4));
+                    level.addFreshEntity(unicorn);
+                    animal.remove(Entity.RemovalReason.DISCARDED);
+                    if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
+                        LivestockOverhaul.LOGGER.debug("Added a unicorn at: " + unicorn.getOnPos());
+                    event.setCanceled(true);
+                }
+            }
+
+            if (eventEntity.getClass() == PiglinBrute.class && random.nextDouble() < 0.007) {
+                PiglinBrute animal = (PiglinBrute) eventEntity;
+                if (unicorn != null) {
+                    unicorn.copyPosition(animal);
+                    unicorn.setGender(random.nextInt(Unicorn.Gender.values().length));
+                    unicorn.setSpecies(1);
+                    unicorn.randomizeUnicornAttributes();
+
+                    if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
+                        unicorn.setColorByBreed();
+                        unicorn.setMarkingByBreed();
+                        unicorn.setHornByBreed();
+                    } else {
+                        unicorn.setVariant(random.nextInt(OHorseModel.Variant.values().length));
+                        unicorn.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
+                        unicorn.setHornVariant(random.nextInt(UnicornBodyLayer.HornType.values().length));
+                    }
+
+                    if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
+                        unicorn.setEyeColorByChance();
+                    } else {
+                        unicorn.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
+                    }
+
+                    unicorn.setManeType(1 + random.nextInt(4));
+                    level.addFreshEntity(unicorn);
+                    animal.remove(Entity.RemovalReason.DISCARDED);
+                    if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
+                        LivestockOverhaul.LOGGER.debug("Added a unicorn at: " + unicorn.getOnPos());
+                    event.setCanceled(true);
+                }
+            }
+
+            if (eventEntity.getClass() == EnderMan.class && random.nextDouble() < 0.002 && level.getBiome(eventEntity.blockPosition()).is(BiomeTags.IS_END)) {
+                EnderMan animal = (EnderMan) eventEntity;
+                if (unicorn != null) {
+                    unicorn.copyPosition(animal);
+                    unicorn.setGender(random.nextInt(Unicorn.Gender.values().length));
+                    unicorn.setSpecies(2);
+                    unicorn.randomizeUnicornAttributes();
+
+                    if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
+                        unicorn.setColorByBreed();
+                        unicorn.setMarkingByBreed();
+                        unicorn.setHornByBreed();
+                    } else {
+                        unicorn.setVariant(random.nextInt(OHorseModel.Variant.values().length));
+                        unicorn.setOverlayVariant(random.nextInt(EquineMarkingOverlay.values().length));
+                        unicorn.setHornVariant(random.nextInt(UnicornBodyLayer.HornType.values().length));
+                    }
+
+                    if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
+                        unicorn.setEyeColorByChance();
+                    } else {
+                        unicorn.setEyeVariant(random.nextInt(EquineEyeColorOverlay.values().length));
+                    }
+
+                    unicorn.setManeType(1 + random.nextInt(4));
+                    level.addFreshEntity(unicorn);
+                    animal.remove(Entity.RemovalReason.DISCARDED);
+                    if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
+                        LivestockOverhaul.LOGGER.debug("Added a unicorn at: " + unicorn.getOnPos());
+                    event.setCanceled(true);
+                }
+            }
+        }
         }
         
         //FAILSAFE O-to-Vanilla Converter

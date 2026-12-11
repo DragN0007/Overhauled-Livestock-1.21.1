@@ -81,6 +81,7 @@ public class LivestockOverhaulCommonConfig {
     public static final ModConfigSpec.BooleanValue ALLOW_CRATE_PLACING;
     public static final ModConfigSpec.BooleanValue DYNAMIC_RESOURCE_SPAWNS;
     public static final ModConfigSpec.ConfigValue<Double> DYNAMIC_RESOURCE_SPAWN_PERCENT;
+    public static final ModConfigSpec.ConfigValue<Double> DYNAMIC_RESOURCE_PATTERN_SPAWN_PERCENT;
     public static final ModConfigSpec.BooleanValue CREATIVE_BRANDING;
     public static final ModConfigSpec.BooleanValue CREATIVE_SNIPPING;
     public static final ModConfigSpec.BooleanValue QUALITY;
@@ -335,6 +336,8 @@ public class LivestockOverhaulCommonConfig {
                 .define("Naturally-Spawning Coats & Patterns", true);
         DYNAMIC_RESOURCE_SPAWN_PERCENT = BUILDER.comment("Chance of a Dynamic Resource coat or pattern spawning naturally. Default is 0.10 (10%).")
                 .define("Natural Coat Chance", 0.10);
+        DYNAMIC_RESOURCE_PATTERN_SPAWN_PERCENT = BUILDER.comment("Chance of a Dynamic Resource pattern spawning naturally. Default is 0.10 (10%).")
+                .define("Natural Pattern Chance", 0.10);
         BUILDER.pop();
 
         BUILDER.push("Wagons");

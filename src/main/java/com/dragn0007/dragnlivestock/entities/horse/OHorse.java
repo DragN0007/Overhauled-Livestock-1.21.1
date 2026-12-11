@@ -14,9 +14,7 @@ import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineEyeColorOv
 import com.dragn0007.dragnlivestock.entities.util.marking_layer.EquineMarkingOverlay;
 import com.dragn0007.dragnlivestock.items.LOItems;
 import com.dragn0007.dragnlivestock.items.custom.LightHorseArmorItem;
-import com.dragn0007.dragnlivestock.util.LOTags;
-import com.dragn0007.dragnlivestock.util.LivestockOverhaulClientConfig;
-import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
+import com.dragn0007.dragnlivestock.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +26,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -58,6 +58,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.network.PacketDistributor;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -865,11 +866,8 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 			this.setFeathering(random.nextInt(Feathering.values().length));
 		}
 
-		if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) {
-			this.setEyeColorByChance();
-		} else {
-			this.setEyeVariant(random.nextInt(EquineMarkingOverlay.values().length));
-		}
+		if (LivestockOverhaulCommonConfig.EYES_BY_COLOR.get()) this.setEyeColorByChance();
+		else this.setEyeVariant(random.nextInt(EquineMarkingOverlay.values().length));
 
 		this.setManeType(this.getRandom().nextInt(1,3));
 		this.setTailType(this.getRandom().nextInt(1,3));
@@ -1797,6 +1795,40 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 				ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath("create", "superglue");
 				Item createSuperglue = BuiltInRegistries.ITEM.get(resourceLocation);
 				if (random.nextDouble() < 0.25) this.spawnAtLocation(createSuperglue.getDefaultInstance());
+			}
+		}
+	}
+
+	@Override
+	public void onAddedToLevel() {
+		super.onAddedToLevel();
+		if(!this.level().isClientSide() && LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWNS.get()) {
+			int id = this.getId();
+
+			if (random.nextDouble() <= LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWN_PERCENT.get()) {
+				if (!this.level().isClientSide()) {
+					String coatDirectory = "base_colors/horse";
+					if (this.getServer() instanceof DedicatedServer dedicatedServer) {
+						MinecraftServer.ServerResourcePackInfo serverResourcePackInfo = dedicatedServer.getProperties().serverResourcePackInfo.orElse(null);
+						if (serverResourcePackInfo != null)
+							PacketDistributor.sendToPlayersTrackingEntity(this, new LONetwork.TextureRequest(id, coatDirectory, true));
+					} else {
+						this.setVariantTexture(LOUtils.getRandomClientCoat(coatDirectory).toString());
+					}
+				}
+			}
+
+			if (random.nextDouble() <= LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_PATTERN_SPAWN_PERCENT.get()) {
+				if (!this.level().isClientSide()) {
+					String patternDirectory = "pattern_overlays/horse";
+					if (this.getServer() instanceof DedicatedServer dedicatedServer) {
+						MinecraftServer.ServerResourcePackInfo serverResourcePackInfo = dedicatedServer.getProperties().serverResourcePackInfo.orElse(null);
+						if (serverResourcePackInfo != null)
+							PacketDistributor.sendToPlayersTrackingEntity(this, new LONetwork.TextureRequest(id, patternDirectory, true));
+					} else {
+						this.setOverlayVariantTexture(LOUtils.getRandomClientCoat(patternDirectory).toString());
+					}
+				}
 			}
 		}
 	}

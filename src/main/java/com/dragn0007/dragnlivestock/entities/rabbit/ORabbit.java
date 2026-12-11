@@ -5,7 +5,9 @@ import com.dragn0007.dragnlivestock.entities.EntityTypes;
 import com.dragn0007.dragnlivestock.entities.ai.OAvoidEntityGoal;
 import com.dragn0007.dragnlivestock.entities.util.LOAnims;
 import com.dragn0007.dragnlivestock.items.LOItems;
+import com.dragn0007.dragnlivestock.util.LONetwork;
 import com.dragn0007.dragnlivestock.util.LOTags;
+import com.dragn0007.dragnlivestock.util.LOUtils;
 import com.dragn0007.dragnlivestock.util.LivestockOverhaulCommonConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -45,6 +49,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.network.PacketDistributor;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -773,4 +778,37 @@ public class ORabbit extends TamableAnimal implements GeoEntity {
 		else if (random.nextDouble() > 0.01) this.setBreed(0);
 	}
 
+	@Override
+	public void onAddedToLevel() {
+		super.onAddedToLevel();
+		if(!this.level().isClientSide() && LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWNS.get()) {
+			int id = this.getId();
+
+			if (random.nextDouble() <= LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWN_PERCENT.get()) {
+				if (!this.level().isClientSide()) {
+					String coatDirectory = "base_colors/horse";
+					if (this.getServer() instanceof DedicatedServer dedicatedServer) {
+						MinecraftServer.ServerResourcePackInfo serverResourcePackInfo = dedicatedServer.getProperties().serverResourcePackInfo.orElse(null);
+						if (serverResourcePackInfo != null)
+							PacketDistributor.sendToPlayersTrackingEntity(this, new LONetwork.TextureRequest(id, coatDirectory, true));
+					} else {
+						this.setVariantTexture(LOUtils.getRandomClientCoat(coatDirectory).toString());
+					}
+				}
+			}
+
+			if (random.nextDouble() <= LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_PATTERN_SPAWN_PERCENT.get()) {
+				if (!this.level().isClientSide()) {
+					String patternDirectory = "pattern_overlays/horse";
+					if (this.getServer() instanceof DedicatedServer dedicatedServer) {
+						MinecraftServer.ServerResourcePackInfo serverResourcePackInfo = dedicatedServer.getProperties().serverResourcePackInfo.orElse(null);
+						if (serverResourcePackInfo != null)
+							PacketDistributor.sendToPlayersTrackingEntity(this, new LONetwork.TextureRequest(id, patternDirectory, true));
+					} else {
+						this.setOverlayVariantTexture(LOUtils.getRandomClientCoat(patternDirectory).toString());
+					}
+				}
+			}
+		}
+	}
 }

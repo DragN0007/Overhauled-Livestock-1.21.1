@@ -1,10 +1,14 @@
 package com.dragn0007.dragnlivestock.util;
 
 import com.dragn0007.dragnlivestock.LivestockOverhaul;
+import com.dragn0007.dragnlivestock.entities.horse.OHorse;
 import com.dragn0007.dragnlivestock.entities.util.AbstractOMount;
 import com.dragn0007.dragnlivestock.entities.wagon.Mower;
 import com.dragn0007.dragnlivestock.entities.wagon.Plow;
 import com.dragn0007.dragnlivestock.entities.wagon.base.AbstractGeckolibVehicle;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -12,6 +16,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -127,80 +133,75 @@ public class LONetwork {
         }
     }
 
-//
-//    public static class ApplyTexture {
-//        public final int id;
-//        public final ResourceLocation coat;
-//
-//        public ApplyTexture(int id, ResourceLocation coat) {
-//            this.id = id;
-//            this.coat = coat;
-//        }
-//
-//        public static void encode(ApplyTexture msg, FriendlyByteBuf buf) {
-//            buf.writeInt(msg.id);
-//            buf.writeResourceLocation(msg.coat);
-//        }
-//
-//        public static ApplyTexture decode(FriendlyByteBuf buf) {
-//            int id = buf.readInt();
-//            ResourceLocation coat = buf.readResourceLocation();
-//
-//            return new ApplyTexture(id, coat);
-//        }
-//
-//        public static void handle(ApplyTexture msg, Supplier<NetworkEvent.Context> contextSupplier) {
-//            NetworkEvent.Context ctx = contextSupplier.get();
-//            ctx.enqueueWork(() -> {
-//                ServerPlayer serverPlayer = ctx.getSender();
-//                if(serverPlayer != null) {
-//                    Entity entity = serverPlayer.level().getEntity(msg.id);
-//                    if(entity instanceof OHorse abstractSteed) {
-//                        abstractSteed.setVariantTexture(String.valueOf(msg.coat));
-//                    }
-//                }
-//            });
-//            ctx.setPacketHandled(true);
-//        }
-//    }
-//
-//    public static class TextureRequest {
-//        public final int id;
-//        public final String folderName;
-//        public final boolean useServerCoats;
-//
-//        public TextureRequest(int id, String folderName, boolean useServerCoats) {
-//            this.id = id;
-//            this.folderName = folderName;
-//            this.useServerCoats = useServerCoats;
-//        }
-//
-//        public static void encode(TextureRequest msg, FriendlyByteBuf buf) {
-//            buf.writeInt(msg.id);
-//            buf.writeUtf(msg.folderName);
-//            buf.writeBoolean(msg.useServerCoats);
-//        }
-//
-//        public static TextureRequest decode(FriendlyByteBuf buf) {
-//            int id = buf.readInt();
-//            String folderName = buf.readUtf();
-//            boolean useServerCoats = buf.readBoolean();
-//
-//            return new TextureRequest(id, folderName, useServerCoats);
-//        }
-//
-//        public static void handle(TextureRequest msg, Supplier<NetworkEvent.Context> contextSupplier) {
-//            NetworkEvent.Context ctx = contextSupplier.get();
-//            ctx.enqueueWork(() -> {
-//                LocalPlayer player = Minecraft.getInstance().player;
-//                if(player != null) {
-//                    ResourceLocation coat = msg.useServerCoats ? LOUtils.getRandomServerCoat(msg.folderName) : LOUtils.getRandomClientCoat(msg.folderName);
-//                    INSTANCE.sendToServer(new ApplyTexture(msg.id, coat));
-//                }
-//            });
-//            ctx.setPacketHandled(true);
-//        }
-//    }
+    public record ApplyTexture(int id, ResourceLocation coat, boolean base_coat) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<ApplyTexture> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "apply_texture"));
+        public static final StreamCodec<FriendlyByteBuf, ApplyTexture> STREAM_CODEC = new StreamCodec<>() {
+            @Override
+            public void encode(FriendlyByteBuf buffer, ApplyTexture value) {
+                buffer.writeInt(value.id);
+                buffer.writeResourceLocation(value.coat);
+                buffer.writeBoolean(value.base_coat);
+            }
+
+            @Override
+            public ApplyTexture decode(FriendlyByteBuf buffer) {
+                int id = buffer.readInt();
+                ResourceLocation coat = buffer.readResourceLocation();
+                boolean base_coat = buffer.readBoolean();
+                return new ApplyTexture(id, coat, base_coat);
+            }
+        };
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+        public static void handle(ApplyTexture msg, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                Player player = ctx.player();
+                if(player instanceof ServerPlayer) {
+                    Entity entity = player.level().getEntity(msg.id);
+                    if(entity instanceof OHorse abstractSteed) {
+                        if (msg.base_coat) abstractSteed.setVariantTexture(String.valueOf(msg.coat));
+                        else abstractSteed.setOverlayVariantTexture(String.valueOf(msg.coat));
+                    }
+                }
+            });
+        }
+    }
+
+    public record TextureRequest(int id, String folderName, boolean useServerCoats) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<TextureRequest> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(LivestockOverhaul.MODID, "texture_request"));
+        public static final StreamCodec<FriendlyByteBuf, TextureRequest> STREAM_CODEC = new StreamCodec<>() {
+            @Override
+            public TextureRequest decode(FriendlyByteBuf buffer) {
+                int id = buffer.readInt();
+                String folderName = buffer.readUtf();
+                boolean useServerCoats = buffer.readBoolean();
+                return new TextureRequest(id, folderName, useServerCoats);
+            }
+
+            @Override
+            public void encode(FriendlyByteBuf buffer, TextureRequest value) {
+                buffer.writeInt(value.id);
+                buffer.writeUtf(value.folderName);
+                buffer.writeBoolean(value.useServerCoats);
+            }
+        };
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+        public static void handle(TextureRequest msg, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                LocalPlayer player = Minecraft.getInstance().player;
+                if(player != null) {
+                    ResourceLocation coat = msg.useServerCoats ? LOUtils.getRandomServerCoat(msg.folderName) : LOUtils.getRandomClientCoat(msg.folderName);
+                    PacketDistributor.sendToServer(new ApplyTexture(msg.id, coat, msg.folderName.contains("base_colors")));
+                }
+            });
+        }
+    }
+
 
     @SubscribeEvent
     public static void registerPayloads(final RegisterPayloadHandlersEvent event) {
@@ -209,6 +210,8 @@ public class LONetwork {
         registrar.playToServer(PlayEmoteRequest.TYPE, PlayEmoteRequest.STREAM_CODEC, PlayEmoteRequest::handle);
         registrar.playToServer(PlayEmoteResponse.TYPE, PlayEmoteResponse.STREAM_CODEC, PlayEmoteResponse::handle);
         registrar.playToServer(ToggleTillerPowerRequest.TYPE, ToggleTillerPowerRequest.STREAM_CODEC, ToggleTillerPowerRequest::handle);
+        registrar.playToServer(ApplyTexture.TYPE, ApplyTexture.STREAM_CODEC, ApplyTexture::handle);
+        registrar.playToServer(TextureRequest.TYPE, TextureRequest.STREAM_CODEC, TextureRequest::handle);
         registrar.playToServer(VehicleControlPacket.TYPE, VehicleControlPacket.STREAM_CODEC, VehicleControlPacket::handle);
     }
 }
