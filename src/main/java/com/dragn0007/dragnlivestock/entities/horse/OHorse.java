@@ -760,10 +760,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 	public int getEyeVariant() {return this.entityData.get(EYES);}
 	public void setEyeVariant(int eyeVariant) {this.entityData.set(EYES, eyeVariant);}
 
-	public static final EntityDataAccessor<Integer> REINDEER_VARIANT = SynchedEntityData.defineId(OHorse.class, EntityDataSerializers.INT);
-	public int getReindeerVariant() {return this.entityData.get(REINDEER_VARIANT);}
-	public void setReindeerVariant(int reindeerVariant) {this.entityData.set(REINDEER_VARIANT, reindeerVariant);}
-
 	public enum Feathering {
 		NONE, HALF, FULL;
 		public Feathering next() {return Feathering.values()[(this.ordinal() + 1) % Feathering.values().length];}
@@ -804,7 +800,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		if (tag.contains("Overlay")) {this.setOverlayVariant(tag.getInt("Overlay"));}
 		if (tag.contains("Variant_Texture")) {this.setVariantTexture(tag.getString("Variant_Texture"));}
 		if (tag.contains("Overlay_Texture")) {this.setOverlayVariantTexture(tag.getString("Overlay_Texture"));}
-		if (tag.contains("Reindeer_Variant")) {this.setReindeerVariant(tag.getInt("Reindeer_Variant"));}
 		if (tag.contains("Decomp_Stage")) {this.setDecompVariant(tag.getInt("Decomp_Stage"));}
 		if (tag.contains("Gender")) {this.setGender(tag.getInt("Gender"));}
 		if (tag.contains("Mane")) {this.setManeType(tag.getInt("Mane"));}
@@ -832,7 +827,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		tag.putInt("Overlay", this.getOverlayVariant());
 		tag.putString("Variant_Texture", this.getTextureResource().toString());
 		tag.putString("Overlay_Texture", this.getOverlayLocation().toString());
-		tag.putInt("Reindeer_Variant", this.getReindeerVariant());
 		tag.putInt("Decomp_Stage", this.getDecompVariant());
 		tag.putInt("Gender", this.getGender());
 		tag.putInt("Mane", this.getManeType());
@@ -859,7 +853,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 			else do this.setBreed(random.nextInt(HorseBreeds.values().length)); while (this.getBreed() == 14);
 		}
 
-		this.setReindeerVariant(random.nextInt(OHorseModel.ReindeerVariant.values().length));
 		this.setGender(random.nextInt(Gender.values().length));
 
 		if (LivestockOverhaulCommonConfig.SPAWN_BY_BREED.get()) {
@@ -878,29 +871,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 			this.setEyeVariant(random.nextInt(EquineMarkingOverlay.values().length));
 		}
 
-//		if (LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWNS.get() && random.nextDouble() <= LivestockOverhaulCommonConfig.DYNAMIC_RESOURCE_SPAWN_PERCENT.get()) {
-//			if (!Objects.requireNonNull(this.level().getServer()).isSingleplayer()) {
-//				int id = this.getId();
-//				String folderName = "base_colors/horse";
-//				boolean useServerCoats = false;
-//				if (this.level().getServer() instanceof DedicatedServer dedicatedServer) {
-//					MinecraftServer.ServerResourcePackInfo serverResourcePackInfo = dedicatedServer.getProperties().serverResourcePackInfo.orElse(null);
-//					if (serverResourcePackInfo != null) {
-//						useServerCoats = !serverResourcePackInfo.url().isEmpty();
-//					}
-//				}
-//				LONetwork.INSTANCE.send(PacketDistributor.TRACKING_ENTITY.with(() -> this), new LONetwork.TextureRequest(id, folderName, useServerCoats));
-//			} else {
-//				this.setVariantTexture(String.valueOf(LOUtils.getRandomClientCoat("base_colors/horse")));
-//				this.setOverlayVariantTexture(String.valueOf(LOUtils.getRandomClientPattern("pattern_overlays/horse")));
-//			}
-//
-//			if (this.getTextureResource().contains("missingno"))
-//				this.setVariantTexture(OHorseModel.Variant.variantFromOrdinal(this.getVariant()).resourceLocation.toString());
-//			if (this.getOverlayLocation().contains("missingno"))
-//				this.setOverlayVariantTexture(EquineMarkingOverlay.overlayFromOrdinal(this.getOverlayVariant()).resourceLocation.toString());
-//		}
-
 		this.setManeType(this.getRandom().nextInt(1,3));
 		this.setTailType(this.getRandom().nextInt(1,3));
 
@@ -917,7 +887,6 @@ public class OHorse extends AbstractOMount implements GeoEntity {
 		builder.define(GENDER, 0);
 		builder.define(VARIANT_TEXTURE, OHorseModel.Variant.BAY.resourceLocation.toString());
 		builder.define(OVERLAY_TEXTURE, EquineMarkingOverlay.NONE.resourceLocation.toString());
-		builder.define(REINDEER_VARIANT, 0);
 		builder.define(DECOMP, 0);
 		builder.define(MANE_TYPE, 0);
 		builder.define(TAIL_TYPE, 0);

@@ -179,7 +179,6 @@ public class SpawnReplacer {
                         oHorse.setOwnerUUID(animal.getOwnerUUID());
                         oHorse.setAge(animal.getAge());
                         oHorse.randomizeOHorseAttributes();
-                        oHorse.setReindeerVariant(random.nextInt(OHorseModel.ReindeerVariant.values().length));
                         oHorse.setGender(random.nextInt(AbstractOMount.Gender.values().length));
 
                         //spawn breeds except for compat-only ones if the config allows it
@@ -863,7 +862,6 @@ public class SpawnReplacer {
                         oHorse.setOwnerUUID(animal.getOwnerUUID());
                         oHorse.setAge(animal.getAge());
                         oHorse.randomizeOHorseAttributes();
-                        oHorse.setReindeerVariant(random.nextInt(OHorseModel.ReindeerVariant.values().length));
                         oHorse.setGender(random.nextInt(AbstractOMount.Gender.values().length));
                         oHorse.setUndead(true);
                         oHorse.setBreed(0);
@@ -906,7 +904,6 @@ public class SpawnReplacer {
                         oHorse.setOwnerUUID(animal.getOwnerUUID());
                         oHorse.setAge(animal.getAge());
                         oHorse.randomizeOHorseAttributes();
-                        oHorse.setReindeerVariant(random.nextInt(OHorseModel.ReindeerVariant.values().length));
                         oHorse.setGender(random.nextInt(AbstractOMount.Gender.values().length));
                         oHorse.setUndead(true);
                         oHorse.setBreed(0);
