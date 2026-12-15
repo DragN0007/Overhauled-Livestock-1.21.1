@@ -33,6 +33,16 @@ public class LORecipeMaker extends RecipeProvider {
     }
 
     public void buildCommonRecipes(RecipeOutput pFinishedRecipeConsumer) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, LOItems.ANIMAL_CRATE.get())
+                .define('A', Items.DIAMOND)
+                .define('B', Items.LEAD)
+                .define('C', ItemTags.PLANKS)
+                .pattern("BCB")
+                .pattern("CAC")
+                .pattern("BCB")
+                .unlockedBy("has_planks", inventoryTrigger(ItemPredicate.Builder.item().of(ItemTags.PLANKS).build()))
+                .save(pFinishedRecipeConsumer);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, LOItems.VARA.get())
                 .define('A', Items.STICK)
                 .define('B', Items.IRON_NUGGET)

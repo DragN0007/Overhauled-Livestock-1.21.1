@@ -83,13 +83,9 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 	}
 
 	@Override
-	public boolean canWearArmor() {
-		return true;
-	}
+	public boolean canWearArmor() {return true;}
 
-	public Caribou(EntityType<? extends Caribou> type, Level level) {
-		super(type, level);
-	}
+	public Caribou(EntityType<? extends Caribou> type, Level level) {super(type, level);}
 
 	@Override
 	public Vec3 getLeashOffset() {
@@ -212,18 +208,14 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 
 		if (this.isBaby() && i > 0) {
 			this.level().addParticle(ParticleTypes.HAPPY_VILLAGER, this.getRandomX(1.0D), this.getRandomY() + 0.5D, this.getRandomZ(1.0D), 0.0D, 0.0D, 0.0D);
-			if (!this.level().isClientSide) {
-				this.ageUp(i);
-			}
+			if (!this.level().isClientSide) this.ageUp(i);
 
 			flag = true;
 		}
 
 		if (j > 0 && (flag || !this.isTamed()) && this.getTemper() < this.getMaxTemper()) {
 			flag = true;
-			if (!this.level().isClientSide) {
-				this.modifyTemper(j);
-			}
+			if (!this.level().isClientSide) this.modifyTemper(j);
 		}
 
 		if (flag) {
@@ -446,17 +438,11 @@ public class Caribou extends AbstractOMount implements GeoEntity, Taggable {
 	public void tick() {
 		super.tick();
 		
-		if (this.isOnSand()) {
-			if (!this.hasSlownessEffect()) this.applySlownessEffect();
-		} else {
-			if (this.hasSlownessEffect()) this.removeSlownessEffect();
-		}
+		if (this.isOnSand()) if (!this.hasSlownessEffect()) this.applySlownessEffect();
+		else if (this.hasSlownessEffect()) this.removeSlownessEffect();
 
-		if (this.isOnSnow()) {
-			if (!this.hasSpeedEffect())this.applySpeedEffect();
-		} else {
-			if (this.hasSpeedEffect()) this.removeSpeedEffect();
-		}
+		if (this.isOnSnow()) if (!this.hasSpeedEffect())this.applySpeedEffect();
+		else if (this.hasSpeedEffect()) this.removeSpeedEffect();
 
 		Entity controllingPassenger = this.getControllingPassenger();
 		Entity entity = controllingPassenger;

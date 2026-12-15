@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public abstract class JerkyBase extends HorizontalDirectionalBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    public static final IntegerProperty DRY_TIME = IntegerProperty.create("dry_time", 0, 100);
+    public static final IntegerProperty DRY_TIME = IntegerProperty.create("dry_time", 0, 101);
     public IntegerProperty getDryTimeProperty() {return DRY_TIME;}
     public int getMaxDryTime() {return 100;}
     public int getDryTime(BlockState state) {return state.getValue(this.getDryTimeProperty());}

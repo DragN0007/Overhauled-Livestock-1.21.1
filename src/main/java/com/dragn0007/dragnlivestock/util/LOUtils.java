@@ -38,10 +38,12 @@ public class LOUtils {
                     });
                 }
             } catch (Exception e) {
+                if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
                 LivestockOverhaul.LOGGER.error("Failed to randomly get a client coat from: " + folderName);
                 return MissingTextureAtlasSprite.getLocation();
             }
         } if(allTextures.isEmpty()) {
+            if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
             LivestockOverhaul.LOGGER.error("Failed to randomly get a client coat from: " + folderName + ", nothing found in folder.");
             return MissingTextureAtlasSprite.getLocation();
         }
@@ -62,11 +64,13 @@ public class LOUtils {
                     });
                 }
             } catch (Exception e) {
+                if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
                 LivestockOverhaul.LOGGER.error("Failed to randomly get server coat from: " + folderName);
                 return MissingTextureAtlasSprite.getLocation();
             }
         }
         if(allTextures.isEmpty()) {
+            if (LivestockOverhaulCommonConfig.DEBUG_LOGS.get())
             LivestockOverhaul.LOGGER.error("Failed to randomly get a server coat from: " + folderName);
             return MissingTextureAtlasSprite.getLocation();
         }
