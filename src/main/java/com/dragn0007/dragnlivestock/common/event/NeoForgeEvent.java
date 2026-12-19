@@ -144,7 +144,7 @@ public class NeoForgeEvent {
             Player player = event.getEntity();
             if (entity.getOwnerUUID() != player.getUUID() && MountRegistryItem.hasMount(stack)) {
                 final var ownerUUID = stack.get(LODataComponents.OWNER_UUID.get());
-                if (!ownerUUID.isEmpty() && entity.getUUID().toString() == stack.get(LODataComponents.MOUNT_UUID.get())) {
+                if (!ownerUUID.isEmpty() && entity.getUUID().toString().equals(stack.get(LODataComponents.MOUNT_UUID.get())) && ownerUUID.equals(String.valueOf(entity.getOwnerUUID()))) {
                     final var name = stack.get(LODataComponents.MOUNT_NAME.get());
                     stack.set(LODataComponents.MOUNT_NAME.get(), entity.getName().getString());
                     stack.set(LODataComponents.MOUNT_UUID.get(), entity.getUUID().toString());
@@ -152,9 +152,10 @@ public class NeoForgeEvent {
                     stack.set(LODataComponents.OWNER_UUID.get(), player.getUUID().toString());
                     CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(LivestockOverhaul.MODID + ":has_mount", true));
 
+                    LivingEntity previousOwner = entity.getOwner();
                     entity.setOwnerUUID(player.getUUID());
                     player.displayClientMessage(Component.translatable(name + " has been transferred to you!").withStyle(ChatFormatting.GOLD), true);
-                    if (entity.getOwner() instanceof Player ownerPlayer)
+                    if (previousOwner instanceof Player ownerPlayer)
                         ownerPlayer.displayClientMessage(Component.translatable(name + " has been transferred!").withStyle(ChatFormatting.GOLD), true);
                 }
             }

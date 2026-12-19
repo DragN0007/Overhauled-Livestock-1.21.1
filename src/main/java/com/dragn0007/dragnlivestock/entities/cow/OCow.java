@@ -696,7 +696,7 @@ public class OCow extends AbstractOMount implements GeoEntity, Taggable {
 		builder.define(BELLED, false);
 	}
 
-	public boolean canParent() {return !this.isBaby() && this.isInLove();}
+	public boolean canParent() {return !this.isBaby() && this.isInLove() && this.getBreed() != 10;}
 
 	public boolean canMate(Animal animal) {
 		if (animal == this) {
