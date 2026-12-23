@@ -20,7 +20,7 @@ public class RawSheepCheese extends CheeseBase {
         if (!level.isAreaLoaded(pos, 1)) return;
         int i = this.getAgeTime(state);
 
-        if (i <= this.getMaxAgeTime()) {
+        if (i < this.getMaxAgeTime()) {
             BlockState newState = this.getStateForAgeTime(i + 1);
             level.setBlockAndUpdate(pos, newState);
         }
